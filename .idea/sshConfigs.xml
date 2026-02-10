@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SshConfigs">
+    <configs>
+      <sshConfig authType="PASSWORD" host="vs248.mirohost.net" id="92caacd3-9b35-4616-9223-3c348851738f" port="22" nameFormat="DESCRIPTIVE" username="riccasposaq" useOpenSSHConfig="true" />
+    </configs>
+  </component>
+</project>

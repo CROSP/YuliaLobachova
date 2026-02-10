@@ -1,0 +1,254 @@
+# Translation of Plugins - Chat Widgets for Multivendor Marketplaces: Contact Icons, Messages, Email, SMS, Call Button - Stable (latest release) in Russian
+# This file is distributed under the same license as the Plugins - Chat Widgets for Multivendor Marketplaces: Contact Icons, Messages, Email, SMS, Call Button - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2021-12-24 15:44:31+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/3.0.0-alpha.2\n"
+"Language: ru\n"
+"Project-Id-Version: Plugins - Chat Widgets for Multivendor Marketplaces: Contact Icons, Messages, Email, SMS, Call Button - Stable (latest release)\n"
+
+#: includes/views/settings-page.php:26
+msgid "Compatible with Multivendor Marketplaces"
+msgstr "Совместимость с мультивендорными торговыми площадками"
+
+#: includes/views/settings-page.php:142
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+#: includes/views/settings-page.php:47
+msgid "Enable Chat Widgets"
+msgstr "Включить Виджеты Чата"
+
+#: includes/views/settings-page.php:16
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+#: includes/class-admin.php:53
+msgid "Get Started"
+msgstr "Приступить к работе"
+
+#. Plugin URI of the plugin
+msgid "https://go.wppool.dev/0zt"
+msgstr "https://go.wppool.dev/0zt"
+
+#: includes/views/settings-page.php:68
+msgid "Enable Vendor Compatibility"
+msgstr "Включить Возможности Поставщика"
+
+#: includes/views/settings-page.php:79
+msgid "Enable/ disable chat widgets for vendors. If enabled vendors can add and manage chat widgets for their stores."
+msgstr "Включение/отключение виджетов чата для продавцов. Если включено, продавцы могут добавлять и управлять виджетами чата для своих магазинов."
+
+#: includes/views/settings-page.php:60
+msgid "Enable/ disable chat widgets to display in the frontend."
+msgstr "Включение / отключение отображения виджетов чата во внешнем интерфейсе."
+
+#: includes/class-admin.php:64
+msgid "Get PRO - Chat widgets for multivendor marketplaces"
+msgstr "Получить PRO - Chat widgets for multivendor marketplaces"
+
+#: includes/class-admin.php:53
+msgid "Get started - Chat widgets for multivendor marketplaces"
+msgstr "Начать - Chat widgets for multivendor marketplaces"
+
+#: includes/class-admin.php:58
+msgid "Settings - Chat widgets for multivendor marketplaces"
+msgstr "Настройки - Chat widgets for multivendor marketplaces"
+
+#: includes/base.php:87
+msgid "GET PRO"
+msgstr "Перейти на Про"
+
+#: includes/base.php:82 includes/class-admin.php:58
+#: assets/js/component/form/WidgetControl.js:104
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/views/recommended-plugins.php:438
+msgid "By %s"
+msgstr "Автор %s"
+
+#: plugin.php:15
+msgid "You can't access this page"
+msgstr "Вы не можете получить доступ к этой странице"
+
+#: includes/views/recommended-plugins.php:498
+msgid "If you hide the recommended plugins page from your menu, it won't appear there again. Are you sure you'd like to do it?"
+msgstr "Если вы скроете страницу рекомендуемых плагинов из своего меню, она больше не будет там появляться. Вы уверены, что хотите это сделать?"
+
+#: includes/views/recommended-plugins.php:497
+msgid "Are you sure?"
+msgstr "Вы уверены?"
+
+#. translators: %s: Number of installations.
+#: includes/views/recommended-plugins.php:477
+msgid "%s Active Installations"
+msgstr "%s Активные установки"
+
+#: includes/views/recommended-plugins.php:472
+msgctxt "Active plugin installations"
+msgid "Less Than 10"
+msgstr "Менее 10"
+
+#. translators: %s: Number of millions.
+#: includes/views/recommended-plugins.php:468
+msgctxt "Active plugin installations"
+msgid "%s+ Million"
+msgid_plural "%s+ Million"
+msgstr[0] "%s+ Миллион"
+msgstr[1] "%s+ Миллиона"
+msgstr[2] "%s+ Миллионов"
+
+#. translators: %s: Human-readable time difference.
+#: includes/views/recommended-plugins.php:459
+msgid "%s ago"
+msgstr "%s назад"
+
+#: includes/views/recommended-plugins.php:456
+msgid "Last Updated:"
+msgstr "Последнее обновление:"
+
+#: includes/views/recommended-plugins.php:402
+msgid "This plugin doesn&#8217;t work with your version of PHP."
+msgstr "Этот плагин&#8217; не работает с вашей версией PHP."
+
+#: includes/views/recommended-plugins.php:393
+msgid "This plugin doesn&#8217;t work with your version of WordPress."
+msgstr "Этот плагин&#8217; не работает с вашей версией WordPress."
+
+#. translators: %s: URL to Update PHP page.
+#: includes/views/recommended-plugins.php:387
+#: includes/views/recommended-plugins.php:406
+msgid "<a href=\"%s\">Learn more about updating PHP</a>."
+msgstr "<a href=\"%s\">Узнайте больше об обновлении PHP</a>."
+
+#. translators: %s: URL to WordPress Updates screen.
+#: includes/views/recommended-plugins.php:381
+#: includes/views/recommended-plugins.php:397
+msgid "<a href=\"%s\">Please update WordPress</a>."
+msgstr "<a href=\"%s\">Пожалуйста, обновите WordPress</a>."
+
+#. translators: 1: URL to WordPress Updates screen, 2: URL to Update PHP page.
+#: includes/views/recommended-plugins.php:373
+msgid "<a href=\"%1$s\">Please update WordPress</a>, and then <a href=\"%2$s\">learn more about updating PHP</a>."
+msgstr "<a href=\"%1$s\">Пожалуйста, обновите WordPress</a>, а затем <a href=\"%2$s\">узнайте больше об обновлении PHP.</a>."
+
+#: includes/views/recommended-plugins.php:369
+msgid "This plugin doesn&#8217;t work with your versions of WordPress and PHP."
+msgstr "Этот плагин&#8217; не работает с вашими версиями WordPress и PHP."
+
+#: includes/views/recommended-plugins.php:338
+msgid "More Details"
+msgstr "Подробнее"
+
+#. translators: %s: Plugin name and version.
+#: includes/views/recommended-plugins.php:336
+msgid "More information about %s"
+msgstr "Дополнительная информация о %s"
+
+#: includes/views/recommended-plugins.php:320
+msgctxt "cwmm"
+msgid "Installed"
+msgstr "Установлено"
+
+#. translators: %s: Plugin name.
+#: includes/views/recommended-plugins.php:307
+msgctxt "cwmm"
+msgid "Network Activate %s"
+msgstr "Активировать сеть %s"
+
+#. translators: %s: Plugin name.
+#: includes/views/recommended-plugins.php:294
+msgctxt "cwmm"
+msgid "Activate %s"
+msgstr "Активировать %s"
+
+#: includes/views/recommended-plugins.php:292
+msgid "Activate"
+msgstr "Активировать"
+
+#: includes/views/recommended-plugins.php:289
+msgctxt "cwmm"
+msgid "Active"
+msgstr "Активный"
+
+#: includes/views/recommended-plugins.php:278
+msgctxt "cwmm"
+msgid "Cannot Update"
+msgstr "Невозможно обновить"
+
+#: includes/views/recommended-plugins.php:273
+msgid "Update Now"
+msgstr "Обновить сейчас"
+
+#. translators: %s: Plugin name and version.
+#: includes/views/recommended-plugins.php:271
+msgctxt "cwmm"
+msgid "Update %s now"
+msgstr "Обновить %s сейчас"
+
+#: includes/views/recommended-plugins.php:256
+msgctxt "cwmm"
+msgid "Cannot Install"
+msgstr "Невозможно установить"
+
+#: includes/views/recommended-plugins.php:251
+msgid "Install Now"
+msgstr "Установить сейчас"
+
+#. translators: %s: Plugin name and version.
+#: includes/views/recommended-plugins.php:249
+msgctxt "cwmm"
+msgid "Install %s now"
+msgstr "Установите %s сейчас"
+
+#: includes/class-rest-api-controller.php:145
+msgid "You do not have access to this resource."
+msgstr "У вас нет доступа к этому ресурсу."
+
+#: includes/class-hooks.php:96
+msgid "Store"
+msgstr "Магазин"
+
+#. Author URI of the plugin
+msgid "https://wppool.dev/"
+msgstr "https://wppool.dev/"
+
+#. Author of the plugin
+msgid "WPPOOL"
+msgstr "WPPOOL"
+
+#. Plugin Name of the plugin
+#: includes/class-admin.php:48
+msgid "Chat Widgets for Multivendor Marketplaces"
+msgstr "Chat Widgets for Multivendor Marketplaces"
+
+#: includes/views/recommended-plugins.php:487
+msgid "<strong>Compatible</strong> with your version of WordPress"
+msgstr "<strong>Совместим</strong> с вашей версией WordPress"
+
+#: includes/views/recommended-plugins.php:485
+msgid "<strong>Incompatible</strong> with your version of WordPress"
+msgstr "<strong>Несовместим</strong> с вашей версией WordPress"
+
+#: includes/views/recommended-plugins.php:483
+msgid "Untested with your version of WordPress"
+msgstr "Не протестирован с вашей версией WordPress"
+
+#: includes/views/recommended-plugins.php:305
+msgid "Network Activate"
+msgstr "Активация сети"
+
+#: includes/class-admin.php:48 includes/class-hooks.php:96
+#: includes/class-hooks.php:117 includes/views/settings-page.php:22
+#: includes/views/settings-page.php:25
+msgid "Chat Widgets"
+msgstr "Виджеты Чата"
+
+#. Description of the plugin
+msgid "Chat Widgets for Multivendor Marketplaces is a one click chat widget to let visitors chat with your vendors via their favorite channels i.e whatsapp, facebook messenger, messages, slack, email, telegram, sms, call button. Show chat buttons anywhere in your vendor’s shop and product pages."
+msgstr "Chat Widgets for Multivendor Marketplaces - это виджет чата, позволяющий посетителям общаться с вашими продавцами через их любимые каналы, т.е. whatsapp, facebook messenger, сообщения, slack, электронную почту, telegram, sms, кнопку вызова. Показывайте кнопки чата в любом месте на страницах магазинов и товаров ваших продавцов."

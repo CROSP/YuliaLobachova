@@ -1,0 +1,195 @@
+.contact-block {
+    padding-top: 100px;
+}
+
+.contact-title {
+    text-align: center;
+    margin: 0;
+
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+
+    color: #000000;
+}
+
+.contact-block_title {
+    display: table;
+    height: 57px;
+    margin: 0 auto;
+    margin-bottom: 30px;
+
+    position: relative;
+}
+
+.contact-title_bg {
+    margin: 0;
+    height: 15px;
+    border: none;
+    background: rgba(195, 142, 142, 0.6);
+    width: 1%;
+
+    position: absolute;
+    top: 30px;
+    left: 0;
+    z-index: -1;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    /*padding: 0 15px 0 60px;*/
+}
+
+.contacts-img {
+    position: absolute;
+    top: -11px;
+    left: -53px;
+    z-index: 1;
+}
+
+.contacts-name {
+    font-family: Cormorant;
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 119%;
+    margin: 61px 53px 23px 0;
+    letter-spacing: 0.075em;
+
+    color: #000000;
+}
+
+.contacts-mail {
+    font-family: Cormorant;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    color: #000000;
+    text-decoration: none;
+}
+
+.contacts-mail:hover, .contacts-phone:hover {
+    text-decoration: underline;
+}
+
+.contacts-phone {
+    font-family: Montserrat;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 119%;
+    margin: 0;
+    letter-spacing: 0.165em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    color: #000000;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+}
+
+.contacts-country {
+    font-family: Montserrat;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    margin: 0;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    color: #000000;
+}
+
+.contact-contacts {
+    position: relative;
+}
+
+.language p a {
+    color: #000;
+}
+
+.contact-info_img img {
+    width: 100%;
+    height: auto;
+}
+
+.contact-social ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-social ul li {
+    margin: 0 10px;
+}
+
+@media screen and (max-width: 1200px) {
+    .contact-info_map iframe {
+        width: 600px;
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .contact-info_map iframe {
+        width: 500px;
+    }
+}
+
+@media screen and (max-width: 870px) {
+    .contact-info_map iframe {
+        width: 530px;
+        height: 230px;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .contacts-img {
+        left: 0;
+    }
+
+    .contacts-country {
+    }
+
+    .contact-country {
+    }
+
+    .contacts-name {
+        font-size: 22px;
+    }
+}
+
+@media screen and (max-width: 630px) {
+    .contact-info_map iframe {
+        width: 349px;
+    }
+
+    .contact-info {
+
+    }
+
+    .contacts-phone {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 359px) {
+    .contact-info_map iframe {
+        width: 270px;
+        height: 200px;
+    }
+
+    .contact-info_map {
+        text-align: center;
+    }
+}

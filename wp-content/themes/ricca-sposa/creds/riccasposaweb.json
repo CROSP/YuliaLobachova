@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "riccasposaweb",
+  "private_key_id": "0c20d8707f3994e92ef4a14c893c0be5c29af562",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDj11G11GF9HdQY\nPsDOB2MDa7nRvKwZ3yl+jo+GqqWeL/hEXkJtOHd1QP1CU4gc0knW07LNjwUavsKg\nGXSb7k0FX1K8AU8kdWRSXtbl28oWcY7Fz03YNC0MatIm1sddU5lHxWKdFEpnxAVj\nBsmxHykynCxZucM1tc2hjcynAXkrCi6AMwZVTw0rdIEYGSdqI0NE3+2jA5QpHZ+b\nzo63R9UgGf6NMLrgjKFu8lNItE5ZB+QeGXbc9AMePyZNiCP7h6JeY48SiwnCYAtM\nmmiUM1/Qn8K9RFGmCn1b3ePngS4wrbYJbsX0MLZmAaC5cfLzEWLPqSw8mhSTRtue\nc4Zdw89bAgMBAAECggEAZeqFkuvnFeP3YUcE0MROHpQcAT0/0KzZ71IO0qLXxaxY\nhiCR3zBggzModnhODPJl9DIrK7cbheypu5rXZf7RNiN/Kzj8sWbPkub4gsZvnd17\nC3HhNOKV+hV4XsY5VL5V9NxO8cvHQqZU8IhzRQcW0xw33ITzVL23t1nqHxRSIpUp\nwM+HTcR0lfe3wx08/ZyRK3mnhKdacF4H15qRe1aJlCdHUTjlyLcDJNL/dBAIHtj5\nGaXR/vIon/oFl78JV9O7rhmB+IRn6I77MGWxyDfTATXiTjbrc5hlbfA3Vl65Zc9g\nmHzADTrOLZZZnDf+sunM0aGJuf9ugQQTwFfsb55kJQKBgQD2Bt7q3Wr+2BIB/9dm\ngcpf+QUotgB+Jkn7jRBfWG0+bFUp3bggNKr22UPTpKEd9Xz+ykw/ESEzyp9yB4NN\nxKRpShJaoTPL2Ic97tpjmc0rXBCGmTr8cxCyvJDJxSAxNp0ARW6eofz6FQ9ln7A3\nQ8lf9KKzGpNwNxOKnEyknpKmBQKBgQDtE7oTn7apMcHeCo0SNq/L42SBAoWCubNK\nByIceVpLcFUvXDVb39rxiLMM2t893UCJ0C40gqo4X8LHKyFRO0Hw26ZcKaSb2sII\nwe+F63ltgCcqC8Z/HYng/gJV7yujdXVn/7GJxtppLJnYv9LHpQ9QFk2lHCFMWEz3\nT/iDhH493wKBgDi2Pr5/CcHzBrulQP7lHkRfP7wxsA1kQBuXWdXQqWYBTORYsq/h\n1CMQ1By+T1F7nDOTaF4FUdUBeR2s86yCjq+innZ7wFfV8t7o5zicZHoBP+H3Amzd\nDVVWOD36jcAqaah9WNGCX7E6F5GCbPlgS9QtrS+CCciNOZjzDIvJ7d4NAoGAPK+4\nCh3wHA9omPYKdocZKQ/kQkHq+zOd+W0qBi/qNTVkGON5pTMAUKO1caz1SFjClIR9\nz2NDP3sD2QfpV2nbz1PqmdzvDhZJZQR/08AbLTSI0fKBtThSew2Ke4TlnsoKa7zA\nLYyBjDqmhx1TT1epO875wTIaM/jGeug1rTTVO/ECgYAD8mTWtemTnoqR0+v9eYAz\nPzf/I8bSByBQVNsOajl900l3w58Me0nBNf9Sk2czxgqrjuyOJuhAKPXrWYP4mzsy\nHaz5lwrOe8gNR0gTvYNb8ifyZIQjbsewlmWJiaafwzXwlFUBfjAeHVhmQrcfZ7ra\n07YXsZMmoC0jfP5SSImgyw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "riccaweb@riccasposaweb.iam.gserviceaccount.com",
+  "client_id": "106651934813780142967",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/riccaweb%40riccasposaweb.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

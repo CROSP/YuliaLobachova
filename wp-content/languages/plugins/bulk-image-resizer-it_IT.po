@@ -1,0 +1,129 @@
+# Translation of Plugins - Bulk images optimizer: Resize, optimize, convert to webp, rename &#8230; - Development (trunk) in Italian
+# This file is distributed under the same license as the Plugins - Bulk images optimizer: Resize, optimize, convert to webp, rename &#8230; - Development (trunk) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2023-12-10 00:46:52+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.0-alpha.11\n"
+"Language: it\n"
+"Project-Id-Version: Plugins - Bulk images optimizer: Resize, optimize, convert to webp, rename &#8230; - Development (trunk)\n"
+
+#: includes/class-bir-loader.php:242
+msgid "Analyzing the update in progress ..."
+msgstr "Analisi dell'aggiornamento in corso..."
+
+#: includes/class-bir-loader.php:240
+msgid "Are you sure you want to leave the page?"
+msgstr "Sei sicuro di voler abbandonare la pagina?"
+
+#: includes/class-bir-loader.php:239
+msgid "Are you sure you want to resize images with a height less than 500px?"
+msgstr "Sei sicuro di voler ridimensionare le immagini con una altezza inferiore a 500px?"
+
+#: includes/class-bir-loader.php:238
+msgid "Are you sure you want to resize images with a width less than 500px?"
+msgstr "Sei sicuro di voler ridimensionare le immagini con una larghezza inferiore a 500px?"
+
+#. Plugin Name of the plugin
+#: admin/class-bulk-image-resiers-admin.php:30
+msgid "Bulk image resizer"
+msgstr "Bulk image resizer"
+
+#: admin/template/part-config.php:119
+msgid "Compression Quality"
+msgstr "Compression Quality"
+
+#: admin/template/part-config.php:38
+msgid "Dimensions"
+msgstr "Dimensioni"
+
+#: includes/class-bir-loader.php:244
+msgid "Do not leave the page while you are resizing your images"
+msgstr "Non abbandonare la pagina mentre si stanno ridimensionando le immagini"
+
+#: includes/class-bir-loader.php:251
+msgid "Estimated time analysis in progress."
+msgstr "Analisi del tempo stimato in corso."
+
+#: includes/class-bir-loader.php:250
+msgid "Estimated time remaining: %s"
+msgstr "Tempo stimato rimanente: %s"
+
+#. Author of the plugin
+msgid "Giulio Pandolfelli"
+msgstr "Giulio Pandolfelli"
+
+#: includes/class-bir-loader.php:254
+msgid "I am having difficulty contacting the server."
+msgstr "Sto Incontrando delle difficoltà nel contattare il server."
+
+#: includes/class-bir-loader.php:243
+msgid "I start resizing the images"
+msgstr "Avvio il resize delle immagini"
+
+#: admin/template/part-config.php:57
+msgid "Max height"
+msgstr "Altezza mazzima"
+
+#: admin/template/part-config.php:51
+msgid "Max width"
+msgstr "Larghezza massima"
+
+#: includes/class-bir-loader.php:253
+msgid "No images found to update"
+msgstr "Nessuna immagine trovata da aggiornare"
+
+#: includes/class-bir-loader.php:248
+msgid "Now the used space is: <b>%s</b>"
+msgstr "Ora lo spazio usato è: <b>%s</b>"
+
+#. Description of the plugin
+msgid "Optimize images uploaded to the server. Go to \"tools\" to configure the plugin or to perform batch optimization. Go to \"Media library (list view)\" to optimize individual images."
+msgstr "Ottimizza le immagini caricate sul server. Vai su \"strumenti\" per configurare il plugin o per eseguire l'ottimizzazione in batch. Vai a \"Libreria multimediale (visualizzazione elenco)\" per ottimizzare le singole immagini."
+
+#: admin/template/bir-container.php:20
+msgid "Pause"
+msgstr "Pausa"
+
+#: admin/template/bir-container.php:21 admin/template/part-bulk.php:11
+msgid "Resume"
+msgstr "Riprendi"
+
+#: includes/class-bir-loader.php:252
+msgid "Still to be processed: %s"
+msgstr "Devono essere ancora processate: %s"
+
+#: includes/class-bir-loader.php:249
+msgid "The elapsed time is: %s"
+msgstr "Il tempo totale impiegato è stato: %s"
+
+#: includes/class-bir-loader.php:247
+msgid "The update has finished"
+msgstr "L'aggiornamento è terminato"
+
+#: includes/class-bir-loader.php:246
+msgid "They were spared: <b> %s </b>."
+msgstr "Sono stati risparmiati: <b> %s </b>."
+
+#: includes/class-bir-loader.php:237
+msgid "Updates are paused. Click on resume to continue."
+msgstr "Gli aggiornamenti sono in pausa. Clicca su riprendi per continuare"
+
+#: includes/class-bir-loader.php:241
+msgid "Wait for the end of saving the settings"
+msgstr "Attendi la fine del salvataggio delle impostazioni"
+
+#: includes/class-bir-loader.php:245
+msgid "We are almost there"
+msgstr "Ci siamo quasi"
+
+#. Plugin URI of the plugin
+msgid "https://github.com/giuliopanda/bulk-image-resizer"
+msgstr "https://github.com/giuliopanda/bulk-image-resizer"
+
+#: admin/partials/bulk-image-resizer-popup-activation-plugin.php:18
+msgid "Thank you for downloading Bulk images"
+msgstr "Grazie per aver scaricato Bulk images"

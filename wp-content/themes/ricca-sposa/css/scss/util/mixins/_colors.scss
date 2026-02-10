@@ -1,0 +1,56 @@
+@mixin apply-text-color-themes($map) {
+  @each $theme, $color in $map {
+    &--#{$theme} {
+      color : $color;
+    }
+  }
+}
+@mixin apply-buttons-color-themes($map) {
+  @each $theme, $color in $map {
+    &--#{$theme} {
+      background-color: $color;
+      &:focus,
+      &:visited {
+        color : $color-text--white;
+      }
+      &:hover,
+      &.is-selected{
+        background-color: darken($color,20%);
+      }
+    }
+  }
+}
+@mixin apply-buttons-color-themes-inverse($map) {
+  @each $theme, $color in $map {
+    &--#{$theme}-inverse {
+      position: relative;
+      border-color: $color;
+      color : $color;
+      font-weight: $font-weight--medium;
+      &:before {
+        content: "";
+        position: absolute;
+        background: $color;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: 100%;
+        z-index: -1;
+        @include transition-properties(top 0.09s ease-in);
+      }
+      &:focus,
+      &:visited {
+        color : $color;
+      }
+      &:hover,
+      &.is-selected{
+        color: $color-text--white;
+        font-weight: $font-weight--bold;
+        &:before {
+          top: 0;
+        }
+      }
+
+    }
+  }
+}

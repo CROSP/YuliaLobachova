@@ -1,0 +1,12 @@
+  {
+  "type": "service_account",
+  "project_id": "crosp-310911",
+  "private_key_id": "144d42039fa7cbd003eefcd30b1088c97e5f9b58",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDEPAkuznEpMgfN\nXIy91Os7eHUnMr6Jm4dJ9DiQvEDIDjNWHoE2g4A7gBOtBLvjGMPZzJON70zg+tIx\nKht+9QBGoMJI7fBdaanTIjCMhorAJiCnZ3FZVTMaMsHOpQM0H26FOU2xIF+cqUyi\nmiWEIGn7mZ0tLLT11coioFZY4zkwR/UAZYY71UzmtVlt0GrgYjzILk5Wqs+BI8hV\n+4Lt0nu8KXZRsjo1goJ7fxiis82uYm5uOWY4u3Rm5lGqpBVzpycB679CLvXJcRh3\nv6OzQnOj3RsOAT8b5juubD7d57d9xgT9TBVK4DPL5ShYcPHG4NvOvJzLjkiTe06K\nKpxs2s0LAgMBAAECggEAH6u1gF2Ri5MHXwBlYfaSYojt634inKXtKfqQWI0G2Dgx\nK+CE0oNbDP9TmEnaeGv/oVAFrn4lMRhPbTTnts/xk/SPzA0ZjTynoSue8fHS70Zt\nYGdEYXpr4s9h/Skfq71jl9J9n1fjZoQ3xJ8j7T+oAJM0eAfY9ZDkFz47wWEm0ouP\nfYWOX0vTqddJdF6eq6txfxM2anCtEJLXkXy/ZpYGbsIvJbyXi2fq7aJvB/YrKOdw\nu9LU2fBeSVh1IQgmj4/6NywH6JETDUGa4eZLlfcuQW9DGc+K+WwyNJoZdzrz3zRn\nBjePrcK/G44jFIcn9Olpo4lq/KznJa/VggSCo7dsJQKBgQDiHNqDrjUFc+m17T8W\n+jrzdYMEgitRdqbHmHd3wesUnGvWR5MfuT8dayBmXS4SwhPty5Z9owMe/zmgWgCX\n0odwF4oAilhNth2skmlTgMjASbVhM04OiUKNt38xuh9p9T1wMjYnTsECETmzCFlL\nGNDph9Q8f0Z68i8TdwFRihX1pwKBgQDeLCvZngbkn4k6+jkAbHYvNyYwFRXzXxeo\nOcdjK3tutGzsGYE8cT9r4khTHqS0ANYlMp94tB8zBfsjs/o5aXGbYo1ddKe7YrVK\nlIfn3hW8jPLuHnw60Mnr3WJk78B3dyQYur4TMX3PsgPovtX/H9khFTrCQv9KhApu\nEwcaFC+h/QKBgQCO+lHOjHzoishRCsknHWnjgv4q/qinpZCGi8mXh56/9L1XzQCi\nQcBAOPpO4EL/B4wUhPUPUuHpWtg0plTTrAOKhMf12YVG9o7DDf3eGIRY2wL/iLKm\nDHNyK4MZjajJlpKX/JgzuN/hD8VdiTz1eKa51PMGojCOE9BizZCe3+NM5wKBgQCK\ntp1yM54uJAV0U0I/p3hqpk4rex7HYrnMiLaajk10oyXWi14LNNHaM9/gNaOz10nc\n06yJmjxYiQVyFy7FpbYOxAtrLCiFcG2scOwhsqFzpbUPQu1hc3Z+0yxZxO8wJ6zb\n28xNA3t/r6+NI4lMzr+sTirvmxD1n1c7vpmSiMPsqQKBgQDHGvbxHBdfR0fKFKAu\n2aqQ7/1iS0KdxnSd/8CxCMamQUWPSr+B49p1z1d7nY5X5oyJKeS9vSuxml2KSOPe\nH1XzBJ/lf+7gImMHobBmrbdVxRoDYyEdbbwst8nUQxbQVDK8CrrXMZncci3jyF43\ne45IaB033zpPMUbZaD8NliQBLg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "crosp-service@crosp-310911.iam.gserviceaccount.com",
+  "client_id": "114723408619395105729",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/crosp-service%40crosp-310911.iam.gserviceaccount.com"
+}

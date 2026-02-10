@@ -1,0 +1,531 @@
+# Translation of Plugins - WP Bulk Delete - Stable (latest release) in Russian
+# This file is distributed under the same license as the Plugins - WP Bulk Delete - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2023-09-13 10:48:15+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.1\n"
+"Language: ru\n"
+"Project-Id-Version: Plugins - WP Bulk Delete - Stable (latest release)\n"
+
+#: includes/delele-comments-form-functions.php:188
+#: includes/delele-posts-form-functions.php:395
+#: includes/delele-users-form-functions.php:205
+msgid "1 Month"
+msgstr "1 месяц"
+
+#: includes/delele-comments-form-functions.php:190
+#: includes/delele-posts-form-functions.php:397
+#: includes/delele-users-form-functions.php:207
+msgid "1 Year"
+msgstr "1 год"
+
+#: includes/delele-posts-form-functions.php:822
+msgid "10 Minutes"
+msgstr "10 минут"
+
+#: includes/delele-comments-form-functions.php:191
+#: includes/delele-posts-form-functions.php:398
+#: includes/delele-users-form-functions.php:208
+msgid "2 Years"
+msgstr "2 года"
+
+#: includes/delele-posts-form-functions.php:825
+msgid "30 Minutes"
+msgstr "30 минут"
+
+#: includes/delele-comments-form-functions.php:189
+#: includes/delele-posts-form-functions.php:396
+#: includes/delele-users-form-functions.php:206
+msgid "6 Months"
+msgstr "6 месяцев"
+
+#: includes/class-wpbd-plugin-deactivation.php:50
+msgid "I found a better plugin"
+msgstr "Я нашел плагин лучше"
+
+#: includes/class-wpbd-plugin-deactivation.php:197
+msgid "Skip"
+msgstr "Пропустить"
+
+#: includes/class-wpbd-plugin-deactivation.php:169
+msgid "Submit & Deactivate"
+msgstr "Отправить и деактивировать"
+
+#: includes/class-wpbd-plugin-deactivation.php:230
+msgid "Can you please let us know more about your requirement"
+msgstr "Сообщите, пожалуйста, нам больше информации о ваших требованиях"
+
+#: includes/class-wpbd-plugin-deactivation.php:258
+msgid "If you have a moment, please let us know why you are deactivating:"
+msgstr "Мы будем благодарны, если вы сообщите нам о причинах деактивации"
+
+#: includes/class-wpbd-plugin-deactivation.php:227
+msgid "Can you please let us know more about the feature you want"
+msgstr "Сообщите нам, пожалуйста, какие дополнительные возможности добавить"
+
+#: includes/class-wpbd-plugin-deactivation.php:224
+msgid "Can you please let us know which plugin you found helpful"
+msgstr "Сообщите нам, пожалуйста, какой плагин вы нашли полезным для себя"
+
+#: includes/class-wpbd-plugin-deactivation.php:233
+#: includes/class-wpbd-plugin-deactivation.php:271
+msgid "Write your query here"
+msgstr "Задайте ваш вопрос здесь"
+
+#: includes/class-wpbd-plugin-deactivation.php:217
+msgid "Can you let us know the reason for deactivation (Required)"
+msgstr "Мы будем благодарны, если вы сообщите нам о причинах деактивации (требуется)"
+
+#: includes/class-wpbd-plugin-deactivation.php:214
+msgid "Finding it confusing? let us know so that we can improve the interface"
+msgstr "Неудобно пользоваться? Сообщите нам, пожалуйста, и мы улучшим интерфейс"
+
+#: includes/class-wpbd-plugin-deactivation.php:56
+msgid "Other reasons"
+msgstr "Другие причины"
+
+#: includes/class-wpbd-plugin-deactivation.php:54
+msgid "Plugin didn't work as expected"
+msgstr "Плагин не работал так, как ожидалось"
+
+#: includes/class-wpbd-plugin-deactivation.php:53
+msgid "It's not what I was looking for"
+msgstr "Это не то, что я искал"
+
+#: includes/class-wpbd-plugin-deactivation.php:52
+msgid "Plugin has bugs and it's not working"
+msgstr "В плагине есть ошибки, и он не работает"
+
+#: includes/class-wpbd-plugin-deactivation.php:221
+msgid "Can you please let us know about the bug/issue in detail?"
+msgstr "Не могли бы вы, пожалуйста, сообщить нам об ошибке / проблеме в деталях?"
+
+#: includes/class-wpbd-plugin-deactivation.php:49
+msgid "I couldn't understand how to make it work"
+msgstr "Я не смог понять, как это работает"
+
+#: includes/delele-comments-form-functions.php:196
+#: includes/delele-posts-form-functions.php:403
+#: includes/delele-posts-form-functions.php:467
+#: includes/delele-users-form-functions.php:213
+msgid "days"
+msgstr "дни"
+
+#: includes/delele-comments-form-functions.php:185
+#: includes/delele-posts-form-functions.php:392
+#: includes/delele-posts-form-functions.php:462
+#: includes/delele-users-form-functions.php:202
+msgid "older than"
+msgstr "старше чем"
+
+#: includes/delele-posts-form-functions.php:840
+msgid "Once a Month"
+msgstr "Раз в месяц"
+
+#: includes/delele-posts-form-functions.php:834
+msgid "Once Daily"
+msgstr "Раз в день"
+
+#: includes/delele-posts-form-functions.php:837
+msgid "Once Weekly"
+msgstr "Раз в неделю"
+
+#: includes/delele-posts-form-functions.php:831
+msgid "Twice Daily"
+msgstr "Дважды в день"
+
+#: includes/delele-posts-form-functions.php:790
+msgid "Timezone: (%s)"
+msgstr "Часовой пояс: (%s)"
+
+#: includes/delele-posts-form-functions.php:828
+msgid "Once Hourly"
+msgstr "Каждый час"
+
+#: includes/common-functions.php:261
+msgid "Error in scheduled delete."
+msgstr "Ошибка при запланированном удалении."
+
+#: includes/common-functions.php:256
+msgid "Delete scheduled successfully."
+msgstr "Удаление запланировано успешно."
+
+#: includes/common-functions.php:229 includes/common-functions.php:246
+msgid "Something went wrong when saving scheduled delete."
+msgstr "Что-то пошло не так при сохранении запланированного удаления."
+
+#: includes/common-functions.php:216
+msgid "Scheduled Delete - "
+msgstr "Запланированное удаление - "
+
+#: includes/delele-terms-form-functions.php:87
+msgid "Select the post taxonomy whose terms you want to delete."
+msgstr "Выберите таксономию записей, термины которой вы хотите удалить."
+
+#: includes/delele-comments-form-functions.php:186
+msgid "submitted within last"
+msgstr "отправлено в течение последнего"
+
+#: includes/delele-comments-form-functions.php:183
+msgid "Delete Comments which are"
+msgstr "Удалять комментарии, которые являются"
+
+#: includes/delele-users-form-functions.php:203
+msgid "registered within last"
+msgstr "зарегистрирован в течение последнего"
+
+#: includes/delele-users-form-functions.php:200
+msgid "Delete Users which are"
+msgstr "Удалять пользователей, которые"
+
+#: includes/delele-posts-form-functions.php:845
+msgid "eg: Daily Post Delete"
+msgstr "например: Ежедневное удаление поста"
+
+#: includes/delele-posts-form-functions.php:844
+msgid "Save it as "
+msgstr "Сохраните его как "
+
+#: includes/delele-posts-form-functions.php:819
+msgid "Don't repeat"
+msgstr "Не повторять"
+
+#: includes/delele-posts-form-functions.php:779
+msgid "Delete now"
+msgstr "Удалить сейчас"
+
+#: includes/delele-posts-form-functions.php:781
+msgid "Schedule delete at"
+msgstr "Запланировать удаление на"
+
+#: includes/delele-posts-form-functions.php:784
+msgid "repeat"
+msgstr "повторить"
+
+#: includes/delele-posts-form-functions.php:464
+msgid "posted between"
+msgstr "Опубликовано между"
+
+#: includes/delele-posts-form-functions.php:390
+#: includes/delele-posts-form-functions.php:460
+msgid "Delete Posts which are"
+msgstr "Удалить записи, которые"
+
+#: includes/delele-posts-form-functions.php:393
+#: includes/delele-posts-form-functions.php:463
+msgid "posted within last"
+msgstr "опубликовано в течение последнего"
+
+#: includes/class-delete-api.php:1312
+msgid "Event Schema / Structured Data"
+msgstr "Схема событий/структурированные данные"
+
+#: includes/class-delete-api.php:1311
+msgid "Import Meetup Events"
+msgstr "Импорт мероприятий Meetup"
+
+#: includes/class-delete-api.php:1310
+msgid "Import Eventbrite Events"
+msgstr "Импорт событий Eventbrite"
+
+#: includes/class-delete-api.php:1308
+msgid "WP Event Aggregator"
+msgstr "Агрегатор событий WP"
+
+#: includes/admin/support-page.php:89
+msgid "Plugins you should try"
+msgstr "Плагины, которые вы должны попробовать"
+
+#: includes/admin/admin-pages.php:35
+#: includes/admin/posts/display-delete-posts.php:100
+msgid "Support & Help"
+msgstr "Поддержка и помощь"
+
+#: includes/delele-comments-form-functions.php:201
+#: includes/delele-posts-form-functions.php:408
+#: includes/delele-posts-form-functions.php:472
+#: includes/delele-users-form-functions.php:218
+msgid "End Date"
+msgstr "Дата окончания"
+
+#: includes/delele-comments-form-functions.php:89
+msgid "Spam Comments"
+msgstr "Спам комментарии"
+
+#: includes/delele-comments-form-functions.php:199
+#: includes/delele-posts-form-functions.php:406
+#: includes/delele-posts-form-functions.php:470
+#: includes/delele-users-form-functions.php:216
+msgid "Start Date"
+msgstr "Дата начала"
+
+#: includes/admin/admin-pages.php:38
+msgid "Upgrade to Pro"
+msgstr "Обновление до Pro"
+
+#: includes/delele-users-form-functions.php:303
+#: includes/delele-users-form-functions.php:307
+msgid "Select User"
+msgstr "Выберите пользователя"
+
+#: includes/delele-users-form-functions.php:150
+msgid "User Meta Key"
+msgstr "Мета-ключ пользователя"
+
+#: includes/delele-users-form-functions.php:108
+msgid "Select the user roles from which you want to delete users."
+msgstr "Выберите роли пользователей, из которых вы хотите удалить пользователей."
+
+#: includes/delele-users-form-functions.php:69
+msgid "%d User(s) deleted successfully."
+msgstr "%d пользователей успешно удалены."
+
+#: includes/delele-terms-form-functions.php:52
+msgid "%d Term(s) deleted successfully."
+msgstr "%d Условие(я) успешно удалено(ы)."
+
+#: includes/delele-posts-form-functions.php:747
+msgid "Trash (Deleted Posts) (%d Trash)"
+msgstr "Корзина (удаленные записи) (%d корзина)"
+
+#: includes/delele-posts-form-functions.php:740
+msgid "Revisions (%d Revisions)"
+msgstr "Редакции (%d редакций)"
+
+#: includes/delele-users-form-functions.php:123
+msgid "( %s Users )"
+msgstr "( %s пользователей )"
+
+#: includes/delele-posts-form-functions.php:1195
+msgid "not equal to ( string )"
+msgstr "не равно ( строка )"
+
+#: includes/delele-comments-form-functions.php:431
+msgid "Select post"
+msgstr "Выберите запись"
+
+#: includes/delele-comments-form-functions.php:411
+msgid "Select author"
+msgstr "Выбрать автора"
+
+#: includes/delele-comments-form-functions.php:138
+msgid "( %s Comment(s) )"
+msgstr "( %s Комментарий(ов))"
+
+#: includes/delele-comments-form-functions.php:91
+msgid "Approved Comments"
+msgstr "Одобренные комментарии"
+
+#: includes/delele-comments-form-functions.php:88
+msgid "Pending Comments"
+msgstr "Ожидающие подтверждения комментарии"
+
+#: includes/delele-comments-form-functions.php:59
+msgid "%d comment(s) deleted successfully."
+msgstr "%d комментариев успешно удалены."
+
+#: includes/admin/posts/display-delete-posts.php:145
+#: includes/admin/users/display-delete-users.php:103
+#: includes/admin/users/display-delete-users.php:147
+#: includes/common-functions.php:101
+#: includes/delele-comments-form-functions.php:282
+#: includes/delele-comments-form-functions.php:331
+#: includes/delele-posts-form-functions.php:369
+#: includes/delele-posts-form-functions.php:921
+#: includes/delele-posts-form-functions.php:1024
+#: includes/delele-posts-form-functions.php:1061
+#: includes/delele-posts-form-functions.php:1100
+msgid "Available in Pro version."
+msgstr "Доступно в версии Pro."
+
+#: includes/ajax-functions.php:341 includes/delele-terms-form-functions.php:32
+msgid "Please select required fields for proceed delete operation."
+msgstr "Пожалуйста, выберите обязательные поля для продолжения операции удаления."
+
+#: includes/ajax-functions.php:262 includes/ajax-functions.php:267
+#: includes/ajax-functions.php:273
+msgid "Please select all required fields."
+msgstr "Пожалуйста, выберите все обязательные поля."
+
+#: includes/ajax-functions.php:196
+#: includes/delele-comments-form-functions.php:35
+msgid "Please select Comment status for proceed delete operation."
+msgstr "Выберите Статус комментария, чтобы продолжить операцию удаления."
+
+#: includes/admin/cleanup/cleanup-form.php:39
+#: includes/admin/cleanup/cleanup-form.php:60
+msgid "Nothing to cleanup!!"
+msgstr "Нечего очищать!!"
+
+#: includes/admin/terms/display-delete-terms.php:40
+msgid "Delete Terms"
+msgstr "Удалить условия"
+
+#: includes/delele-comments-form-functions.php:90
+msgid "Trash Comments"
+msgstr "Комментарии в корзине"
+
+#: includes/admin/posts/display-delete-posts.php:145
+#: includes/admin/users/display-delete-users.php:103
+#: includes/admin/users/display-delete-users.php:147
+#: includes/common-functions.php:102
+#: includes/delele-comments-form-functions.php:282
+#: includes/delele-comments-form-functions.php:331
+#: includes/delele-posts-form-functions.php:921
+#: includes/delele-posts-form-functions.php:1024
+#: includes/delele-posts-form-functions.php:1061
+#: includes/delele-posts-form-functions.php:1100
+msgid "Buy Now"
+msgstr "Купить сейчас"
+
+#: wp-bulk-delete.php:75 wp-bulk-delete.php:82
+msgid "Cheatin&#8217; huh?"
+msgstr "Хакер, что ли?"
+
+#: includes/admin/admin-pages.php:25
+#: includes/admin/posts/display-delete-posts.php:73
+msgid "Cleanup"
+msgstr "Очистка"
+
+#: includes/delele-posts-form-functions.php:604
+msgid "Delete permanently"
+msgstr "Удалить навсегда"
+
+#: includes/delele-posts-form-functions.php:695
+#: includes/delele-users-form-functions.php:155
+msgid "Value"
+msgstr "Значение"
+
+#: includes/delele-posts-form-functions.php:602
+msgid "Move to Trash"
+msgstr "Переместить в корзину"
+
+#: includes/delele-posts-form-functions.php:564
+#: includes/delele-posts-form-functions.php:578
+msgid "Then"
+msgstr "Тогда"
+
+#. Author URI of the plugin
+#: wp-bulk-delete.php
+msgid "http://xylusthemes.com"
+msgstr "http://xylusthemes.com"
+
+#. Plugin URI of the plugin
+#: wp-bulk-delete.php
+msgid "http://xylusthemes.com/plugins/wp-bulk-delete/"
+msgstr "http://xylusthemes.com/plugins/wp-bulk-delete/"
+
+#: includes/delele-posts-form-functions.php:146
+#: includes/delele-posts-form-functions.php:205
+#: includes/delele-posts-form-functions.php:634
+msgid "%s"
+msgstr "%s"
+
+#. Author of the plugin
+#: wp-bulk-delete.php
+msgid "Xylus Themes"
+msgstr "Xylus темы"
+
+#. Description of the plugin
+#: wp-bulk-delete.php
+msgid "Bulk delete and cleanup anything like posts, comments, users, meta fields, taxonomy terms. with powerful filter options."
+msgstr "Массовое удаление и очистка всего, например сообщений, комментариев, пользователей, метаполей, терминов таксономии. с мощными фильтрами."
+
+#: includes/delele-posts-form-functions.php:693
+#: includes/delele-posts-form-functions.php:1194
+#: includes/delele-users-form-functions.php:153
+#: includes/delele-users-form-functions.php:178
+msgid "equal to ( string )"
+msgstr "равно ( строка )"
+
+#: includes/delele-posts-form-functions.php:690
+msgid "Custom Fields Key"
+msgstr "Ключ пользовательских полей"
+
+#: includes/delele-posts-form-functions.php:567
+#: includes/delele-posts-form-functions.php:581
+msgid "Don't delete It."
+msgstr "Не удаляйте это."
+
+#: includes/delele-posts-form-functions.php:566
+#: includes/delele-posts-form-functions.php:580
+msgid "Delete It."
+msgstr "Удалите это."
+
+#: includes/delele-posts-form-functions.php:164
+#: includes/delele-posts-form-functions.php:212
+msgid "No post types are there, WP Bulk Delete will not work."
+msgstr "Нет типов записей, WP Bulk Delete не будет работать."
+
+#: includes/delele-posts-form-functions.php:72
+msgid "%d Record deleted successfully."
+msgstr "%d Запись успешно удалена."
+
+#: includes/class-delete-api.php:342
+msgid "%s Trashed Posts Cleaned up"
+msgstr "Очищено %s сообщений в корзине"
+
+#: includes/class-delete-api.php:332
+msgid "%s Auto Drafts Cleaned up"
+msgstr "%s Автоматические черновики очищены"
+
+#: includes/class-delete-api.php:322
+msgid "%s Revisions Cleaned up"
+msgstr "Исправлено %s ревизий"
+
+#: includes/ajax-functions.php:45 includes/ajax-functions.php:156
+#: includes/ajax-functions.php:221 includes/ajax-functions.php:300
+#: includes/ajax-functions.php:366
+#: includes/delele-comments-form-functions.php:64
+#: includes/delele-posts-form-functions.php:77
+#: includes/delele-terms-form-functions.php:57
+#: includes/delele-users-form-functions.php:74
+msgid "Nothing to delete!!"
+msgstr "Нечего удалять!!"
+
+#: includes/admin/cleanup/cleanup-form.php:44 includes/ajax-functions.php:57
+#: includes/ajax-functions.php:168 includes/ajax-functions.php:233
+#: includes/ajax-functions.php:312 includes/ajax-functions.php:378
+#: includes/delele-comments-form-functions.php:76
+#: includes/delele-posts-form-functions.php:89
+#: includes/delele-terms-form-functions.php:36
+#: includes/delele-users-form-functions.php:86
+msgid "Sorry, Your nonce did not verify."
+msgstr "Извините, ваш одноразовый код не проверен."
+
+#: includes/admin/cleanup/cleanup-form.php:27 includes/ajax-functions.php:27
+#: includes/ajax-functions.php:139 includes/ajax-functions.php:192
+#: includes/ajax-functions.php:258 includes/ajax-functions.php:337
+#: includes/delele-comments-form-functions.php:32
+#: includes/delele-posts-form-functions.php:48
+#: includes/delele-terms-form-functions.php:29
+#: includes/delele-users-form-functions.php:35
+msgid "You don't have enough permission for this operation."
+msgstr "У вас недостаточно прав для этой операции."
+
+#: includes/admin/admin-pages.php:28
+#: includes/admin/posts/display-delete-posts.php:82
+#: includes/admin/users/display-delete-users.php:186
+msgid "Delete Users"
+msgstr "Удалить пользователей"
+
+#: includes/admin/admin-pages.php:27
+#: includes/admin/comments/display-delete-comments.php:44
+#: includes/admin/posts/display-delete-posts.php:79
+msgid "Delete Comments"
+msgstr "Удалить комментарии"
+
+#: includes/admin/admin-pages.php:26
+#: includes/admin/posts/display-delete-posts.php:76
+msgid "Delete Posts"
+msgstr "Удалить записи"
+
+#. Plugin Name of the plugin
+#: wp-bulk-delete.php includes/admin/admin-pages.php:23
+#: includes/class-wpbd-plugin-deactivation.php:38
+msgid "WP Bulk Delete"
+msgstr "WP Bulk Delete"

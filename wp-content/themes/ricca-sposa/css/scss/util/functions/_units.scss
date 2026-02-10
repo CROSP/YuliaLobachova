@@ -1,0 +1,35 @@
+@function strip-units($number) {
+  @return $number / ($number * 0 + 1);
+}
+@function px-to-em($target, $context: $font-size--root-px) {
+  @return (strip-units($target) / strip-units($context)) * 1em;
+}
+
+@function px-to-em-coeff($target,$coefficient, $context: $font-size--root-px) {
+  @return (strip-units($target) / (strip-units($coefficient) * strip-units($context))) * 1em;
+}
+
+@function px-to-rem($target, $context: $font-size--root-rem-px) {
+  @return ($target / $context) * 1rem;
+}
+
+@function to-em($value) {
+  @return $value * 1em;
+}
+@function to-px($value) {
+  @return $value * 1px;
+}
+@function to-rem($value) {
+  @return $value * 1rem;
+}
+@function font-size-to-root-proportion($target,$context : $font-size--root-value) {
+  @return font-size-px-to-root-proportion($target,$context);
+}
+@function font-size-px-to-root-proportion($target,$context : $font-size--root-px) {
+  @return strip-units($target)/ strip-units($context);
+}
+
+@function font-size-px-to-em-proportion($target,$context-em : px-to-em($font-size--root)) {
+  @return strip-units($target)/ strip-units($context-em * $font-size--root-px);
+}
+

@@ -1,0 +1,40 @@
+@mixin align-center-vertically-absolute() {
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translate(0%, -50%);
+  -moz-transform: translate(0%, -50%);
+  -ms-transform: translate(0%, -50%);
+  -o-transform: translate(0%, -50%);
+  transform: translate(0%, -50%);
+}
+@mixin align-right {
+  text-align: right;
+}
+@mixin full-width {
+  width: 100%;
+}
+@mixin vertical-align-center {
+  display: inline-block;
+  vertical-align: middle;
+  float: none;
+}
+@mixin align($position : center) {
+  text-align: $position;
+}
+@mixin align-center {
+  text-align: center;
+}
+@mixin full-size-link {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  text-decoration: none;
+  /* Makes sure the link doesn't get underlined */
+  z-index: 100;
+  /* raises anchor tag above everything else in div */
+  background-color: white;
+  /*workaround to make clickable in IE */
+  @include opacity(0);
+}

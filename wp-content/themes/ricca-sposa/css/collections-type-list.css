@@ -1,0 +1,175 @@
+.header {
+    background: #C48E8E;
+}
+.logo svg path, .dresses-social-mobile svg {
+    fill: #fff;
+}
+.header .nav-item a {
+    color: white;
+}
+.header .nav-item.current-menu-item > a {
+    color: #fff;
+}
+.header .nav-item a:before {
+    background: white;
+}
+.social-block {
+    border-top: 0.7px solid #fff;
+}
+.header:after {
+    background: rgb(255 255 255 / 50%);
+}
+.header .nav-item a:hover {
+    color: #fff;
+}
+.header .btn-nav span {
+    background: #fff;
+}
+.header-shop a {
+    color: #fff;
+}
+.language p a {
+    color: #fff;
+}
+.section-collections-list {
+    min-height: 100vh;
+    background: #C48E8E;
+    padding-top: 120px;
+    position: relative;
+}
+.list-collections {
+    margin-top: 17px;
+    margin-left: 221px;
+}
+.collections-list {
+    margin-top: 17px;
+    margin-left: 100px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+}
+.collections-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.collections-menu li {
+    margin-bottom: 7px;   
+}
+.left h2, .right h2 {
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: bold;
+    line-height: 29px;
+    letter-spacing: 0.075em;
+    color: #FAFAFA;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+.collections-menu li a, .collections-item a {
+    text-decoration: none;
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 29px;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    color: #FAFAFA;
+    text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.13);
+    cursor: pointer;
+}
+.collections-list_img {
+    text-align: center;
+}
+.logo-RiccaSposa, .logo-LoveBy {
+    text-align: center;
+    height: 145px;
+}
+.logo-RiccaSposa img {
+    width: 150px;   
+}
+.logo-LoveBy img {
+    width: 350px;
+}
+.back {
+    margin-top: 28px;
+    margin-left: 25px;
+}
+.back span {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 124%;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FAFAFA;
+    text-decoration: none;
+}
+.back a {
+    text-decoration: none;
+    display: flex;
+    align-items: flex-end;
+    height: 12px;
+    width: 198px;
+    justify-content: space-between;
+}
+.dresses-social {
+    position: absolute;
+    left: 0;
+    bottom: 28px;
+    z-index: 1;
+}
+.dresses-social ul {
+    margin: 0;
+    list-style-type: none;
+    display: flex;
+    text-align: left;
+    flex-direction: row;
+    align-content: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    padding-left: 40px;
+}
+.dresses-social ul li {
+    margin-right: 25px;
+}
+@media screen and (max-width: 1028px) {
+    .collections-list { 
+        flex-direction: column;
+        align-items: center;
+    }
+    .collections-menu {
+        text-align: center;
+    }
+    .left {
+        margin-bottom: 50px;   
+    }
+}
+@media screen and (max-width: 1080px) {
+    .header .header-mobile {
+        background: #c48e8e;
+    }
+    .dresses-social {
+        padding: 20px 0 30px;
+        display: flex;
+        justify-content: flex-end;
+        border-top: 0.7px solid rgba(250, 250, 250, 0.65);
+        bottom: 0!important;
+        width: 100%!important;
+    }
+}
+@media screen and (max-width: 530px) {
+    .back {
+        margin-left: 0;
+    }
+}
+@media screen and (max-width: 360px) {
+    .collections-item a {
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,269 @@
+.pr {
+    position: relative;
+}
+/* .mr-37 {
+    margin-right: 37px;
+} */
+.title {
+    padding-top: 160px;
+}
+.dealers-country {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+}
+.dealers-block {
+    display: none;
+}
+.dealers-title {
+	margin: 0;
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #000000;
+}
+.dealers-block_title {
+    display: table;
+    height: 57px;
+    margin: 0 auto;
+    margin-bottom: 80px;
+
+    position: relative;
+}
+.dealers-title_bg {
+    margin: 0;
+    height: 15px;
+    border: none;
+    background: rgba(195, 142, 142, 0.6);
+    width: 1%;
+
+    position: absolute;
+    top: 30px;
+    left: 0;
+    z-index: -1;
+}
+.selected-title {
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 70px;
+}
+#formCountry-selected, #formCity-selected {
+    display: block;
+    width: 310px;
+    height: px;
+    padding-bottom: 18px;
+    border: none;
+    border-bottom: 0.7px solid #000000;;
+}
+.form-dealers_selected {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 73px;
+    flex-wrap: wrap;   
+}
+
+.form-dealers_selected p {
+    margin: 15px 24px;
+}
+.formCountry-label span{
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 119%;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #929292;
+}
+.formCountry-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 310px;
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    z-index: 1;
+}
+
+.form-selected_p {
+    height: 39px;
+}
+.dealers-line {
+    width: 1360px;
+    height: 0.7px;
+    background: #000000;
+    margin:0 auto 61px;
+}
+.dealers-list {
+    max-width: 900px;
+    padding: 0 15px;
+    width: 100%;
+    margin: 0 auto 107px auto;
+}
+.dealers-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.dealers-list ul li {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 119%;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #000000;
+    margin-bottom: 24px;
+    width: 46%;
+}
+.dealers-map #map {
+    background-size: cover !important;
+    max-width: 1362px;
+    width: 100%;
+    height: 447px;
+    border: 1px solid #000000;
+    margin: 0 auto 98px;
+}
+.dealers-country_title {
+    text-align: center;
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    color: #000000;
+    margin-bottom: 75px;
+}
+.dealers-listCountry {
+    padding: 0 21px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.listCountry-btn {
+    background: #C38E8E;
+    border: 1px solid #FAFAFA;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 119%;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    width: 242px;
+    height: 62px;
+    text-align: center;
+    margin:0 18.5px 56px 18.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dealers-map {
+    padding: 0 15px;
+}
+.dealers-map_block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.dealers-map_string {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    letter-spacing: 0.21em;
+    text-transform: uppercase;
+    color: #000000;
+    margin: 22px 0 98px;
+}
+.dealers-map_btn {
+    min-width: 243px;
+    padding: 22px 10px;
+    text-align: center;
+    cursor: pointer;
+    background: #C38E8E;
+    border: none;
+    color: white;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    letter-spacing: 0.21em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.header .btn-nav span {
+    background: #000;
+}
+.header-shop a {
+    color: #000;
+}
+@media screen and (max-width: 768px) {
+    .dealers-list {
+        width: 516px;
+    }
+}
+@media screen and (max-width: 540px) {
+    .dealers-list {
+        width: 316px;
+    }
+	.dealers-list ul {
+		flex-direction: column;
+	}
+	.dealers-list ul li {
+		width: 100%;
+	}
+    .dealers-block_title {
+        width: 228px;
+    }
+    .dealers-title {
+        font-size: 28px;
+    }
+    .dealers-title_bg {
+        height: 11px;
+        top: 15px;
+    }
+    .dealers-country_title {
+        font-size: 24px;
+    }
+    .dealers-map_string {
+        font-size: 10px;
+    }
+    .listCountry-btn {
+        font-size: 16px;
+        width: 220px;
+        height: 50px;
+        margin: 0 18.5px 24px 18.5px;
+    }
+    .dealers-country_title {
+        margin-bottom: 45px;
+    }
+}
+@media screen and (max-width: 359px) {
+    .container-list {
+        flex-direction: column;
+    }
+}

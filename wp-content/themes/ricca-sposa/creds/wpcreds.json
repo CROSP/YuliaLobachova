@@ -1,0 +1,20 @@
+{
+  "https://riccasposa.com/": {
+    "username": "riccasposa",
+    "dress_taxonomy": "dress_collections",
+    "parent_term": 75,
+    "password": "x8OS 7J8Y kKxf x22g LPhg IBMe"
+  },
+  "https://riccasposa.it/": {
+    "username": "ricco",
+    "dress_taxonomy": "",
+    "parent_term": 75,
+    "password": "JlBX Pdgf bx2R j1IQ jDXt aQ9U"
+  },
+  "https://riccasposa.com.ua/": {
+    "dress_taxonomy": "collections",
+    "parent_term": 0,
+    "username": "admin",
+    "password": "1U4f 9Trv bTBE 7QRn B9eu Df3O"
+  }
+}

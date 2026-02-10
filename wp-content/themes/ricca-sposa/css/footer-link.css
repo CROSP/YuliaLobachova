@@ -1,0 +1,119 @@
+.block {
+    padding-top: 160px;
+}
+.block_title {
+    display: table;
+    height: 57px;
+    margin: 0 auto;
+    margin-bottom: 86px;
+
+    position: relative;
+}
+.title-block, .title-block_terms {
+    text-align: center;
+    margin: 0;
+
+    font-family: Cormorant;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+
+    color: #000000;
+}
+.title_bg, .title_bg_terms {
+    margin: 0;
+    height: 15px;
+    border: none;
+    background: rgba(195, 142, 142, 0.6);
+    width: 1%;
+
+    position: absolute;
+    top: 30px;
+    left: 0;
+    z-index: -1;
+}
+.sizeChart-img {
+    text-align: center;
+}
+.deliveryBlock {
+    max-width: 1000px;
+    margin: 0 auto;  
+    text-align: center;
+}
+.returnPolicy-block {
+    max-width: 1000px;
+    margin: 0 auto;  
+    text-align: center;
+}
+.paymentMethods-block, .wholesaleTerms-block {
+    max-width: 1000px;
+    margin: 0 auto;  
+    text-align: center;
+}
+.wholesaleTerms-bloc, .deliveryBlock, .returnPolicy-block, .paymentMethods-block {
+    padding: 0 15px;   
+}
+.wholesaleTerms-block-info {
+    max-width: 1000px;
+    margin: 0 auto; 
+    padding: 0 15px;
+}
+@media screen and (max-width: 1020px) {
+    .title-block, .title-block_terms  {
+     font-size: 38px;   
+    }
+    .title_bg, .title_bg_terms {
+        top: 21px;
+    }
+}
+@media screen and (max-width: 801px) {
+    .title-block, .title-block_terms {
+        font-size: 32px;   
+    }
+    .title_bg, .title_bg_terms {
+        top: 19px;
+        height: 11px;
+    } 
+    .block_title {
+        margin-bottom: 46px;   
+    }
+}
+@media screen and (max-width: 671px) {
+    .title-block, .title-block_terms {
+        font-size: 28px;   
+    }
+    .title_bg, .title_bg_terms {
+        top: 17px;
+        height: 10px;
+    } 
+}
+@media screen and (max-width: 577px) {
+    .title-block_terms {
+        font-size: 22px;   
+    }
+    .title_bg_terms {
+        top: 13px;
+        height: 8px;
+    } 
+    .wholesaleTerms-block-info, .wholesaleTerms-block, .deliveryBlock, .returnPolicy-block, .paymentMethods-block {
+     font-size: 14px;   
+    }
+    .sizeChart-img img {
+        width: 520px;   
+    }
+}
+@media screen and (max-width: 467px) {
+    .title-block_terms, {
+        font-size: 16px;   
+    }
+    .title_bg_terms {
+        top: 9px;
+        height: 7px;
+    } 
+    .sizeChart-img img {
+        width: 400px;   
+    }
+}

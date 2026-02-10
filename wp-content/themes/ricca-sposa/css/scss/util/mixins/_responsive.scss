@@ -1,0 +1,122 @@
+$default-breakpoints--desktop-first: (
+        'xs' : 320px,
+        'sm' : 576px,
+        'md' : 768px,
+        'lg' : 992px,
+        'xl' : 1200px,
+        'xxl' : 1400px
+);
+$default-breakpoints-height--desktop-first: (
+        'xs' : 320px,
+        'sm' : 576px,
+        'md' : 768px,
+        'lg' : 992px,
+        'xl' : 1200px,
+        'xxl' : 1400px
+);
+$default-breakpoints--mobile-first: (
+        'xs' : 320px,
+        'sm' : 576px,
+        'md' : 768px,
+        'lg' : 992px,
+        'xl' : 1200px,
+        'xxl' : 1400px
+);
+@mixin respond-to-less-than($breakpoint-name,$breakpoints:$default-breakpoints--desktop-first) {
+  // Retrieves the value from the key
+  $value: map-get($breakpoints, $breakpoint-name);
+
+  // If the key exists in the map
+  @if $value != null {
+    // Prints a media query based on the value
+    @media only screen and (max-width: $value)  {
+      @content;
+    }
+  }
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint-name}`. "
+        + "Please make sure it is defined in `$breakpoints` map.";
+  }
+}
+@mixin respond-to-less-than-landscape($breakpoint-name,$breakpoints:$default-breakpoints--desktop-first) {
+  // Retrieves the value from the key
+  $value: map-get($breakpoints, $breakpoint-name);
+
+  // If the key exists in the map
+  @if $value != null {
+    // Prints a media query based on the value
+    @media only screen and (max-width: $value) and (orientation:landscape)  {
+      @content;
+    }
+  }
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint-name}`. "
+        + "Please make sure it is defined in `$breakpoints` map.";
+  }
+}
+
+@mixin respond-to-less-than-landscape-height($breakpoint-name,$breakpoints:$default-breakpoints-height--desktop-first) {
+  // Retrieves the value from the key
+  $value: map-get($breakpoints, $breakpoint-name);
+
+  // If the key exists in the map
+  @if $value != null {
+    // Prints a media query based on the value
+    @media only screen and (max-height: $value) and (orientation:landscape)  {
+      @content;
+    }
+  }
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint-name}`. "
+        + "Please make sure it is defined in `$breakpoints` map.";
+  }
+}
+@mixin respond-to-greater-than($breakpoint-name,$breakpoints:$default-breakpoints--mobile-first) {
+  // Retrieves the value from the key
+  $value: map-get($breakpoints, $breakpoint-name);
+
+  // If the key exists in the map
+  @if $value != null {
+    // Prints a media query based on the value
+    @media only screen and (min-width: $value) {
+      @content;
+    }
+  }
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint-name}`. "
+        + "Please make sure it is defined in `$breakpoints` map.";
+  }
+}
+@mixin respond-to-px($breakpoint-value) {
+  @if $breakpoint-value != null {
+    // Prints a media query based on the value
+    @media only screen and (max-width: $breakpoint-value) {
+      @content;
+    }
+  }
+  @else {
+    @warn "Value cannot be null";
+  }
+}
+@mixin respond-to-mobile-first($breakpoint-name,$breakpoints:$default-breakpoints) {
+  // Retrieves the value from the key
+  $value: map-get($breakpoints, $breakpoint-name);
+
+  // If the key exists in the map
+  @if $value != null {
+    // Prints a media query based on the value
+    @media only screen and (min-width: $value) {
+      @content;
+    }
+  }
+
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint-name}`. "
+        + "Please make sure it is defined in `$breakpoints` map.";
+  }
+}

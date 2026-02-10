@@ -1,0 +1,292 @@
+a.partnership-block {
+    padding-top: 160px;
+}
+
+.partnership-title {
+    text-align: center;
+    margin: 0;
+    font-family: Cormorant;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    color: #000000;
+}
+.title-block {
+    display: table;
+    height: 57px;
+    margin: 0 auto 80px;
+
+    position: relative;
+}
+.partnership-title_bg {
+    margin: 0;
+    height: 15px;
+    border: none;
+    background: rgba(195, 142, 142, 0.6);
+    width: 1%;
+
+    position: absolute;
+    top: 30px;
+    left: 0;
+    z-index: -1;
+}
+.partnership-text {
+    width: 745px;
+    height: 85px;
+    margin: 0 auto 80px;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 119%;
+    text-align: center;
+    letter-spacing: 0.15em;
+    color: #000000;
+}
+.partnershipbBtn-form {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 82px;
+}
+
+.partnership-btn {
+    font-family: Cormorant;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    color: #000000;
+    border: 0.7px solid #000000;
+    background: none;
+    cursor: pointer;
+
+    width: 259px;
+    height: 73px;
+}
+.partnership-btn_block:nth-child(2) {
+    margin: 0 135px;
+}
+.partnership-btn_plus {
+    width: 52px;
+    background: white;
+    position: absolute;
+    bottom: -4px;
+    left: 103px;
+    z-index: 1;
+}
+.partnership-btn_plus img {
+    display: block;
+    margin: 0 auto;
+    width: 12px;
+    height: 10px;
+}
+.partnership-btn_block {
+    position: relative;
+    cursor: pointer;
+}
+.partnership-line {
+    width: 1360px;
+    height: 0.7px;
+    background: #000000;
+    margin:0 auto 77px;
+}
+.partnership-form_title{
+    font-family: Montserrat;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 119%;
+    text-align: center;
+    letter-spacing: 0.15em;
+    color: #000000;
+    margin: 0 0 68px;
+}
+.partnership-form_block {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 150px;
+}
+.input-form {
+    width: 465px;
+    height: 50px;
+    border: none;
+    border-bottom: 1px solid #D3D3D3;
+}
+.input-form:focus {
+    outline: 0;
+    border-bottom: 1px solid #C38E8E;
+    color: #C38E8E;
+}
+.label-form {
+    font-family: Montserrat;
+    font-size: 12px;
+    line-height: 119%;
+    letter-spacing: 0.075em;
+    margin: 30px 0 0;
+    color: #929292;
+}
+.span-form {
+    color:#C38E8E; 
+}
+.form-btn {
+    width: 243px;
+    height: 62px;
+    cursor: pointer;
+    background: #C38E8E;
+    border: none;
+    color: white;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    letter-spacing: 0.21em;
+    text-transform: uppercase;
+}
+.form_block-1 {
+    margin-right: 58px;
+}
+.form_block-2 {
+    margin-left: 58px;
+}
+.form-massage {
+    width: 455px;
+    height: 144px;
+    border: none;
+    resize: none;
+    border-bottom: 1px solid #D3D3D3;
+}
+.form-massage:focus-visible {
+    outline: 0;
+    border-bottom: 1px solid #C38E8E;
+    color: #C38E8E;
+}
+.btn-JoiUs {
+    margin: 30px 0 0;
+    text-align: center;
+}
+.p-form {
+    margin: 30px 0 0;
+}
+
+.label-form:hover {
+    color: #C38E8E;
+    cursor: pointer;
+}
+.input-form:hover {
+    border-bottom: 1px solid #C38E8E;
+}
+.partnershipBlock-exlusive {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    text-align: center;
+    letter-spacing: 0.15em;
+    color: #000000;
+    margin-bottom: 79px;
+}
+.partnershipBlock-franchise {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    text-align: center;
+    letter-spacing: 0.15em;
+    color: #000000;
+    margin-bottom: 79px;
+}
+.partnershipBlock-partnership {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 119%;
+    text-align: center;
+    letter-spacing: 0.15em;
+    color: #000000;
+    margin-bottom: 79px;
+}
+.hidden {
+    display: none;
+}
+.active {
+    display: block;
+}
+.header .btn-nav span {
+    background: #000;
+}
+.header-shop a {
+    color: #000;
+}
+.language p a {
+    color: #000;   
+}
+@media screen and (max-width: 1080px) {
+    .partnershipbBtn-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    .partnership-btn_block:nth-child(2) {
+        margin: 48px 0;
+    }
+    .partnership-block {
+        padding: 135px 15px 0 15px;
+    }
+    .title-block, .partnershipbBtn-form {
+        margin: 0 a 56px;
+    }
+    .partnership-text {
+        margin: 0 a 61px;
+    }
+    .partnership-line {
+        margin: 0 auto 44px;
+    }
+    .partnership-form_title {
+        margin: 0 0 20px;
+    }
+    .partnership-form_block {
+        flex-direction: column;
+    }
+    .form_block-1, .form_block-2 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 0 0 0;
+    }
+    .partnership-form {
+        padding: 0 15px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .partnership-text {
+        height: auto;
+        width: auto;
+    }
+    .title-block {
+        width: 313px;
+        height: 30px;
+    }
+    .partnership-title {
+        font-size: 28px;
+    }
+    .partnership-title_bg {
+        top: 12px;
+    }
+}
+@media screen and (max-width: 490px) {
+    .input-form, .form-massage {
+        width: 340px;
+    }
+    .wpcf7-spinner {
+        display: none;
+    }
+    .footer-block_2 span {
+        font-size: 12px;
+    }
+}

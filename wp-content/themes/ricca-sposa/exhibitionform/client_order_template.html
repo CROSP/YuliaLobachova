@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <style type="text/css">
+        table {
+            width: 100%; /* Make tables full width */
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid #000;
+            text-align: left;
+            padding: 8px;
+        }
+        .font0 {
+            font: 10pt Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+
+<table>
+    <tbody>
+    <tr border="none" style="border:none">
+        <td colspan="2" border="none" style="border:none;vertical-align:middle;">
+            <p><img style=" max-height: 100px;" src="https://riccasposa.com/wp-content/uploads/2023/04/RiccaLogo-1.jpg"/></p></td>
+        <td colspan="5" border="none" style="border:none;vertical-align:top;text-align:right;">
+            <div><a href="https://riccasposa.com">www.riccasposa.com</a></div>
+            <div><a href="mailto:info@riccasposa.com">info@riccasposa.com</a></div>
+            <div><a href="tel:380953150600">+38 093-315-06-00</a></div>
+            <div><a href="tel:12065078262">+1 206-507-82-62</a></div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<table>
+    <tbody>
+    <tr>
+        <th colspan="2">COMPANY NAME</th>
+        <td colspan="3">{{COMPANY_NAME}}</td>
+        <th>CONTACT PERSON</th>
+        <td colspan="4">{{CONTACT_PERSON}}</td>
+    </tr>
+    <tr>
+        <th colspan="2">ADDRESS</th>
+        <td colspan="3">{{ADDRESS}}</td>
+        <th>CITY</th>
+        <td colspan="4">{{CITY}}</td>
+    </tr>
+    <tr>
+        <th colspan="2">COUNTRY</th>
+        <td colspan="3">{{COUNTRY}}</td>
+        <th>POST CODE</th>
+        <td colspan="4">{{POST_CODE}}</td>
+    </tr>
+    <tr>
+        <th colspan="2">TEL.</th>
+        <td colspan="3">{{TEL}}</td>
+        <th>FAX</th>
+        <td colspan="4">{{FAX}}</td>
+    </tr>
+    <tr>
+        <th colspan="2">E-MAIL</th>
+        <td colspan="3">{{E_MAIL}}</td>
+        <th>WEBSITE</th>
+        <td colspan="4">{{WEBSITE}}</td>
+    </tr>
+    <tr>
+        <th colspan="2">COMMENTS</th>
+        <td colspan="7">{{COMMENTS}}</td>
+    </tr>
+    <tr>
+        <th>No.</th>
+        <th>Photo</th>
+        <th>MODEL</th>
+        <th>COLOUR</th>
+        <th>SIZE</th>
+        <th>NOTICE</th>
+        <th>ACCESSORIES</th>
+        <th>PRICE PER UNIT {{CURRENCY}}</th>
+        <th>QUANTITY</th>
+        <th>TOTAL/{{CURRENCY}}</th>
+    </tr>
+    {{ITEM_ROWS}}
+    <tr>
+        <th colspan="8">Total Delivery</th>
+        <td>{{TOTAL_DELIVERY}}</td>
+    </tr>
+    <tr>
+        <th colspan="8">TOTAL</th>
+        <td>{{TOTAL}}</td>
+    </tr>
+    <tr>
+        <th colspan="2">DATE</th>
+        <td colspan="3">{{DATE}}</td>
+        <th>SIGNATURE</th>
+        <td colspan="4">{{SIGNATURE}}</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

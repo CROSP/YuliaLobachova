@@ -1,0 +1,952 @@
+# Translation of Plugins - Translate Multilingual sites &#8211; TranslatePress - Stable (latest release) in German
+# This file is distributed under the same license as the Plugins - Translate Multilingual sites &#8211; TranslatePress - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2020-09-13 15:03:05+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/3.0.0-alpha.2\n"
+"Language: de\n"
+"Project-Id-Version: Plugins - Translate Multilingual sites &#8211; TranslatePress - Stable (latest release)\n"
+
+#: languages/translatepress-multilingual.catalog.php:248
+#: partials/addons-settings-page.php:76
+msgid "Configure different menu items for different languages."
+msgstr "Konfiguriere verschiedene Menüeinträge für verschiedene Sprachen."
+
+#: languages/translatepress-multilingual.catalog.php:239
+#: partials/addons-settings-page.php:42
+msgid "These addons extend your translation plugin and are available in the Business and Developer plans."
+msgstr "Diese Add-ons erweitern dein Übersetzungs-Plugin und sind in den Business- und Developer-Tarifen verfügbar."
+
+#: languages/translatepress-multilingual.catalog.php:233
+#: partials/addons-settings-page.php:21
+msgid "These addons extend your translation plugin and are available in the Developer, Business and Personal plans."
+msgstr "Diese Add-ons erweitern dein Übersetzungs-Plugin und sind in den Developer-, Business- und Personal-Tarifen verfügbar."
+
+#: languages/translatepress-multilingual.catalog.php:324
+#: partials/main-settings-page.php:109
+msgid "Add a floating dropdown that follows the user on every page."
+msgstr "Ein fließendes Auswahlmenü hinzufügen, das dem Benutzer auf jeder Seite folgt."
+
+#: languages/translatepress-multilingual.catalog.php:314
+#: partials/main-settings-page.php:58
+msgid "Select Yes if you want to add the subdirectory in the URL for the default language.</br>By selecting Yes, the default language seen by website visitors will become the first one in the \"All Languages\" list."
+msgstr "Ja auswählen, wenn du das Unterverzeichnis der URL für die Standardsprache hinzufügen willst.</br>Mit dieser Wahl wird die Standardsprache Besuchern deiner Website als erste in der „Alle Sprachen“-Liste angezeigt."
+
+#: languages/translatepress-multilingual.catalog.php:313
+#: partials/main-settings-page.php:51
+msgid "Use a subdirectory for the default language"
+msgstr "Unterverzeichnis für die Standardsprache benutzen"
+
+#: languages/translatepress-multilingual.catalog.php:312
+#: partials/main-settings-page.php:45
+msgid "Select Yes if you want to display languages in their native names. Otherwise, languages will be displayed in English."
+msgstr "Ja auswählen, wenn du Sprachen in Ihren Originalnamen anzeigen willst. Sonst werden sie in Englisch angezeigt."
+
+#: languages/translatepress-multilingual.catalog.php:306
+#: partials/main-settings-page.php:22
+msgid "Select the original language of your content."
+msgstr "Die Originalsprache deiner Inhalte wählen."
+
+#: includes/class-translation-manager.php:236
+#: languages/translatepress-multilingual.catalog.php:175
+msgid "Dynamically Added Strings"
+msgstr "Dynamisch hinzugefügte Zeichenfolgen"
+
+#: includes/class-translation-manager.php:152
+#: languages/translatepress-multilingual.catalog.php:159
+msgid "Different Menu Items for each Language"
+msgstr "Verschiedene Menüeinträge für jede Sprache"
+
+#: includes/class-translation-manager.php:150
+#: languages/translatepress-multilingual.catalog.php:157
+msgid "Publish only when translation is complete"
+msgstr "Nur veröffentlichen, wenn Übersetzung fertiggestellt ist"
+
+#: includes/class-translation-manager.php:135
+#: languages/translatepress-multilingual.catalog.php:146
+msgid "Are you sure you want to split this phrase into smaller parts?"
+msgstr "Bist du sicher, dass du diese Phrase in kleinere Teile aufteilen willst?"
+
+#: includes/class-plugin-notices.php:339
+#: languages/translatepress-multilingual.catalog.php:75
+msgid "You are not using a permalink structure! Please <a href=\"%s\">enable</a> one or install our <a href=\"%s\">\"Language by GET parameter\"</a> addon, so that TranslatePress can function properly."
+msgstr "Du benutzt keine Permalink-Struktur! Bitte <a href=\"%s\">aktiviere</a> eine oder installiere unser <a href=\"%s\">\"Language by GET parameter\"</a>-Add-on, damit TranslatePress korrekt funktionieren kann."
+
+#: includes/class-settings.php:451
+#: languages/translatepress-multilingual.catalog.php:101
+msgid "Error! Duplicate URL slug values."
+msgstr "Fehler! Doppelte URL-Titelform-Werte."
+
+#: includes/class-upgrade.php:317 includes/class-upgrade.php:427
+#: languages/translatepress-multilingual.catalog.php:218
+msgid "Back to TranslatePress Settings"
+msgstr "Zurück zu TranslatePress-Einstellungen"
+
+#: includes/class-plugin-notices.php:404
+#: languages/translatepress-multilingual.catalog.php:80
+msgid "NEW: Display different images based on language. Find out <a href=\"https://translatepress.com/docs/image-translation/\" >how to translate images, sliders and more</a> from the TranslatePress editor."
+msgstr "NEU: Verschiedene Bilder basierend auf der Sprache anzeigen. Finde heraus <a href=\"https://translatepress.com/docs/image-translation/\" >wie du Bilder, Slider und mehr</a> im TranslatePress-Editor übersetzt."
+
+#: includes/class-translation-manager.php:93
+#: languages/translatepress-multilingual.catalog.php:110
+msgid "Image source"
+msgstr "Bild-Quelle"
+
+#: includes/class-translation-manager.php:94
+#: languages/translatepress-multilingual.catalog.php:111
+msgid "Alt attribute"
+msgstr "Alt-Attribut"
+
+#: includes/class-translation-manager.php:95
+#: languages/translatepress-multilingual.catalog.php:112
+msgid "Title attribute"
+msgstr "Title-Attribut"
+
+#: includes/class-translation-manager.php:96
+#: languages/translatepress-multilingual.catalog.php:113
+msgid "Anchor link"
+msgstr "Anker-Link"
+
+#: includes/class-translation-manager.php:97
+#: languages/translatepress-multilingual.catalog.php:114
+msgid "Placeholder attribute"
+msgstr "Platzhalter-Attribut"
+
+#: includes/class-translation-manager.php:98
+#: languages/translatepress-multilingual.catalog.php:115
+msgid "Submit attribute"
+msgstr "Attribut übermitteln"
+
+#: includes/class-translation-manager.php:99
+#: languages/translatepress-multilingual.catalog.php:116
+msgid "Text"
+msgstr "Text"
+
+#: includes/class-translation-manager.php:101
+#: languages/translatepress-multilingual.catalog.php:117
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: includes/class-translation-manager.php:103
+#: languages/translatepress-multilingual.catalog.php:119
+msgid "Saving translation..."
+msgstr "Übersetzung speichern..."
+
+#: includes/class-translation-manager.php:106
+#: languages/translatepress-multilingual.catalog.php:122
+msgid "Discard All"
+msgstr "Alles verwerfen"
+
+#: includes/class-translation-manager.php:107
+#: languages/translatepress-multilingual.catalog.php:123
+msgid "Loading Strings..."
+msgstr "Zeichenfolgen laden..."
+
+#: includes/class-translation-manager.php:109
+#: languages/translatepress-multilingual.catalog.php:125
+msgid "Close Editor"
+msgstr "Editor schließen"
+
+#: includes/class-translation-manager.php:110
+#: languages/translatepress-multilingual.catalog.php:126
+msgid "From"
+msgstr "Von"
+
+#: includes/class-translation-manager.php:111
+#: languages/translatepress-multilingual.catalog.php:127
+msgid "To"
+msgstr "In"
+
+#: includes/class-translation-manager.php:114
+#: languages/translatepress-multilingual.catalog.php:130
+msgid "Add Media"
+msgstr "Dateien hinzufügen"
+
+#: includes/class-translation-manager.php:116
+#: languages/translatepress-multilingual.catalog.php:132
+msgid "View As"
+msgstr "Anzeigen als"
+
+#: includes/class-translation-manager.php:120
+#: languages/translatepress-multilingual.catalog.php:134
+msgid "Select or Upload Media"
+msgstr "Medium wählen oder hochladen"
+
+#: includes/class-translation-manager.php:121
+#: languages/translatepress-multilingual.catalog.php:135
+msgid "Use this media"
+msgstr "Diese Medien benutzen"
+
+#: includes/class-translation-manager.php:127
+#: languages/translatepress-multilingual.catalog.php:139
+msgid "Save changes to translation. Shortcut: CTRL(⌘) + S"
+msgstr "Änderungen der Übersetzung speichern. Shortcut: CTRL(⌘) + S"
+
+#: includes/class-translation-manager.php:128
+#: languages/translatepress-multilingual.catalog.php:140
+msgid "Navigate to next string in dropdown list. Shortcut: CTRL(⌘) + ALT + Right Arrow"
+msgstr "Zur nächsten Zeichenfolge in Auswahlliste navigieren. Shortcut: CTRL(⌘) + ALT + Pfeil rechts"
+
+#: includes/class-translation-manager.php:129
+#: languages/translatepress-multilingual.catalog.php:141
+msgid "Navigate to previous string in dropdown list. Shortcut: CTRL(⌘) + ALT + Left Arrow"
+msgstr "Zur vorherigen Zeichenfolge in Auswahlliste navigieren. Shortcut: CTRL(⌘) + ALT + Pfeil links"
+
+#: includes/class-translation-manager.php:130
+#: languages/translatepress-multilingual.catalog.php:142
+msgid "Discard all changes. Shortcut: CTRL(⌘) + ALT + Z"
+msgstr "Alle Änderungen verwerfen. Shortcut: CTRL(⌘) + ALT + Z"
+
+#: includes/class-translation-manager.php:131
+#: languages/translatepress-multilingual.catalog.php:143
+msgid "Discard changes to this text box. To discard changes to all text boxes use shortcut: CTRL(⌘) + ALT + Z"
+msgstr "Änderungen in dieser Textbox verwerfen. Um Änderungen für alle Textfelder zu verwerfen, benutze diesen Shortcut: CTRL(⌘) + ALT + Z"
+
+#: includes/class-translation-manager.php:136
+#: languages/translatepress-multilingual.catalog.php:147
+msgid "This string is not ready for translation yet. <br>Try again in a moment..."
+msgstr "Diese Zeichenfolge ist nicht für die Übersetzung bereit. <br>In einem Moment nochmals versuchen..."
+
+#: includes/class-translation-manager.php:138
+#: languages/translatepress-multilingual.catalog.php:148
+msgid "For this option to work, please update the Browse as other role add-on to the latest version."
+msgstr "Damit diese Option funktioniert, aktualisiere bitte das Add-on Browse as other role auf die neueste Version."
+
+#: includes/class-translation-manager.php:139
+#: languages/translatepress-multilingual.catalog.php:149
+msgid "To translate slugs, please update the SEO Pack add-on to the latest version."
+msgstr "Um Titelformen zu übersetzen, aktualisiere bitte das Add-on SEO Pack auf die neueste Version."
+
+#: includes/class-translation-manager.php:231
+#: languages/translatepress-multilingual.catalog.php:170
+msgid "Slugs"
+msgstr "Titelformen"
+
+#: includes/class-translation-manager.php:234
+#: languages/translatepress-multilingual.catalog.php:173
+msgid "Gettext Strings"
+msgstr "Gettext-Zeichenfolgen"
+
+#: includes/class-translation-manager.php:235
+#: languages/translatepress-multilingual.catalog.php:174
+msgid "Images"
+msgstr "Bilder"
+
+#: includes/class-editor-api-regular-strings.php:48
+#: languages/translatepress-multilingual.catalog.php:28
+msgid "Others"
+msgstr "Andere"
+
+#: includes/google-translate/functions.php:61
+#: languages/translatepress-multilingual.catalog.php:424
+msgid "Your HTTP referrer is: %s"
+msgstr "Dein HTTP-Referrer ist: %s"
+
+#: includes/class-translation-manager.php:144
+#: languages/translatepress-multilingual.catalog.php:152
+msgid "Strings that are user-created cannot be modified, only those from themes and plugins."
+msgstr "Zeichenfolgen, die durch Benutzer erstellt sind, können nicht geändert werden, nur solche von Themes und Plugins."
+
+#: index.php:62 languages/translatepress-multilingual.catalog.php:8
+msgid "<strong>TranslatePress</strong> requires at least PHP version 5.6.20+ to run. It is the <a href=\"%s\">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version."
+msgstr "<strong>TranslatePress</strong> erfordert mindestens PHP-Version 5.6.20+ zum Laufen. Es ist die <a href=\"%s\">Minmalanforderung der aktuellen WordPress-Version</a>. Bitte kontaktiere deinen Server-Administrator, um deine PHP-Version zu aktualisieren."
+
+#: includes/class-edd-sl-plugin-updater.php:695
+#: includes/class-edd-sl-plugin-updater.php:727
+#: includes/class-edd-sl-plugin-updater.php:798
+#: languages/translatepress-multilingual.catalog.php:26
+msgid "An error occurred, please try again."
+msgstr "Ein Fehler ist aufgetreten, bitte erneut versuchen."
+
+#: includes/class-edd-sl-plugin-updater.php:706
+#: languages/translatepress-multilingual.catalog.php:20
+msgid "Your license key expired on %s."
+msgstr "Dein Lizenzschlüssel ist abgelaufen am %s."
+
+#: includes/class-edd-sl-plugin-updater.php:711
+#: languages/translatepress-multilingual.catalog.php:21
+msgid "Your license key has been disabled."
+msgstr "Dein Lizenzschlüssel wurde deaktiviert."
+
+#: includes/class-edd-sl-plugin-updater.php:714
+#: languages/translatepress-multilingual.catalog.php:22
+msgid "Invalid license."
+msgstr "Ungültige Lizenz."
+
+#: includes/class-edd-sl-plugin-updater.php:718
+#: languages/translatepress-multilingual.catalog.php:23
+msgid "Your license is not active for this URL."
+msgstr "Deine Lizenz ist für diese URL nicht aktiv."
+
+#: includes/class-edd-sl-plugin-updater.php:721
+#: languages/translatepress-multilingual.catalog.php:24
+msgid "This appears to be an invalid license key for %s."
+msgstr "Dies scheint kein gültiger Lizenzschlüssel für %s zu sein."
+
+#: includes/class-edd-sl-plugin-updater.php:724
+#: languages/translatepress-multilingual.catalog.php:25
+msgid "Your license key has reached its activation limit."
+msgstr "Dein Lizenzschlüssel hat seine Begrenzung für Aktivierungen erreicht."
+
+#: includes/class-edd-sl-plugin-updater.php:758
+#: languages/translatepress-multilingual.catalog.php:27
+msgid "You have successfully activated your license"
+msgstr "Du hast deine Lizenz erfolgreich aktiviert"
+
+#: languages/translatepress-multilingual.catalog.php:264
+#: partials/license-settings-page.php:25
+msgid "Active on this site"
+msgstr "Auf dieser Website aktivieren"
+
+#: languages/translatepress-multilingual.catalog.php:263
+#: partials/license-settings-page.php:27
+msgid "Your license is invalid"
+msgstr "Deine Lizenz ist ungültig"
+
+#: includes/class-plugin-notices.php:388
+msgid "Your <strong>TranslatePress</strong> license will expire on %1$s. Please %2$sRenew Your Licence%3$s to continue receiving access to product downloads, automatic updates and support."
+msgstr "Deine <strong>TranslatePress</strong>-Lizenz wird am %1$s ablaufen. Bitte %2$sErneuere deine Lizenz%3$s, um weiterhin Zugang zu Produkt-Downloads, automatischen Aktualisierungen und Support zu erhalten."
+
+#: includes/class-edd-sl-plugin-updater.php:215
+msgid "There is a new version of %1$s available. %2$sView version %3$s details%4$s."
+msgstr "Eine neue Version von %1$s ist verfügbar. %2$sZeige Version %3$s Details%4$s."
+
+#: includes/class-edd-sl-plugin-updater.php:223
+msgid "There is a new version of %1$s available. %2$sView version %3$s details%4$s or %5$supdate now%6$s."
+msgstr "Eine neue Version von %1$s ist verfügbar. %2$sZeige Version %3$s Details%4$s oder %5$saktualisiere jetzt%6$s."
+
+#: includes/class-edd-sl-plugin-updater.php:417
+#: languages/translatepress-multilingual.catalog.php:18
+msgid "You do not have permission to install plugin updates"
+msgstr "Du hast keine Berechtigung zum Installieren von Plugin-Updates"
+
+#: includes/class-edd-sl-plugin-updater.php:417
+#: languages/translatepress-multilingual.catalog.php:19
+msgid "Error"
+msgstr "Fehler"
+
+#: includes/class-plugin-notices.php:365
+msgid "Your <strong>TranslatePress</strong> license has expired. <br/>Please %1$sRenew Your Licence%2$s to continue receiving access to product downloads, automatic updates and support. %3$sRenew now %4$s"
+msgstr "Deine <strong>TranslatePress</strong>-Lizenz ist abgelaufen. <br/>Bitte %1$serneuere deine Lizenz%2$s, um weiterhin Zugang zu Produkt-Downloads, automatischen Aktualisierungen und Support zu erhalten. %3$sJetzt erneuern %4$s"
+
+#: includes/class-plugin-notices.php:363
+msgid "Your <strong>TranslatePress</strong> serial number is invalid or missing. <br/>Please %1$sregister your copy%2$s to receive access to automatic updates and support. Need a license key? %3$sPurchase one now%4$s"
+msgstr "Deine <strong>TranslatePress</strong>-Seriennummer ist ungültig oder fehlt. <br/>Bitte %1$sregistriere deine Kopie%2$s, um automatische Aktualisierungen und Support zu erhalten. Du brauchst einen Lizenzschlüssel? %3$sHier einen kaufen%4$s"
+
+#: includes/class-upgrade.php:297
+#: languages/translatepress-multilingual.catalog.php:212
+msgid "Update aborted! Your user account doesn't have the capability to perform database updates."
+msgstr "Aktualisierung abgebrochen! Dein Benutzerkonto hat nicht die Berechtigung, Datenbankaktualisierungen auszuführen."
+
+#: includes/class-upgrade.php:302
+#: languages/translatepress-multilingual.catalog.php:213
+msgid "Update aborted! Invalid nonce."
+msgstr "Aktualisierung abgebrochen! Ungültige Nonce."
+
+#: includes/class-upgrade.php:321
+#: languages/translatepress-multilingual.catalog.php:219
+msgid "Successfully updated database!"
+msgstr "Datenbank erfolgreich aktualisiert!"
+
+#: includes/class-upgrade.php:330
+#: languages/translatepress-multilingual.catalog.php:216
+msgid "Updating database to version %s+"
+msgstr "Datenbank aktualisieren auf Version %s+"
+
+#: includes/class-upgrade.php:334 includes/class-upgrade.php:397
+#: languages/translatepress-multilingual.catalog.php:217
+msgid "Processing table for language %s..."
+msgstr "Tabelle verarbeiten für Sprache %s..."
+
+#: includes/class-upgrade.php:343
+#: languages/translatepress-multilingual.catalog.php:214
+msgid "Update aborted! Incorrect action."
+msgstr "Aktualisierung abgebrochen! Ungültige Aktion."
+
+#: includes/class-upgrade.php:346
+#: languages/translatepress-multilingual.catalog.php:215
+msgid "Update aborted! Incorrect language code."
+msgstr "Aktualisierung abgebrochen! Ungültiger Sprachcode."
+
+#: includes/class-upgrade.php:394 includes/class-upgrade.php:402
+#: languages/translatepress-multilingual.catalog.php:220
+msgid " done."
+msgstr " erledigt."
+
+#: languages/translatepress-multilingual.catalog.php:355
+#: partials/trp-update-database.php:3
+msgid "TranslatePress Database Updater"
+msgstr "TranslatePress Database Updater"
+
+#: includes/class-translation-manager.php:1342
+#: languages/translatepress-multilingual.catalog.php:180
+msgid "<strong>Warning:</strong> Some strings have possibly incorrectly encoded characters. This may result in breaking the queries, rendering the page untranslated in live mode. Consider revising the following strings or their method of outputting."
+msgstr "<strong>Warnung:</strong> Manche Zeichenfolgen haben möglicherweise falsch kodierte Zeichen. Dies kann in abgebrochenen Abfragen resultieren, sodass die Seite im Live-Modus als unübersetzt ausgegeben wird. Bedenke eine Prüfung der folgenden Zeichenfolgen oder der Art ihrer Ausgabe."
+
+#: includes/class-upgrade.php:249
+#: languages/translatepress-multilingual.catalog.php:207
+msgid "TranslatePress data update"
+msgstr "TranslatePress-Datenaktualisierung"
+
+#: includes/class-upgrade.php:249
+#: languages/translatepress-multilingual.catalog.php:208
+msgid "We need to update your translations database to the latest version."
+msgstr "Wir müssen deine Übersetzungs-Datenbank auf die aktuelle Version aktualisieren."
+
+#: includes/class-upgrade.php:250
+#: languages/translatepress-multilingual.catalog.php:210
+msgid "Run the updater"
+msgstr "Den Updater ausführen"
+
+#: languages/translatepress-multilingual.catalog.php:356
+#: partials/trp-update-database.php:7
+msgid "Updating TranslatePress tables"
+msgstr "TranslatePress-Tabellen aktualisieren"
+
+#: languages/translatepress-multilingual.catalog.php:291
+#: partials/main-settings-language-selector.php:9
+msgid "Code"
+msgstr "Code"
+
+#: includes/google-translate/functions.php:60
+#: languages/translatepress-multilingual.catalog.php:423
+msgid "Visit <a href=\"https://cloud.google.com/docs/authentication/api-keys\" target=\"_blank\">this link</a> to see how you can set up an API key, <strong>control API costs</strong> and set HTTP referrer restrictions."
+msgstr "Besuche <a href=\"https://cloud.google.com/docs/authentication/api-keys\" target=\"_blank\">diesen Link</a>, um zu erfahren, wie du einen API-Schlüssel einrichtest, <strong>API-Kosten steuerst</strong> und HTTP-Referrer-Einschränkungen einstellst."
+
+#: languages/translatepress-multilingual.catalog.php:335
+#: partials/test-api-settings-page.php:20
+msgid "HTTP Referrer:"
+msgstr "HTTP-Referrer:"
+
+#: includes/class-settings.php:604
+#: languages/translatepress-multilingual.catalog.php:109
+msgid "Pro Features"
+msgstr "Pro-Funktionen"
+
+#: includes/class-translation-manager.php:146
+#: languages/translatepress-multilingual.catalog.php:153
+msgid "Extra Translation Features"
+msgstr "Extra-Übersetzungs-Funktionen"
+
+#: includes/class-translation-manager.php:147
+#: languages/translatepress-multilingual.catalog.php:154
+msgid "Support for 221 Extra Languages"
+msgstr "Unterstützung für 221 Extra-Sprachen"
+
+#: includes/class-translation-manager.php:148
+#: languages/translatepress-multilingual.catalog.php:155
+msgid "Yoast SEO support"
+msgstr "Yoast-SEO-Unterstützung"
+
+#: includes/class-translation-manager.php:151
+#: languages/translatepress-multilingual.catalog.php:158
+msgid "Translate by Browsing as User Role"
+msgstr "Übersetzung durch Stöbern als Benutzerrolle"
+
+#: includes/class-translation-manager.php:153
+#: languages/translatepress-multilingual.catalog.php:160
+#: partials/addons-settings-page.php:54
+msgid "Automatic User Language Detection"
+msgstr "Automatische Erkennung der Sprache des Benutzers"
+
+#: includes/class-translation-manager.php:155
+#: languages/translatepress-multilingual.catalog.php:162
+msgid "Find Out More"
+msgstr "Mehr erfahren"
+
+#: includes/class-upgrade.php:250
+msgid "IMPORTANT: It is strongly recommended to first backup the database!\\nAre you sure you want to continue?"
+msgstr "WICHTIG: Es wird dringend empfohlen, zuerst die Datenbank zu sichern!\\nBist du sicher, dass du fortfahren willst?"
+
+#: includes/compatibility-functions.php:28
+#: languages/translatepress-multilingual.catalog.php:223
+msgid "<strong>TranslatePress</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server."
+msgstr "<strong>TranslatePress</strong> erfordert die <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP Bibliothek</a></strong>. Bitte kontaktiere deinen Server-Administrator, um diese auf deinem Server zu installieren."
+
+#: includes/compatibility-functions.php:63
+msgid "&hellip;"
+msgstr "&hellip;"
+
+#: languages/translatepress-multilingual.catalog.php:468
+msgid "First by browser language, then IP address (recommended)"
+msgstr "Zuerst nach Browser-Sprache, dann nach IP-Adresse (empfohlen)"
+
+#: languages/translatepress-multilingual.catalog.php:470
+msgid "Only by browser language"
+msgstr "Nur nach Browser-Sprache"
+
+#: languages/translatepress-multilingual.catalog.php:471
+msgid "Only by IP address"
+msgstr "Nur nach IP-Adresse"
+
+#: languages/translatepress-multilingual.catalog.php:473
+msgid "Method of language detection"
+msgstr "Methode der Spracherkennung"
+
+#: languages/translatepress-multilingual.catalog.php:474
+msgid "Select how the language should be detected for first time visitors.<br>The visitor's last displayed language will be remembered through cookies."
+msgstr "Auswählen, wie die Sprache bei Erstbesuchern ermittelt wird.<br>Die dem Besucher zuletzt angezeigte Sprache wird durch Cookies gespeichert."
+
+#: languages/translatepress-multilingual.catalog.php:472
+msgid "WARNING. Cannot determine your language preference based on your current IP.<br>This is most likely because the website is on a local environment."
+msgstr "WARNUNG. Kann deine bevorzugte Sprache basierend auf deiner aktuellen IP nicht zuordnen.<br>Der Grund ist vermutlich, dass deine Website eine lokale Entwicklungsumgebung benutzt."
+
+#: languages/translatepress-multilingual.catalog.php:469
+msgid "First by IP address, then by browser language"
+msgstr "Zuerst nach IP-Adresse, dann nach Browser-Sprache"
+
+#: languages/translatepress-multilingual.catalog.php:307
+#: partials/main-settings-page.php:26
+msgid "WARNING. Changing the default language will invalidate existing translations."
+msgstr "WARNUNG. Das Ändern der Standardsprache macht bestehende Überstzungen ungültig."
+
+#: languages/translatepress-multilingual.catalog.php:308
+#: partials/main-settings-page.php:27
+msgid "Even changing from en_US to en_GB, because they are treated as two different languages."
+msgstr "Auch das Ändern von en_US nach en_GB, denn diese werden als verschiedene Sprachen behandelt."
+
+#: languages/translatepress-multilingual.catalog.php:309
+#: partials/main-settings-page.php:28
+msgid "In most cases changing the default flag is all it is needed: "
+msgstr "In den meisten Fällen genügt es, die Standard-Flagge zu ändern: "
+
+#: languages/translatepress-multilingual.catalog.php:310
+#: partials/main-settings-page.php:29
+msgid "replace the default flag"
+msgstr "die Standard-Flagge ersetzen"
+
+#: languages/translatepress-multilingual.catalog.php:322
+#: partials/main-settings-page.php:98
+msgid "Learn more in our documentation."
+msgstr "Erfahre mehr in unserer Dokumentation."
+
+#: includes/class-translation-manager.php:124
+#: languages/translatepress-multilingual.catalog.php:136
+msgid "Translate"
+msgstr "Übersetzen"
+
+#: includes/class-translation-manager.php:125
+#: languages/translatepress-multilingual.catalog.php:137
+msgid "Translate entire block element"
+msgstr "Gesamtes Block-Element übersetzen"
+
+#: includes/class-translation-manager.php:126
+#: languages/translatepress-multilingual.catalog.php:138
+msgid "Split block to translate strings individually"
+msgstr "Block aufteilen, um Zeichenfolgen individuell zu übersetzen"
+
+#: includes/class-error-manager.php:146 includes/class-plugin-notices.php:341
+#: includes/class-plugin-notices.php:373 includes/class-plugin-notices.php:392
+#: includes/class-plugin-notices.php:406 includes/class-plugin-notices.php:431
+#: includes/class-plugin-notices.php:455 includes/class-reviews.php:119
+#: includes/class-reviews.php:122 includes/class-upgrade.php:816
+#: languages/translatepress-multilingual.catalog.php:45
+msgid "Dismiss this notice."
+msgstr "Hinweis ausblenden."
+
+#: includes/class-settings.php:26
+#: languages/translatepress-multilingual.catalog.php:89
+msgid "Full Language Names"
+msgstr "Vollständige Namen der Sprachen"
+
+#: includes/class-settings.php:27
+#: languages/translatepress-multilingual.catalog.php:90
+msgid "Short Language Names"
+msgstr "Kurznamen der Sprachen"
+
+#: includes/class-settings.php:28
+#: languages/translatepress-multilingual.catalog.php:91
+msgid "Flags with Full Language Names"
+msgstr "Flaggen mit vollständigen Sprachnamen"
+
+#: includes/class-settings.php:29
+#: languages/translatepress-multilingual.catalog.php:92
+msgid "Flags with Short Language Names"
+msgstr "Flaggen mit kurzen Sprachnamen"
+
+#: includes/class-settings.php:30
+#: languages/translatepress-multilingual.catalog.php:93
+msgid "Only Flags"
+msgstr "Nur Flaggen"
+
+#: includes/class-settings.php:492
+#: languages/translatepress-multilingual.catalog.php:102
+msgid "Current Language"
+msgstr "Aktuelle Sprache"
+
+#: includes/class-settings.php:538
+#: languages/translatepress-multilingual.catalog.php:104
+msgid "General"
+msgstr "Allgemein"
+
+#: includes/class-settings.php:543 includes/class-translation-manager.php:438
+#: languages/translatepress-multilingual.catalog.php:105
+msgid "Translate Site"
+msgstr "Website übersetzen"
+
+#: includes/class-settings.php:556
+#: languages/translatepress-multilingual.catalog.php:107
+msgid "License"
+msgstr "Lizenz"
+
+#: includes/class-settings.php:548
+#: languages/translatepress-multilingual.catalog.php:106
+msgid "Addons"
+msgstr "Add-ons"
+
+#: includes/class-translation-manager.php:48
+#: includes/string-translation/class-string-translation.php:91
+msgid "Cheatin&#8217; uh?"
+msgstr "Schummeln, was?"
+
+#: includes/class-translation-manager.php:49
+#: includes/string-translation/class-string-translation.php:92
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Du bist leider nicht berechtigt, auf diese Seite zuzugreifen."
+
+#: includes/class-translation-manager.php:451
+#: languages/translatepress-multilingual.catalog.php:178
+msgid "Translate Page"
+msgstr "Seite übersetzen"
+
+#: includes/class-settings.php:600 includes/class-translation-manager.php:470
+#: languages/translatepress-multilingual.catalog.php:108
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-translation-manager.php:1268
+#: languages/translatepress-multilingual.catalog.php:179
+msgid "Security check"
+msgstr "Sicherheits-Check"
+
+#: includes/class-translation-manager.php:232
+#: languages/translatepress-multilingual.catalog.php:171
+msgid "Meta Information"
+msgstr "Meta-Information"
+
+#: includes/class-translation-manager.php:233
+#: languages/translatepress-multilingual.catalog.php:172
+msgid "String List"
+msgstr "Liste von Zeichenfolgen"
+
+#: includes/class-translation-render.php:153
+#: languages/translatepress-multilingual.catalog.php:181
+msgid "Description"
+msgstr "Beschreibung"
+
+#: includes/class-translation-render.php:159
+#: languages/translatepress-multilingual.catalog.php:182
+msgid "OG Title"
+msgstr "OG-Titel"
+
+#: includes/class-translation-render.php:165
+#: languages/translatepress-multilingual.catalog.php:183
+msgid "OG Site Name"
+msgstr "OG-Website-Name"
+
+#: includes/class-translation-render.php:171
+#: languages/translatepress-multilingual.catalog.php:184
+msgid "OG Description"
+msgstr "OG-Beschreibung"
+
+#: includes/class-translation-render.php:183
+#: languages/translatepress-multilingual.catalog.php:186
+msgid "Twitter Title"
+msgstr "Twitter-Titel"
+
+#: includes/class-translation-render.php:189
+#: languages/translatepress-multilingual.catalog.php:187
+msgid "Twitter Description"
+msgstr "Twitter-Beschreibung"
+
+#: languages/translatepress-multilingual.catalog.php:467
+msgid "Post Slug"
+msgstr "Beitrags-Titelform"
+
+#: includes/class-translation-render.php:199
+#: languages/translatepress-multilingual.catalog.php:189
+msgid "Page Title"
+msgstr "Seitentitel"
+
+#: languages/translatepress-multilingual.catalog.php:357
+msgid "Limit this menu item to the following languages"
+msgstr "Diesen Menüeintrag auf folgende Sprachen einschränken"
+
+#: languages/translatepress-multilingual.catalog.php:229
+#: partials/addons-settings-page.php:3 partials/license-settings-page.php:8
+#: partials/license-settings-page.php:46 partials/main-settings-page.php:5
+#: partials/test-api-settings-page.php:11
+#: partials/trp-remove-duplicate-rows.php:3
+msgid "TranslatePress Settings"
+msgstr "TranslatePress-Einstellungen"
+
+#: languages/translatepress-multilingual.catalog.php:260
+#: partials/license-settings-page.php:14
+msgid "License Key"
+msgstr "Lizenzschlüssel"
+
+#: languages/translatepress-multilingual.catalog.php:265
+#: partials/license-settings-page.php:38
+msgid "Enter your license key."
+msgstr "Gib deinen Lizenzschlüssel ein."
+
+#: languages/translatepress-multilingual.catalog.php:261
+#: partials/license-settings-page.php:32
+msgid "Activate License"
+msgstr "Lizenz aktivieren"
+
+#: languages/translatepress-multilingual.catalog.php:262
+#: partials/license-settings-page.php:22
+msgid "Deactivate License"
+msgstr "Lizenz deaktivieren"
+
+#: languages/translatepress-multilingual.catalog.php:289
+#: partials/main-settings-language-selector.php:7
+msgid "Language"
+msgstr "Sprache"
+
+#: languages/translatepress-multilingual.catalog.php:292
+#: partials/main-settings-language-selector.php:10
+msgid "Slug"
+msgstr "Titelform"
+
+#: includes/class-install-plugins.php:34 includes/class-settings.php:162
+#: languages/translatepress-multilingual.catalog.php:64
+msgid "Active"
+msgstr "Aktiv"
+
+#: languages/translatepress-multilingual.catalog.php:296
+#: partials/main-settings-language-selector.php:60
+msgid "Are you sure you want to remove this language?"
+msgstr "Bist du sicher, dass du diese Sprache entfernen willst?"
+
+#: includes/class-advanced-tab.php:510 includes/class-advanced-tab.php:521
+#: includes/class-advanced-tab.php:615 includes/class-advanced-tab.php:646
+#: languages/translatepress-multilingual.catalog.php:13
+#: partials/main-settings-language-selector.php:60
+msgid "Remove"
+msgstr "Entfernen"
+
+#: languages/translatepress-multilingual.catalog.php:297
+#: partials/main-settings-language-selector.php:73
+msgid "Choose..."
+msgstr "Wählen..."
+
+#: includes/class-advanced-tab.php:521 includes/class-advanced-tab.php:646
+#: languages/translatepress-multilingual.catalog.php:14
+#: partials/main-settings-language-selector.php:102
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: languages/translatepress-multilingual.catalog.php:288
+#: partials/main-settings-language-selector.php:2
+msgid "All Languages"
+msgstr "Alle Sprachen"
+
+#: languages/translatepress-multilingual.catalog.php:302
+#: partials/main-settings-language-selector.php:120
+msgid "Not only are you getting extra features and premium support, but you also help fund the future development of TranslatePress."
+msgstr "Du bekommst nicht nur Extra-Funktionen und Premium-Support, du unterstützt auch die fortlaufende Entwicklung von TranslatePress."
+
+#: languages/translatepress-multilingual.catalog.php:305
+#: partials/main-settings-page.php:11
+msgid "Default Language"
+msgstr "Standardsprache"
+
+#: languages/translatepress-multilingual.catalog.php:311
+#: partials/main-settings-page.php:38
+msgid "Native language name"
+msgstr "Name der Originalsprache"
+
+#: languages/translatepress-multilingual.catalog.php:268
+#: partials/machine-translation-settings-page.php:12
+#: partials/main-settings-page.php:41 partials/main-settings-page.php:54
+#: partials/main-settings-page.php:67
+msgid "No"
+msgstr "Nein"
+
+#: includes/class-advanced-tab.php:313 includes/class-error-manager.php:172
+#: languages/translatepress-multilingual.catalog.php:11
+#: partials/machine-translation-settings-page.php:13
+#: partials/machine-translation-settings-page.php:117
+#: partials/machine-translation-settings-page.php:150
+#: partials/main-settings-page.php:42 partials/main-settings-page.php:55
+#: partials/main-settings-page.php:68
+msgid "Yes"
+msgstr "Ja"
+
+#: languages/translatepress-multilingual.catalog.php:315
+#: partials/main-settings-page.php:64
+msgid "Force language in custom links"
+msgstr "Sprache in individuellen Links erzwingen"
+
+#: languages/translatepress-multilingual.catalog.php:316
+#: partials/main-settings-page.php:71
+msgid "Select Yes if you want to force custom links without language encoding to keep the currently selected language."
+msgstr "Ja auswählen, falls du erzwingen willst, dass individuelle Links ohne Sprachkodierung die aktuell ausgewählte Sprache behalten."
+
+#: includes/google-translate/functions.php:40
+#: languages/translatepress-multilingual.catalog.php:422
+msgid "Google Translate API Key"
+msgstr "Google-Translate-API-Schlüssel"
+
+#: languages/translatepress-multilingual.catalog.php:317
+#: partials/main-settings-page.php:77
+msgid "Language Switcher"
+msgstr "Sprachumschalter"
+
+#: languages/translatepress-multilingual.catalog.php:318
+#: partials/main-settings-page.php:80
+msgid "Shortcode "
+msgstr "Shortcode "
+
+#: languages/translatepress-multilingual.catalog.php:319
+#: partials/main-settings-page.php:85
+msgid "Use shortcode on any page or widget."
+msgstr "Shortcode auf irgendeiner Seite oder Widget benutzen."
+
+#: languages/translatepress-multilingual.catalog.php:320
+#: partials/main-settings-page.php:89
+msgid "Menu item"
+msgstr "Menüeintrag"
+
+#: languages/translatepress-multilingual.catalog.php:323
+#: partials/main-settings-page.php:102
+msgid "Floating language selection"
+msgstr "Fließende Sprachauswahl"
+
+#: languages/translatepress-multilingual.catalog.php:337
+#: partials/test-api-settings-page.php:23
+msgid "Response:"
+msgstr "Antwort:"
+
+#: languages/translatepress-multilingual.catalog.php:338
+#: partials/test-api-settings-page.php:27
+msgid "Response Body:"
+msgstr "Antwort-Body:"
+
+#: languages/translatepress-multilingual.catalog.php:339
+#: partials/test-api-settings-page.php:32
+msgid "Entire Response From wp_remote_get():"
+msgstr "Gesamte Antwort von wp_remote_get():"
+
+#: includes/class-translation-manager.php:102
+#: languages/translatepress-multilingual.catalog.php:118
+msgid "Save translation"
+msgstr "Übersetzung speichern"
+
+#: includes/class-translation-manager.php:108
+#: languages/translatepress-multilingual.catalog.php:124
+msgid "Select string to translate..."
+msgstr "Zeichenfolge zum Übersetzen auswählen..."
+
+#: includes/class-translation-manager.php:113
+#: languages/translatepress-multilingual.catalog.php:129
+msgid "Previous"
+msgstr "Zurück"
+
+#: includes/class-translation-manager.php:112
+#: languages/translatepress-multilingual.catalog.php:128
+msgid "Next"
+msgstr "Weiter"
+
+#: includes/class-translation-manager.php:358
+msgid "Current User"
+msgstr "Aktueller Benutzer"
+
+#: includes/class-translation-manager.php:359
+msgid "Logged Out"
+msgstr "Abgemeldet"
+
+#: includes/class-translation-manager.php:117
+#: languages/translatepress-multilingual.catalog.php:133
+msgid "Available in our Pro Versions"
+msgstr "Verfügbar in unseren Pro-Versionen"
+
+#: includes/class-translation-manager.php:104
+#: languages/translatepress-multilingual.catalog.php:120
+msgid "You have unsaved changes!"
+msgstr "Du hast ungespeicherte Änderungen!"
+
+#: includes/class-translation-manager.php:105
+#: languages/translatepress-multilingual.catalog.php:121
+msgid "Discard changes"
+msgstr "Änderungen verwerfen"
+
+#: includes/class-translation-manager.php:115
+#: languages/translatepress-multilingual.catalog.php:131
+msgid "Other languages"
+msgstr "Andere Sprachen"
+
+#: includes/class-translation-manager.php:142
+#: languages/translatepress-multilingual.catalog.php:150
+msgid "You can add a new language from <a href=\"%s\">Settings->TranslatePress</a>"
+msgstr "Du kannst eine neue Sprache hinzufügen auf <a href=\"%s\">Einstellungen->TranslatePress</a>"
+
+#: includes/class-translation-manager.php:143
+#: languages/translatepress-multilingual.catalog.php:151
+msgid "However, you can still use TranslatePress to <strong style=\"background: #f5fb9d;\">modify gettext strings</strong> available in your page."
+msgstr "Du kannst TranslatePress trotzdem benutzen, um <strong style=\"background: #f5fb9d;\">deine gettext-Zeichenfolgen zu ändern</strong>, die auf deiner Seite verfügbar sind."
+
+#: includes/class-translation-manager.php:149
+#: languages/translatepress-multilingual.catalog.php:156
+msgid "Translate SEO Title, Description, Slug"
+msgstr "SEO-Titel, Beschreibung, Titelform übersetzen"
+
+#: includes/class-translation-manager.php:154
+#: languages/translatepress-multilingual.catalog.php:161
+msgid "Supported By Real People"
+msgstr "Unterstützt von realen Personen"
+
+#: languages/translatepress-multilingual.catalog.php:491
+msgid " TranslatePress Settings"
+msgstr " TranslatePress-Einstellungen"
+
+#: languages/translatepress-multilingual.catalog.php:490
+msgid "Translator"
+msgstr "Übersetzer"
+
+#: languages/translatepress-multilingual.catalog.php:492
+msgid "Allow this user to translate the website."
+msgstr "Diesem Benutzer die Übersetzung der Website ermöglichen."
+
+#: languages/translatepress-multilingual.catalog.php:256
+#: partials/advanced-settings-page.php:16
+#: partials/machine-translation-settings-page.php:161
+#: partials/main-settings-page.php:159
+msgid "Save Changes"
+msgstr "Einstellungen speichern "
+
+#. Plugin Name of the plugin
+msgid "TranslatePress - Multilingual"
+msgstr "TranslatePress - Multilingual"
+
+#. Plugin URI of the plugin
+msgid "https://translatepress.com/"
+msgstr "https://translatepress.com/"
+
+#. Author of the plugin
+msgid "Cozmoslabs, Razvan Mocanu, Madalin Ungureanu, Cristophor Hurduban"
+msgstr "Cozmoslabs, Razvan Mocanu, Madalin Ungureanu, Cristophor Hurduban"
+
+#. Author URI of the plugin
+msgid "https://cozmoslabs.com/"
+msgstr "https://cozmoslabs.com/"
+
+#: partials/main-settings-page.php:97
+msgid "Go to  %1$s Appearance -> Menus%2$s to add languages to the Language Switcher in any menu."
+msgstr "Gehe zu  %1$s Design -> Menüs%2$s, um dem Sprachumschalter Sprachen in beliebigen Menüs hinzuzufügen."
+
+#: includes/google-translate/functions.php:5
+#: languages/translatepress-multilingual.catalog.php:421
+msgid "Google Translate v2"
+msgstr "Google Translate v2"
+
+#: includes/advanced-settings/exclude-gettext-strings.php:9
+#: languages/translatepress-multilingual.catalog.php:389
+msgid "Gettext String"
+msgstr "Gettext-Zeichenfolge"

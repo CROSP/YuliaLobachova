@@ -1,0 +1,3 @@
+@mixin rounded-corners($value : 50%) {
+  border-radius: $value;
+}

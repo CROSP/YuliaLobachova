@@ -1,0 +1,49 @@
+<div class="col-12 col-md-4 em-event em-item" data-href="#_EVENTURL" style="--default-border:#_CATEGORYCOLOR">
+    <div class="em-item-image {no_image}has-placeholder{/no_image}">
+        <div class="em-item-image-wrapper">
+            {has_image}
+            #_EVENTIMAGE{medium}
+            {/has_image}
+            {no_image}
+            <div class="em-item-image-placeholder">
+                <i class="fas fa-calendar"></i>
+                <div class="date">
+                    <span class="day">#d</span>
+                    <span class="month">#M</span>
+                </div>
+            </div>
+            {/no_image}
+        </div>
+    </div>
+    <div class="em-item-info">
+        <h3 class="em-item-title">#_EVENTLINK</h3>
+        <div class="em-event-meta em-item-meta">
+            <div class="em-item-meta-line em-event-date em-event-meta-datetime">
+                <i class=" fa-thin fa-calendar"></i>
+                <span>#_{M j} - #@_{M j}</span>
+            </div>
+            {has_location_venue}
+            <div class="em-item-meta-line em-event-location">
+                <i class="fa-thin fa-location-check"></i>
+                <div class="em-item-meta__location-link">
+                    #_LOCATIONLINK
+                </div>
+            </div>
+            {/has_location_venue}
+            <div class="em-item-meta-line em-event-booth" data-booth="#_ATT{booth}">
+                <i class="fa-thin fa-presentation"></i>
+                <span>#_ATT{booth}</span>
+            </div>
+            <div class="em-item-meta-line em-event-collections #_ATT{event_has_collection}">
+                <div class="em-item-meta__icon">
+                    <img class="collections-icon" alt="Event collections"
+                         src="/wp-content/uploads/2024/05/dress-clothing-clothes-svgrepo-com-1.svg"/>
+                </div>
+                #_ATT{event_collections}
+            </div>
+            <div class="em-button-wrapper">
+                <a class="more-info-link-button button button--dark-filled" href="#_EVENTURL"><span>More details</span></a>
+            </div>
+        </div>
+    </div>
+</div>

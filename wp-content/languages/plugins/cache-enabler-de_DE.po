@@ -1,0 +1,268 @@
+# Translation of Plugins - Cache Enabler - Stable (latest release) in German
+# This file is distributed under the same license as the Plugins - Cache Enabler - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-02-11 17:25:44+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.1\n"
+"Language: de\n"
+"Project-Id-Version: Plugins - Cache Enabler - Stable (latest release)\n"
+
+#. translators: 1. Cache Enabler 2. /path/to/wp-content/cache 3. 755 4. file
+#. permissions
+#: inc/cache_enabler.class.php:2377
+msgid "%1$s requires the directory %2$s to exist and be writable (mode %3$s, for example). Please create it and/or change its %4$s."
+msgstr "%1$s erfordert, dass das Verzeichnis %2$s existiert und beschreibbar ist (z. B. im Modus %3$s). Bitte erstelle es und/oder ändere dessen %4$s."
+
+#: inc/cache_enabler_cli.class.php:92
+msgid "Sites cache cleared."
+msgstr "Der Websites-Cache wurde gelöscht."
+
+#: inc/cache_enabler_cli.class.php:82
+msgid "Page cache cleared."
+msgstr "Der Seiten-Cache wurde gelöscht."
+
+#: inc/cache_enabler_cli.class.php:80
+msgid "Pages cache cleared."
+msgstr "Der Seiten-Cache wurde gelöscht."
+
+#: inc/cache_enabler.class.php:2763
+msgid "Save Changes and Clear Site Cache"
+msgstr "Änderungen speichern und Website-Cache leeren"
+
+#: inc/cache_enabler.class.php:2762
+msgid "Save Changes"
+msgstr "Änderungen speichern"
+
+#: inc/cache_enabler.class.php:2752
+msgid "A regex matching cookies that should bypass the cache."
+msgstr "Ein regulärer Ausdruck, der mit Cookies übereinstimmt, die den Zwischenspeicher umgehen sollen."
+
+#: inc/cache_enabler.class.php:2749
+msgid "Cookies"
+msgstr "Cookies"
+
+#: inc/cache_enabler.class.php:2744 inc/cache_enabler.class.php:2754
+msgid "Default if unset:"
+msgstr "Standard, wenn nicht gesetzt:"
+
+#: inc/cache_enabler.class.php:2742
+msgid "A regex matching query strings that should bypass the cache."
+msgstr "Ein regulärer Ausdruck, der Abfragezeichenfolgen entspricht, die den Zwischenspeicher umgehen sollen."
+
+#: inc/cache_enabler.class.php:2739
+msgid "Query Strings"
+msgstr "Abfragezeichenfolgen"
+
+#: inc/cache_enabler.class.php:2733
+msgid "A regex matching page paths that should bypass the cache."
+msgstr "Ein regulärer Ausdruck, der Seitenpfaden entspricht, die den Zwischenspeicher umgehen sollen."
+
+#: inc/cache_enabler.class.php:2730
+msgid "Page Paths"
+msgstr "Seitenpfade"
+
+#: inc/cache_enabler.class.php:2725 inc/cache_enabler.class.php:2734
+#: inc/cache_enabler.class.php:2743 inc/cache_enabler.class.php:2753
+msgid "Example:"
+msgstr "Beispiel:"
+
+#. translators: %s: ,
+#: inc/cache_enabler.class.php:2720
+msgid "Post IDs separated by a %s that should bypass the cache."
+msgstr "Durch ein %s getrennte Beitrags-IDs, die den Zwischenspeicher umgehen sollen."
+
+#: inc/cache_enabler.class.php:2713
+msgid "Post IDs"
+msgstr "Beitrags-IDs"
+
+#: inc/cache_enabler.class.php:2709
+msgid "Cache Exclusions"
+msgstr "Cache-Ausnahmen"
+
+#. translators: %s: Form field control for 'excluding' or 'including' inline
+#. CSS and JavaScript during HTML minification.
+#: inc/cache_enabler.class.php:2698
+msgid "Minify HTML in cached pages %s inline CSS and JavaScript."
+msgstr "HTML in zwischengespeicherten Seiten, %s Inline-CSS und -JavaScript, verkleinern."
+
+#: inc/cache_enabler.class.php:2689
+msgid "including"
+msgstr "einschließlich"
+
+#: inc/cache_enabler.class.php:2688
+msgid "excluding"
+msgstr "ausgenommen"
+
+#: inc/cache_enabler.class.php:2681
+msgid "Minification"
+msgstr "Minimierung"
+
+#: inc/cache_enabler.class.php:2676
+msgid "Create a cached version pre-compressed with Gzip."
+msgstr "Eine mit Gzip vorkomprimierte Cache-Variante erstellen."
+
+#: inc/cache_enabler.class.php:2676
+msgid "Create a cached version pre-compressed with Brotli or Gzip."
+msgstr "Eine mit Brotli oder Gzip vorkomprimierte Cache-Variante erstellen."
+
+#: inc/cache_enabler.class.php:2669
+msgid "Create a cached version for mobile devices."
+msgstr "Eine Cache-Variante für mobile Geräte erstellen."
+
+#. translators: %s: Optimus
+#: inc/cache_enabler.class.php:2659
+msgid "Create a cached version for WebP support. Convert your images to WebP with %s."
+msgstr "Eine Cache-Variante für WebP-Unterstützung erstellen. Konvertiere deine Bilder mit %s nach WebP."
+
+#: inc/cache_enabler.class.php:2653
+msgid "Versions"
+msgstr "Varianten"
+
+#: inc/cache_enabler.class.php:2648
+msgid "Clear the site cache if a plugin has been activated or deactivated."
+msgstr "Den Website-Cache leeren, wenn ein Plugin aktiviert oder deaktiviert wird."
+
+#: inc/cache_enabler.class.php:2641
+msgid "Clear the site cache if a user has been added, updated, or deleted (instead of the user cache)."
+msgstr "Den Website-Cache leeren, wenn ein Benutzer hinzugefügt, aktualisiert oder gelöscht wurde (anstelle des Benutzer-Caches)."
+
+#: inc/cache_enabler.class.php:2634
+msgid "Clear the site cache if a term has been added, updated, or deleted (instead of the term cache)."
+msgstr "Den Website-Cache leeren, wenn ein Begriff hinzugefügt, aktualisiert oder gelöscht wurde (anstelle des Begriffs-Caches)."
+
+#: inc/cache_enabler.class.php:2627
+msgid "Clear the site cache if a comment has been posted, updated, spammed, or trashed (instead of the comment cache)."
+msgstr "Den Website-Cache leeren, wenn ein Kommentar veröffentlicht, aktualisiert, als Spam markiert oder in den Papierkorb verschoben wurde (anstelle des Kommentar-Caches)."
+
+#: inc/cache_enabler.class.php:2620
+msgid "Clear the site cache if any post type has been published, updated, or trashed (instead of the post cache)."
+msgstr "Den Website-Cache leeren, wenn ein Inhaltstyp veröffentlicht, aktualisiert oder in den Papierkorb verschoben wurde (anstelle des Beitrags-Caches)."
+
+#: inc/cache_enabler.class.php:2617
+msgid "Clearing"
+msgstr "Bereinigung"
+
+#. translators: %s: Form field input for number of hours.
+#: inc/cache_enabler.class.php:2609
+msgid "Cached pages expire %s hours after being created."
+msgstr "Zwischengespeicherte Seiten verfallen %s Stunden nach ihrer Erstellung."
+
+#: inc/cache_enabler.class.php:2601
+msgid "Expiration"
+msgstr "Gültigkeit"
+
+#: inc/cache_enabler.class.php:2597
+msgid "Cache Behavior"
+msgstr "Cache-Verhalten"
+
+#. translators: %s: KeyCDN
+#: inc/cache_enabler.class.php:2585
+msgid "Combine Cache Enabler with %s for even better WordPress performance and achieve the next level of caching with a CDN."
+msgstr "Kombiniere Cache Enabler mit %s für eine noch bessere WordPress-Performance und erreiche mit einem CDN die nächste Stufe der Zwischenspeicherung."
+
+#. translators: 1. Cache Enabler 2. define( 'WP_CACHE', true ); 3.
+#. wp-config.php 4. require_once ABSPATH . 'wp-settings.php';
+#: inc/cache_enabler.class.php:2570
+msgid "%1$s requires %2$s to be set. Please set this in the %3$s file (must be before %4$s)."
+msgstr "Für %1$s muss %2$s gesetzt sein. Bitte schreibe dies in die Datei %3$s (muss vor %4$s sein)."
+
+#: inc/cache_enabler.class.php:2402 inc/cache_enabler.class.php:2562
+msgid "Cache Enabler Settings"
+msgstr "Cache-Enabler-Einstellungen"
+
+#. translators: 1. Autoptimize 2. Cache Enabler Settings
+#: inc/cache_enabler.class.php:2397
+msgid "%1$s HTML optimization is enabled. Please disable HTML minification in the %2$s."
+msgstr "%1$s HTML-Optimierung ist aktiviert. Bitte deaktiviere die HTML-Minimierung in den %2$s."
+
+#: inc/cache_enabler.class.php:2384
+msgid "file permissions"
+msgstr "Dateiberechtigungen"
+
+#: inc/cache_enabler.class.php:2355
+msgid "Permalink Settings"
+msgstr "Permalink-Einstellungen"
+
+#. translators: 1. Cache Enabler 2. Permalink Settings
+#: inc/cache_enabler.class.php:2350
+msgid "%1$s requires a custom permalink structure. Please enable a custom structure in the %2$s."
+msgstr "%1$s erfordert eine individuelle Permalink-Struktur. Bitte aktiviere eine individuelle Struktur in den %2$s."
+
+#. translators: 1. Cache Enabler 2. /path/to/index.php 3.
+#. CACHE_ENABLER_INDEX_FILE 4. wp-config.php
+#: inc/cache_enabler.class.php:2335
+msgid "%1$s was unable to find the WordPress installation directory index file at %2$s. Please define the %3$s constant in your %4$s file as the full path to the location of this file."
+msgstr "%1$s konnte die Indexdatei des WordPress-Installationsverzeichnisses unter %2$s nicht finden. Bitte definiere die Konstante %3$s in deiner %4$s-Datei als den vollständigen Pfad zum Speicherort dieser Datei."
+
+#. translators: 1. Cache Enabler 2. advanced-cache.php 3.
+#. /path/to/wp-content/plugins/cache-enabler 4. /path/to/wp-content
+#: inc/cache_enabler.class.php:2320
+msgid "%1$s was unable to create the required %2$s drop-in file. You can manually create it by locating the sample file in the %3$s directory, editing it as needed, and then saving it in the %4$s directory."
+msgstr "%1$s war nicht in der Lage, die erforderliche Drop-in-Datei %2$s zu erstellen. Du kannst sie manuell erstellen, indem du die Beispieldatei im Verzeichnis %3$s suchst, sie nach Bedarf bearbeitest und sie dann im Verzeichnis %4$s speicherst."
+
+#. translators: 1. Cache Enabler 2. WordPress version (e.g. 5.1)
+#: inc/cache_enabler.class.php:2307
+msgid "%1$s requires WordPress %2$s or higher to function properly. Please update WordPress or disable the plugin."
+msgstr "%1$s erfordert WordPress %2$s oder höher, um richtig zu funktionieren. Bitte aktualisiere WordPress oder deaktiviere das Plugin."
+
+#. translators: 1. Cache Enabler 2. PHP version (e.g. 5.6)
+#: inc/cache_enabler.class.php:2294
+msgid "%1$s requires PHP %2$s or higher to function properly. Please update PHP or disable the plugin."
+msgstr "%1$s erfordert PHP %2$s oder höher, um richtig zu funktionieren. Bitte aktualisiere PHP oder deaktiviere das Plugin."
+
+#: inc/cache_enabler.class.php:1377 inc/cache_enabler_cli.class.php:70
+#: inc/cache_enabler_cli.class.php:94
+msgid "Site cache cleared."
+msgstr "Der Website-Cache wurde gelöscht."
+
+#: inc/cache_enabler.class.php:1377 inc/cache_enabler_cli.class.php:70
+msgid "Network cache cleared."
+msgstr "Der Netzwerk-Cache wurde gelöscht."
+
+#: inc/cache_enabler.class.php:1255 inc/cache_enabler.class.php:1256
+msgid "Clear Page Cache"
+msgstr "Seiten-Cache leeren"
+
+#: inc/cache_enabler.class.php:1231
+msgid "Clear Site Cache"
+msgstr "Website-Cache leeren"
+
+#: inc/cache_enabler.class.php:1231
+msgid "Clear Network Cache"
+msgstr "Netzwerk-Cache leeren"
+
+#: inc/cache_enabler.class.php:1209
+msgid "Cache Size"
+msgstr "– Cache-Größe"
+
+#: inc/cache_enabler.class.php:1208
+msgid "Empty"
+msgstr "Leer"
+
+#: inc/cache_enabler.class.php:1178
+msgid "Documentation"
+msgstr "Dokumentation (engl.)"
+
+#: inc/cache_enabler.class.php:1151
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. Author URI of the plugin
+msgid "https://www.keycdn.com"
+msgstr "https://www.keycdn.com"
+
+#. Author of the plugin
+msgid "KeyCDN"
+msgstr "KeyCDN"
+
+#. Description of the plugin
+msgid "Simple and fast WordPress caching plugin."
+msgstr "Einfaches und schnelles WordPress-Caching-Plugin."
+
+#. Plugin Name of the plugin
+msgid "Cache Enabler"
+msgstr "Cache Enabler"

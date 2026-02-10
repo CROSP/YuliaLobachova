@@ -1,0 +1,1289 @@
+# Translation of Plugins - WordPress Tag, Category, and Taxonomy Manager &#8211; AI Autotagger - Stable (latest release) in Russian
+# This file is distributed under the same license as the Plugins - WordPress Tag, Category, and Taxonomy Manager &#8211; AI Autotagger - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2024-12-24 19:50:04+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.1\n"
+"Language: ru\n"
+"Project-Id-Version: Plugins - WordPress Tag, Category, and Taxonomy Manager &#8211; AI Autotagger - Stable (latest release)\n"
+
+#: inc/ajax-request.php:81
+msgid "The selected Auto Term is not enabled for existing content. Please enable it in Auto Term settings."
+msgstr "Выбранный автотермин не включен для существующего контента. Включите его в настройках автотермина."
+
+#: inc/related-posts-table.php:372
+msgid "Default"
+msgstr "По умолчанию"
+
+#. translators: 1: Post date, 2: Post time.
+#: inc/posts-table.php:483
+msgid "%1$s at %2$s"
+msgstr "%1$s в %2$s"
+
+#: inc/posts-table.php:39
+msgid "Author"
+msgstr "Автор"
+
+#: inc/posts-table.php:215
+msgid "No posts found."
+msgstr "Записей не найдено."
+
+#: inc/posts-table.php:495
+msgid "Published"
+msgstr "Опубликовано"
+
+#: views/admin/page-settings.php:45
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+#: inc/posts-table.php:500
+msgid "Scheduled"
+msgstr "Запланировано"
+
+#: inc/posts.php:240
+msgid "Search Posts"
+msgstr "Поиск записей"
+
+#. translators: %s: Search query.
+#: inc/posts.php:224
+msgid "Search results for: %s"
+msgstr "Результаты поиска для: %s"
+
+#: inc/posts-table.php:478
+msgid "Unpublished"
+msgstr "Не опубликовано"
+
+#. translators: Post date format. See
+#. https://www.php.net/manual/datetime.format.php
+#: inc/posts-table.php:485
+msgid "Y/m/d"
+msgstr "d.m.Y"
+
+#. translators: Post time format. See
+#. https://www.php.net/manual/datetime.format.php
+#: inc/posts-table.php:487
+msgid "g:i a"
+msgstr "H:i"
+
+#: inc/class.admin.php:54 inc/dashboard.php:43 inc/dashboard.php:44
+#: inc/dashboard.php:95
+msgid "Dashboard"
+msgstr "Консоль"
+
+#: inc/terms-table.php:343
+msgid "No terms found."
+msgstr "Значения не найдены."
+
+#: inc/class.compatibility.php:37
+msgid "Warning:"
+msgstr "Предупреждение:"
+
+#: inc/terms-table.php:773
+msgid "Cancel"
+msgstr "Отмена"
+
+#: inc/terms-table.php:746
+msgid "Quick Edit"
+msgstr "Быстрое редактирование"
+
+#: inc/terms-table.php:758
+msgctxt "term name"
+msgid "Taxonomy"
+msgstr "Таксономия"
+
+#: inc/terms.php:115
+msgid "Item not updated."
+msgstr "Элемент не обновлён."
+
+#: inc/post-tags.php:72
+msgid "Current Post"
+msgstr "Текущая запись"
+
+#: inc/terms.php:247
+msgid "Search Terms"
+msgstr "Критерии поиска"
+
+#: inc/class.admin.php:64 inc/functions.inc.php:457 inc/posts-table.php:36
+#: inc/terms.php:170 inc/terms.php:171 inc/terms.php:222
+msgid "Terms"
+msgstr "Термины"
+
+#: inc/class-taxonomies-table.php:295 inc/terms-table.php:498
+msgid "View"
+msgstr "Перейти"
+
+#: inc/autoterms.php:183
+msgid "Delete All Logs"
+msgstr "Удалить все журналы"
+
+#: inc/autoterms.php:180
+msgid "Disable Logs"
+msgstr "Отключить журналы"
+
+#: modules/taxopress-ai/taxopress-ai.php:615
+msgid "Invalid request."
+msgstr "Неверный запрос."
+
+#: inc/autoterms.php:178
+msgid "Enable Logs"
+msgstr "Включить журналы"
+
+#: inc/autoterms-logs-table.php:552 inc/terms-table.php:774
+msgid "Update"
+msgstr "Обновление"
+
+#: inc/autoterms.php:1395 inc/autoterms.php:1430 inc/autoterms_content.php:246
+#: inc/autoterms_content.php:281
+msgid "1 month ago"
+msgstr "1 месяц назад"
+
+#: inc/autoterms.php:1404 inc/autoterms.php:1438 inc/autoterms_content.php:255
+#: inc/autoterms_content.php:289
+msgid "1 year ago"
+msgstr "1 год назад"
+
+#: inc/autoterms.php:238 inc/autoterms.php:366
+msgid "Logs"
+msgstr "Журналы"
+
+#: inc/autoterms-logs-table.php:147 inc/autoterms-logs-table.php:192
+#: inc/autoterms-table.php:69
+msgid "Source"
+msgstr "Источник"
+
+#: inc/autoterms-logs-table.php:195 inc/posts-table.php:40
+msgid "Date"
+msgstr "Дата"
+
+#: inc/autoterms-logs-table.php:189 inc/autoterms.php:788
+#: inc/posts-table.php:21 modules/taxopress-ai/classes/TaxoPressAiAjax.php:537
+msgid "Post"
+msgstr "Запись"
+
+#: inc/autoterms-logs-table.php:129 inc/autoterms-logs-table.php:190
+#: inc/terms-table.php:238
+msgid "Post type"
+msgstr "Тип записи"
+
+#: inc/post-tags.php:291
+msgid "Display"
+msgstr "Отображение"
+
+#: inc/tag-clouds.php:301
+msgid "Design"
+msgstr "Оформление"
+
+#: inc/tag-clouds.php:306
+msgid "Display Format"
+msgstr "Формат отображения"
+
+#: inc/class.admin.manage.php:91
+msgid "Permission denied!"
+msgstr "Доступ запрещен!"
+
+#: inc/autoterms.php:429
+msgid "Sources"
+msgstr "Источники"
+
+#: includes-core/TaxopressCoreAdmin.php:131
+msgid "Request Support"
+msgstr "Запросить поддержку"
+
+#: inc/autoterms.php:736 inc/autoterms.php:870
+msgid "Schedule"
+msgstr "Запланировать"
+
+#: includes-core/TaxopressCoreAdmin.php:140
+msgid "View Knowledge Base"
+msgstr "Просмотр базы знаний"
+
+#: inc/autolinks.php:921 inc/autoterms.php:1566 inc/post-tags.php:647
+#: inc/related-posts.php:910 inc/tag-clouds.php:806
+#: includes-core/TaxopressCoreAdmin.php:53
+#: includes-core/TaxopressCoreAdmin.php:117
+#: includes-core/TaxopressCoreAdmin.php:170
+#: includes-core/TaxopressCoreAdmin.php:194
+#: includes-core/TaxopressCoreAdmin.php:218
+#: includes-core/TaxopressCoreAdmin.php:242
+#: includes-core/TaxopressCoreAdmin.php:268
+#: includes-core/TaxopressCoreAdmin.php:287
+#: includes-core/TaxopressCoreAdmin.php:310
+#: includes-core/TaxopressCoreAdmin.php:328
+#: includes-core/TaxopressCoreAdmin.php:346
+#: includes-core/TaxopressCoreAdmin.php:364
+#: includes-core/TaxopressCoreAdmin.php:388
+#: includes-core/TaxopressCoreAdmin.php:412
+#: includes-core/TaxopressCoreAdmin.php:436
+msgid "Upgrade to Pro"
+msgstr "Обновиться до Pro"
+
+#: review-request/review.php:282
+msgid "1 week"
+msgstr "1 неделя"
+
+#: review-request/review.php:298
+msgid "3 months"
+msgstr "3 месяца"
+
+#: inc/autoterms.php:841 inc/autoterms.php:923
+msgid "Hashtags"
+msgstr "Хэштеги"
+
+#: review-request/review.php:365
+msgid "Maybe later"
+msgstr "Возможно позже"
+
+#: review-request/review.php:367
+msgid "I already did"
+msgstr "Я уже сделал"
+
+#: inc/autoterms.php:828 inc/autoterms.php:910
+msgid "Whole words"
+msgstr "Целые слова"
+
+#. translators: Used for autofill
+#: inc/taxonomies.php:1308
+msgid "%s list"
+msgstr "Список %s"
+
+#. translators: Used for autofill
+#: inc/taxonomies.php:1290
+msgid "%s list navigation"
+msgstr "%s навигация по списку"
+
+#. translators: Used for autofill
+#: inc/taxonomies.php:1343
+msgid "Back to %s"
+msgstr "Назад к %s"
+
+#: inc/taxonomies.php:1490
+msgid "Query Var"
+msgstr "Переменная запроса"
+
+#. translators: Used for autofill
+#: inc/taxonomies.php:1272
+msgid "No %s"
+msgstr "Нет %s"
+
+#: inc/taxonomies.php:1320
+msgid "Not Found"
+msgstr "Не найдено"
+
+#: inc/taxonomies.php:1440
+msgid "Public"
+msgstr "Публичное"
+
+#: inc/related-posts.php:628 inc/tag-clouds.php:454
+#: review-request/review.php:290
+msgid "1 month"
+msgstr "1 месяц"
+
+#: inc/related-posts.php:636 inc/tag-clouds.php:456
+msgid "1 year"
+msgstr "1 год"
+
+#: inc/related-posts.php:624 inc/tag-clouds.php:453
+msgid "2 weeks"
+msgstr "2 недели"
+
+#: inc/related-posts.php:616 inc/tag-clouds.php:451
+msgid "24 hours"
+msgstr "24 часа"
+
+#: inc/related-posts.php:632 inc/tag-clouds.php:455
+msgid "6 months"
+msgstr "6 месяцев"
+
+#: inc/related-posts.php:620 inc/tag-clouds.php:452
+msgid "7 days"
+msgstr "7 дней"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1579 inc/taxonomies-functions.php:1597
+#: inc/taxonomies-functions.php:1620 inc/taxonomies-functions.php:1639
+#: inc/taxonomies.php:1114
+msgid "Add new %s"
+msgstr "Добавить новое %s"
+
+#: inc/taxonomies.php:1109
+msgid "Add New Item"
+msgstr "Добавить новый элемент"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1600 inc/taxonomies-functions.php:1647
+#: inc/taxonomies.php:1236
+msgid "Add or remove %s"
+msgstr "Добавить или удалить %s"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1584 inc/taxonomies-functions.php:1592
+#: inc/taxonomies-functions.php:1627 inc/taxonomies-functions.php:1645
+#: inc/taxonomies-functions.php:2315 inc/taxonomies.php:1045
+#: inc/terms-table.php:213
+msgid "All %s"
+msgstr "Все %s"
+
+#: inc/taxonomies.php:1040
+msgid "All Items"
+msgstr "Все элементы"
+
+#: inc/taxonomies.php:196 inc/terms-table.php:256
+msgid "All Taxonomies"
+msgstr "Все таксономии"
+
+#: inc/related-posts.php:680
+msgid "Alphabetical"
+msgstr "По алфавиту"
+
+#: inc/post-tags-table.php:68
+msgid "Automatic display"
+msgstr "Автоматически отображать"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1601 inc/taxonomies-functions.php:1648
+#: inc/taxonomies.php:1255
+msgid "Choose from the most used %s"
+msgstr "Выбрать из часто используемых %s"
+
+#: inc/tag-clouds-table.php:362 inc/tag-clouds.php:419
+msgid "Cloud"
+msgstr "Облако"
+
+#: inc/related-posts.php:295 inc/related-posts.php:480
+#: inc/tag-clouds-table.php:69 inc/tag-clouds.php:433
+msgid "Display format"
+msgstr "Отображаемый формат"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1580 inc/taxonomies-functions.php:1595
+#: inc/taxonomies-functions.php:1621 inc/taxonomies-functions.php:1637
+#: inc/taxonomies.php:1062
+msgid "Edit %s"
+msgstr "Изменить %s"
+
+#: inc/taxonomies.php:1057
+msgid "Edit Item"
+msgstr "Изменить элемент"
+
+#: inc/class.admin.mass.php:364
+msgctxt "post"
+msgid "Inherit"
+msgstr "Наследовать"
+
+#: inc/utilities.php:8 inc/utilities.php:10 inc/utilities.php:32
+msgid "Media Tags"
+msgstr "Метки медиафайла"
+
+#: inc/taxonomies.php:1024
+msgid "Menu Name"
+msgstr "Название меню"
+
+#. translators: Used for autofill
+#: inc/taxonomies.php:1325
+msgid "No %s found"
+msgstr "Нет найденных %s"
+
+#: inc/taxonomies-functions.php:1586 inc/taxonomies-functions.php:1629
+msgid "No %s found."
+msgstr "%s не найдено."
+
+#: inc/autoterms.php:1408 inc/autoterms.php:1442 inc/autoterms_content.php:259
+#: inc/autoterms_content.php:293 inc/related-posts.php:640
+#: inc/tag-clouds.php:457
+msgid "No limit"
+msgstr "Без ограничений"
+
+#: inc/taxonomies.php:1267
+msgid "No terms"
+msgstr "Нет категорий"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1593 inc/taxonomies-functions.php:1635
+#: inc/taxonomies.php:1148
+msgid "Parent %s"
+msgstr "Родитель %s"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1594 inc/taxonomies-functions.php:1636
+#: inc/taxonomies.php:1165
+msgid "Parent %s:"
+msgstr "Родитель %s:"
+
+#: inc/taxonomies.php:1143
+msgid "Parent Item"
+msgstr "Родительский элемент"
+
+#: inc/tag-clouds.php:668
+msgid "Percent"
+msgstr "Процент"
+
+#: inc/taxonomies.php:392
+msgid "Permalinks"
+msgstr "Постоянные ссылки"
+
+#: inc/taxonomies.php:503
+msgid "Plural Label"
+msgstr "Подпись множественного числа"
+
+#: inc/tag-clouds.php:665
+msgid "Point"
+msgstr "Точка"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1591 inc/taxonomies-functions.php:1644
+#: inc/taxonomies.php:1199
+msgid "Popular %s"
+msgstr "Популярные %s"
+
+#: inc/helper.options.admin.php:147 inc/taxonomies.php:197
+#: inc/terms-table.php:257
+msgid "Public Taxonomies"
+msgstr "Таксономии"
+
+#: inc/taxonomies.php:407
+msgid "REST API"
+msgstr "REST API"
+
+#: inc/taxonomies.php:781
+msgid "Rewrite"
+msgstr "Переписать"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1585 inc/taxonomies-functions.php:1590
+#: inc/taxonomies-functions.php:1628 inc/taxonomies-functions.php:1643
+#: inc/taxonomies.php:1182
+msgid "Search %s"
+msgstr "Поиск %s"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1599 inc/taxonomies-functions.php:1646
+#: inc/taxonomies.php:1218
+msgid "Separate %s with commas"
+msgstr "Разделять %s запятыми"
+
+#: inc/post-tags-table.php:69 inc/related-posts-table.php:69
+#: inc/tag-clouds-table.php:70
+msgid "Shortcode"
+msgstr "Шорткод"
+
+#: inc/taxonomies.php:444 inc/taxonomies.php:701
+msgid "Taxonomy Slug"
+msgstr "Ярлык таксономии"
+
+#: inc/taxonomies-functions.php:1596 inc/taxonomies-functions.php:1638
+msgid "Update %s"
+msgstr "Обновить %s"
+
+#. translators: Used for autofill
+#: inc/taxonomies-functions.php:1582 inc/taxonomies-functions.php:1583
+#: inc/taxonomies-functions.php:1623 inc/taxonomies-functions.php:1626
+#: inc/taxonomies.php:1079
+msgid "View %s"
+msgstr "Просмотр %s"
+
+#: inc/taxonomies.php:1074
+msgid "View Item"
+msgstr "Просмотр элемента"
+
+#: inc/taxonomies-functions.php:1951
+msgid "Invalid taxonomy."
+msgstr "Неверная таксономия."
+
+#: inc/autoterms-table.php:68 inc/posts-table.php:37
+#: inc/tag-clouds-table.php:68 inc/tag-clouds.php:384
+msgid "Post Type"
+msgstr "Тип записи"
+
+#: inc/autoterms-logs-table.php:165 inc/autoterms-logs-table.php:196
+#: inc/autoterms_content.php:142 inc/class.admin.php:573
+msgid "Settings"
+msgstr "Настройки"
+
+#: inc/taxonomies.php:1655
+msgid "Add Taxonomy"
+msgstr "Добавить таксономию"
+
+#: inc/taxonomies.php:370
+msgid "Edit Taxonomy"
+msgstr "Править таксономию"
+
+#: inc/class.admin.manage.php:374
+msgid "Merge"
+msgstr "Объединить"
+
+#: inc/post-tags.php:699 inc/related-posts.php:961 inc/tag-clouds.php:854
+msgid "Shortcode: "
+msgstr "Шорткод: "
+
+#: inc/class.admin.clickterms.php:91 inc/tag-clouds.php:492
+#: inc/tag-clouds.php:527
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:133
+msgid "Ascending"
+msgstr "По возрастанию"
+
+#: inc/class.admin.clickterms.php:91 inc/tag-clouds.php:493
+#: inc/tag-clouds.php:528
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:134
+msgid "Descending"
+msgstr "По убыванию"
+
+#: inc/class.admin.php:941
+msgid "Legacy"
+msgstr "Наследие"
+
+#: inc/taxonomies-functions.php:1581 inc/taxonomies-functions.php:1622
+msgid "New %s"
+msgstr "Новый %s"
+
+#: inc/related-posts-table.php:14
+msgid "Related Post"
+msgstr "Связанная запись"
+
+#: inc/taxonomies.php:372
+msgid "Add new Taxonomy"
+msgstr "Добавить новую таксономию"
+
+#: inc/tag-clouds.php:367
+msgid "All post types"
+msgstr "Все типы записи"
+
+#: inc/autolinks.php:704 inc/autoterms.php:1267
+msgid "code"
+msgstr "код"
+
+#: inc/autolinks.php:301
+msgid "Control"
+msgstr "Управление"
+
+#: inc/class-tag-table.php:43 inc/class-taxonomies-table.php:72
+#: inc/terms-table.php:119
+msgid "Count"
+msgstr "Счётчик"
+
+#: inc/autolinks.php:308 inc/autoterms.php:444 inc/tag-clouds.php:296
+msgid "Exceptions"
+msgstr "Исключения"
+
+#: inc/autolinks.php:770 inc/autolinks.php:803 inc/autolinks.php:869
+#: inc/autoterms.php:752 inc/autoterms.php:766 inc/autoterms.php:1032
+#: inc/autoterms.php:1046 inc/autoterms.php:1077 inc/autoterms.php:1091
+#: inc/autoterms.php:1121 inc/autoterms.php:1157 inc/autoterms.php:1335
+#: inc/autoterms_content.php:186 inc/post-tags.php:554
+#: inc/related-posts.php:342 inc/related-posts.php:720 inc/tag-clouds.php:346
+#: inc/tag-clouds.php:614 inc/tag-clouds.php:687 inc/taxonomies.php:527
+#: inc/taxonomies.php:645 inc/taxonomies.php:660 inc/taxonomies.php:766
+#: inc/taxonomies.php:802 inc/taxonomies.php:827 inc/taxonomies.php:862
+#: inc/taxonomies.php:886 inc/taxonomies.php:910 inc/taxonomies.php:935
+#: inc/taxonomies.php:959 inc/taxonomies.php:984 inc/taxonomies.php:1359
+#: inc/taxonomies.php:1425 inc/taxonomies.php:1450 inc/taxonomies.php:1475
+msgid "False"
+msgstr "False"
+
+#: inc/autolinks.php:694 inc/autoterms.php:1256 inc/related-posts.php:371
+msgid "H1"
+msgstr "H1"
+
+#: inc/autolinks.php:695 inc/autoterms.php:1257 inc/related-posts.php:375
+msgid "H2"
+msgstr "H2"
+
+#: inc/autolinks.php:696 inc/autoterms.php:1258 inc/related-posts.php:379
+msgid "H3"
+msgstr "H3"
+
+#: inc/autolinks.php:697 inc/autoterms.php:1259 inc/related-posts.php:383
+msgid "H4"
+msgstr "H4"
+
+#: inc/autolinks.php:698 inc/autoterms.php:1260 inc/related-posts.php:388
+msgid "H5"
+msgstr "H5"
+
+#: inc/autolinks.php:699 inc/autoterms.php:1261 inc/related-posts.php:392
+msgid "H6"
+msgstr "H6"
+
+#: inc/autolinks-table.php:343 inc/post-tags-table.php:342
+#: inc/post-tags.php:422
+msgid "Homepage"
+msgstr "Главная страница"
+
+#: inc/autolinks.php:94 inc/autoterms.php:105 inc/autoterms.php:112
+#: inc/post-tags.php:94 inc/posts.php:184 inc/related-posts.php:98
+#: inc/tag-clouds.php:95 inc/taxonomies.php:124 inc/terms.php:193
+msgid "Number of items per page"
+msgstr "Количество элементов на странице"
+
+#: inc/autolinks.php:1015 inc/autoterms.php:1659 inc/post-tags.php:760
+#: inc/related-posts.php:1025 inc/tag-clouds.php:917 inc/taxonomies.php:1687
+msgid "Okay"
+msgstr "Хорошо"
+
+#: inc/autolinks-table.php:372 inc/autolinks.php:435 inc/autoterms.php:536
+msgid "Post Content"
+msgstr "Содержимое записи"
+
+#: inc/autolinks-table.php:373 inc/autolinks.php:440 inc/autoterms.php:537
+msgid "Post Title"
+msgstr "Заголовок записи"
+
+#: inc/autolinks.php:294 inc/autoterms.php:424
+#: inc/class-taxonomies-table.php:71 inc/related-posts-table.php:68
+#: inc/related-posts.php:290 inc/related-posts.php:521 inc/taxonomies.php:387
+#: inc/terms-table.php:116
+msgid "Post Types"
+msgstr "Типы записей"
+
+#: inc/autolinks-table.php:346 inc/post-tags-table.php:345
+msgid "RSS feed"
+msgstr "RSS лента"
+
+#. translators: %s: search keywords
+#: inc/autolinks.php:134 inc/autoterms.php:193 inc/autoterms.php:248
+#: inc/post-tags.php:134 inc/related-posts.php:141 inc/tag-clouds.php:136
+#: inc/taxonomies.php:165 inc/terms.php:231
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Результаты поиска для &#8220;%s&#8221;"
+
+#: inc/autolinks-functions.php:269 inc/autoterms-functions.php:446
+#: inc/autoterms_content.php:102 inc/post-tags-functions.php:189
+#: inc/related-posts-functions.php:232 inc/tag-clouds-functions.php:240
+#: modules/taxopress-ai/taxopress-ai.php:167
+msgid "Settings updated successfully."
+msgstr "Настройки успешно обновлены."
+
+#: inc/class-tag-table.php:12 inc/class.admin.php:766
+msgid "Tag Cloud"
+msgstr "Облако меток"
+
+#: inc/class-taxonomies-table.php:15 inc/class.admin.php:56
+#: inc/functions.inc.php:451 inc/taxonomies.php:101 inc/taxonomies.php:102
+#: inc/taxonomies.php:155
+msgid "Taxonomies"
+msgstr "Таксономии"
+
+#: inc/autolinks-table.php:67 inc/autolinks.php:388
+#: inc/autoterms-logs-table.php:138 inc/autoterms-logs-table.php:191
+#: inc/autoterms-table.php:67 inc/autoterms.php:527 inc/autoterms.php:574
+#: inc/class-taxonomies-table.php:14 inc/class.admin.clickterms.php:55
+#: inc/post-tags-table.php:67 inc/post-tags.php:373
+#: inc/related-posts-table.php:67 inc/related-posts.php:441
+#: inc/tag-clouds-table.php:67 inc/tag-clouds.php:412 inc/terms-table.php:115
+#: inc/terms-table.php:247
+msgid "Taxonomy"
+msgstr "Таксономия"
+
+#: inc/class-taxonomies-table.php:364
+msgid "WordPress core"
+msgstr "Ядро WordPress"
+
+#: inc/autolinks.php:322 inc/autoterms.php:456 inc/post-tags.php:305
+#: inc/related-posts.php:305 inc/taxonomies.php:412
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#: inc/class-taxonomies-table.php:69 inc/taxonomies.php:560
+#: inc/terms-table.php:114
+msgid "Description"
+msgstr "Описание"
+
+#: inc/autolinks.php:287 inc/autoterms.php:420 inc/post-tags.php:284
+#: inc/related-posts.php:285 inc/tag-clouds.php:281 inc/taxonomies.php:382
+msgid "General"
+msgstr "Общие"
+
+#: inc/autolinks.php:1021 inc/autoterms.php:1666
+#: inc/class-taxonomies-table.php:386 inc/post-tags-table.php:355
+#: inc/post-tags.php:766 inc/related-posts.php:1032 inc/tag-clouds.php:924
+#: inc/taxonomies.php:1694
+msgid "No"
+msgstr "Нет"
+
+#: inc/autolinks-table.php:66 inc/autolinks.php:341 inc/autoterms-table.php:66
+#: inc/autoterms.php:479 inc/post-tags-table.php:66 inc/post-tags.php:324
+#: inc/posts-table.php:35 inc/related-posts-table.php:66
+#: inc/related-posts.php:323 inc/tag-clouds-table.php:66 inc/tag-clouds.php:326
+#: inc/terms-table.php:112
+msgid "Title"
+msgstr "Заголовок"
+
+#: inc/autolinks.php:1022 inc/autoterms.php:1668
+#: inc/class-taxonomies-table.php:388 inc/post-tags.php:767
+#: inc/related-posts.php:1034 inc/tag-clouds.php:926 inc/taxonomies.php:1696
+msgid "Yes"
+msgstr "Да"
+
+#. Author URI of the plugin
+#: simple-tags.php
+msgid "https://taxopress.com"
+msgstr "https://taxopress.com"
+
+#. Plugin URI of the plugin
+#: simple-tags.php
+msgid "https://wordpress.org/plugins/simple-tags/"
+msgstr "https://wordpress.org/plugins/simple-tags/"
+
+#: inc/class-taxonomies-table.php:70
+msgid "Active"
+msgstr "Активный"
+
+#: inc/autolinks.php:126 inc/post-tags.php:126 inc/related-posts.php:133
+#: inc/tag-clouds.php:128 inc/taxonomies.php:157
+msgid "Add New"
+msgstr "Добавить"
+
+#: inc/autolinks.php:774 inc/autolinks.php:808 inc/autolinks.php:873
+#: inc/autoterms.php:757 inc/autoterms.php:770 inc/autoterms.php:1037
+#: inc/autoterms.php:1050 inc/autoterms.php:1082 inc/autoterms.php:1095
+#: inc/autoterms.php:1126 inc/autoterms.php:1162 inc/autoterms.php:1340
+#: inc/autoterms_content.php:191 inc/post-tags.php:559
+#: inc/related-posts.php:347 inc/related-posts.php:725 inc/tag-clouds.php:351
+#: inc/tag-clouds.php:619 inc/tag-clouds.php:691 inc/taxonomies.php:532
+#: inc/taxonomies.php:650 inc/taxonomies.php:664 inc/taxonomies.php:770
+#: inc/taxonomies.php:806 inc/taxonomies.php:832 inc/taxonomies.php:866
+#: inc/taxonomies.php:890 inc/taxonomies.php:914 inc/taxonomies.php:940
+#: inc/taxonomies.php:964 inc/taxonomies.php:989 inc/taxonomies.php:1363
+#: inc/taxonomies.php:1429 inc/taxonomies.php:1454 inc/taxonomies.php:1479
+msgid "True"
+msgstr "True"
+
+#: inc/autolinks-table.php:356 inc/autoterms-logs-table.php:429
+#: inc/autoterms-table.php:356 inc/related-posts.php:367
+msgid "None"
+msgstr "Отсутствует"
+
+#: inc/class.client.related_posts.php:59 inc/helper.options.default.php:80
+#: inc/related-posts-functions.php:157
+msgid "No related posts."
+msgstr "Нет связанных записей."
+
+#: inc/class.client.related_posts.php:58 inc/helper.options.default.php:81
+msgid "<h4>Related posts</h4>"
+msgstr "<h4>Связанные записи</h4>"
+
+#: inc/helper.options.default.php:82
+msgid "<a href=\"%post_permalink%\" title=\"%post_title% (%post_date%)\">%post_title%</a> (%post_comment%)"
+msgstr "<a href=\"%post_permalink%\" title=\"%post_title% (%post_date%)\">%post_title%</a> (%post_comment%)"
+
+#: inc/class.client.tagcloud.php:42 inc/class.client.tagcloud.php:273
+#: inc/helper.options.default.php:91
+msgid "No tags."
+msgstr "Нет меток."
+
+#: inc/class.client.tagcloud.php:43 inc/class.client.tagcloud.php:274
+#: inc/helper.options.default.php:92
+msgid "<h4>Tag Cloud</h4>"
+msgstr "<h4>Облако меток</h4>"
+
+#: inc/class.client.tagcloud.php:40 inc/class.client.tagcloud.php:271
+#: inc/helper.options.default.php:94
+msgid "<a href=\"%tag_link%\" id=\"tag-link-%tag_id%\" class=\"st-tags t%tag_scale%\" title=\"%tag_count% topics\" %tag_rel% style=\"%tag_size% %tag_color%\">%tag_name%</a>"
+msgstr "<a href=\"%tag_link%\" id=\"tag-link-%tag_id%\" class=\"st-tags t%tag_scale%\" title=\"%tag_count% topics\" %tag_rel% style=\"%tag_size% %tag_color%\">%tag_name%</a>"
+
+#: inc/class.client.post_tags.php:32 inc/post-tags-functions.php:156
+msgid "No tag for this post."
+msgstr "В записи нет меток."
+
+#: inc/helper.options.default.php:72
+msgid "<a href=\"%tag_link%\" title=\"%tag_name%\" %tag_rel%>%tag_name%</a>"
+msgstr "<a href=\"%tag_link%\" title=\"%tag_name%\" %tag_rel%>%tag_name%</a>"
+
+#: inc/autolinks-functions.php:160 inc/helper.options.default.php:61
+msgid "Posts tagged with %s"
+msgstr "Записи, помеченные с  %s"
+
+#: inc/class.client.tagcloud.php:559
+msgid "Invalid Taxonomy"
+msgstr "Недопустимая таксономия"
+
+#: inc/class.widgets.php:371
+msgid "Tag link format:"
+msgstr "Формат ссылки метки:"
+
+#: inc/class.admin.php:651
+msgid "Options saved"
+msgstr "Настройки сохранены"
+
+#: inc/class.admin.php:657
+msgid "TaxoPress options resetted to default options!"
+msgstr "Настройки Simple Tags восстановлены по умолчанию!"
+
+#: inc/autolinks-table.php:275 inc/autoterms-logs-table.php:241
+#: inc/autoterms-table.php:275 inc/autoterms.php:641
+#: inc/class-tag-table.php:196 inc/class.admin.php:504
+#: inc/class.admin.taxonomies.ui.php:844 inc/post-tags-table.php:275
+#: inc/related-posts-table.php:275 inc/tag-clouds-table.php:276
+#: inc/terms-table.php:167 inc/terms-table.php:490
+msgid "Delete"
+msgstr "Удалить"
+
+#: inc/class.admin.manage.php:237
+msgid "Add"
+msgstr "Добавить"
+
+#: inc/class.admin.mass.php:124 inc/related-posts-table.php:337
+#: inc/tag-clouds-table.php:345
+msgid "All"
+msgstr "Все"
+
+#: inc/class.admin.mass.php:287
+msgid "No content to edit."
+msgstr "Нет контента для редактирования."
+
+#: inc/class.admin.php:929
+msgid "Administration"
+msgstr "Администрирование"
+
+#: inc/class.admin.php:935
+msgid "Embedded Tags"
+msgstr "Встраиваемые метки"
+
+#: inc/class.admin.php:767 inc/class.admin.php:937
+msgid "Tags for Current Post"
+msgstr "Метки для текущей записи"
+
+#: inc/class.widgets.php:48
+msgid "Tag cloud"
+msgstr "Облако меток"
+
+#: inc/class.widgets.php:216
+msgid "Title:"
+msgstr "Заголовок:"
+
+#: inc/class.widgets.php:274
+msgid "Random (default)"
+msgstr "Случайно (по умолчанию)"
+
+#: inc/class.widgets.php:294
+msgid "Font size mini: (default: 8)"
+msgstr "Минимальный размер шрифта: (по умолчанию: 8)"
+
+#: inc/class.widgets.php:303
+msgid "Font size max: (default: 22)"
+msgstr "Максимальный размер шрифта: (по умолчанию: 22)"
+
+#: inc/class.widgets.php:312
+msgid "Unit font size:"
+msgstr "Единица размера шрифта:"
+
+#: inc/class.widgets.php:316
+msgid "Point (default)"
+msgstr "Точки (по умолчанию)"
+
+#: inc/class.widgets.php:318 inc/tag-clouds.php:666
+msgid "Pixel"
+msgstr "Пиксели"
+
+#: inc/class.widgets.php:320 inc/tag-clouds.php:667
+msgid "Em"
+msgstr "Em"
+
+#: inc/class.widgets.php:322
+msgid "Pourcent"
+msgstr "Проценты"
+
+#: inc/class.widgets.php:329
+msgid "Format:"
+msgstr "Формат:"
+
+#: inc/class.widgets.php:333
+msgid "Flat (default)"
+msgstr "Flat (по умолчанию)"
+
+#: inc/class.widgets.php:335
+msgid "List (UL/LI)"
+msgstr "Список (UL/LI)"
+
+#: inc/class.widgets.php:353
+msgid "Font color mini: (default: #CCCCCC)"
+msgstr "Цвет шрифта минимальных: (по умолчанию: #CCCCCC)"
+
+#: inc/class.widgets.php:362
+msgid "Font color max: (default: #000000)"
+msgstr "Цвет шрифта максимальных (по умолчанию: #000000)"
+
+#: inc/helper.options.default.php:69
+msgid "No tags for this post."
+msgstr "В записи нет меток."
+
+#: inc/class.client.post_tags.php:31 inc/post-tags-functions.php:155
+msgid "<a href=\"%tag_link%\" title=\"%tag_name_attribute%\" %tag_rel%>%tag_name%</a>"
+msgstr "<a href=\"%tag_link%\" title=\"%tag_name_attribute%\" %tag_rel%>%tag_name%</a>"
+
+#: inc/class.admin.mass.php:340
+msgid "Published posts"
+msgstr "Опубликованные записи"
+
+#: inc/class.admin.mass.php:345
+msgid "Scheduled posts"
+msgstr "Запланированные записи"
+
+#: inc/class.admin.mass.php:350
+msgid "Pending posts"
+msgstr "Ожидающие записи"
+
+#: inc/class.admin.mass.php:360
+msgid "Private posts"
+msgstr "Личные записи"
+
+#: inc/class.admin.mass.php:194
+msgid "Show all dates"
+msgstr "Показать за все время"
+
+#: inc/class.admin.mass.php:281
+msgid "Update all &raquo;"
+msgstr "Обновить все &raquo;"
+
+#: inc/class.widgets.php:85 modules/taxopress-ai/taxopress-ai.php:749
+msgid "Tags"
+msgstr "Метки"
+
+#: inc/class.admin.mass.php:156
+msgid "Search"
+msgstr "Поиск"
+
+#: inc/class-tag-table.php:41 inc/class-taxonomies-table.php:67
+#: inc/class.admin.clickterms.php:78 inc/class.widgets.php:238
+#: inc/class.widgets.php:270 inc/tag-clouds.php:473 inc/tag-clouds.php:509
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:99
+msgid "Name"
+msgstr "Имя"
+
+#: inc/class.admin.mass.php:250
+msgid "Post title"
+msgstr "Заголовок записи"
+
+#: inc/autoterms.php:734 inc/class.admin.php:72 inc/class.admin.php:322
+#: inc/class.admin.php:943 inc/functions.inc.php:463 inc/posts-table.php:22
+#: inc/posts.php:161 inc/posts.php:162 inc/posts.php:213
+msgid "Posts"
+msgstr "Записи"
+
+#: inc/class.widgets.php:391
+msgid "What to show"
+msgstr "Что показывать"
+
+#: inc/class.widgets.php:381
+msgid "Advanced usage:"
+msgstr "Расширенное использование:"
+
+#: inc/class.widgets.php:347
+msgid "Use auto color cloud:"
+msgstr "Использовать авто раскраску облака:"
+
+#: inc/class.widgets.php:281
+msgid "Order for display tags:"
+msgstr "Порядок отображения меток:"
+
+#: inc/class.admin.clickterms.php:78 inc/class.widgets.php:272
+#: inc/tag-clouds.php:475 inc/tag-clouds.php:510
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:100
+msgid "Counter"
+msgstr "Счетчик"
+
+#: inc/class.widgets.php:266
+msgid "Order by for display tags:"
+msgstr "Порядок отображения меток:"
+
+#: inc/class.widgets.php:259 inc/class.widgets.php:287
+msgid "DESC (default)"
+msgstr "УМЕН (по умолчанию)"
+
+#: inc/class.widgets.php:253
+msgid "Order for DB selection tags:"
+msgstr "Порядок DB меток:"
+
+#: inc/class.widgets.php:244
+msgid "Counter (default)"
+msgstr "Счетчик (по умолчанию)"
+
+#: inc/class.widgets.php:242
+msgid "Term group"
+msgstr "Группа терминов"
+
+#: inc/class.widgets.php:234
+msgid "Order by for DB selection tags:"
+msgstr "Порядок DB меток:"
+
+#: inc/class.widgets.php:225
+msgid "Max tags to display: (default: 45)"
+msgstr "Максимальное кол-во меток для отображения: (по умолчанию: 45)"
+
+#: inc/class.client.related_posts.php:558
+msgid "%d topic"
+msgid_plural "%d topics"
+msgstr[0] "%d постов"
+msgstr[1] "%d постов"
+msgstr[2] "%d постов"
+
+#: inc/class.client.post_tags.php:26 inc/helper.options.default.php:67
+#: inc/post-tags-functions.php:152
+msgid "Tags: "
+msgstr "Метки: "
+
+#: inc/class.client.autoterms.php:558
+msgid "OpenCalais"
+msgstr "OpenCalais"
+
+#: inc/autolinks-functions.php:156 inc/class.admin.php:931
+msgid "Auto link"
+msgstr "Авто ссылка"
+
+#: inc/class.admin.php:707
+msgid "This feature works only with activated JavaScript. Activate it in your Web browser so you can!"
+msgstr "Эта функция работает только с активированным JavaScript. Активируйте его в своем браузере!"
+
+#: inc/class.admin.php:705
+msgid "This feature requires at least 1 tag to work. Begin by adding tags!"
+msgstr "Эта функция требует не менее 1 тега для работы. Начните с добавления тегов!"
+
+#: inc/class.admin.php:419
+msgid "Change selection"
+msgstr "Изменение выбора"
+
+#: inc/class.admin.php:321
+msgid "Post tags"
+msgstr "Метки записи"
+
+#: inc/class.admin.mass.php:359
+msgctxt "post"
+msgid "Private"
+msgstr "Приватный"
+
+#: inc/class.admin.mass.php:356
+msgid "Draft <span class=\"count\">(%s)</span>"
+msgid_plural "Drafts <span class=\"count\">(%s)</span>"
+msgstr[0] "Черновики <span class=\"count\">(%s)</span>"
+msgstr[1] "Черновики <span class=\"count\">(%s)</span>"
+msgstr[2] "Черновики <span class=\"count\">(%s)</span>"
+
+#: inc/class.admin.mass.php:355
+msgctxt "manage posts header"
+msgid "Drafts"
+msgstr "Черновики"
+
+#: inc/class.admin.mass.php:354
+msgctxt "post"
+msgid "Draft"
+msgstr "Черновик"
+
+#: inc/class.admin.mass.php:351
+msgid "Pending Review <span class=\"count\">(%s)</span>"
+msgid_plural "Pending Review <span class=\"count\">(%s)</span>"
+msgstr[0] "В ожидании <span class=\"count\">(%s)</span>"
+msgstr[1] "В ожидании <span class=\"count\">(%s)</span>"
+msgstr[2] "В ожидании <span class=\"count\">(%s)</span>"
+
+#: inc/class.admin.mass.php:349
+msgctxt "post"
+msgid "Pending Review"
+msgstr "Ожидает оценки"
+
+#: inc/class.admin.mass.php:346
+msgid "Scheduled <span class=\"count\">(%s)</span>"
+msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
+msgstr[0] "Запланированные <span class=\"count\">(%s)</span>"
+msgstr[1] "Запланированные <span class=\"count\">(%s)</span>"
+msgstr[2] "Запланированные <span class=\"count\">(%s)</span>"
+
+#: inc/class.admin.mass.php:344
+msgctxt "post"
+msgid "Scheduled"
+msgstr "Запланировано"
+
+#: inc/class.admin.mass.php:339
+msgctxt "post"
+msgid "Published"
+msgstr "Опубликовано"
+
+#: inc/class.admin.mass.php:251
+msgid "Terms : %s"
+msgstr "Термины : %s"
+
+#: inc/class.admin.mass.php:222
+msgid "Quantity&hellip;"
+msgstr "Количество&hellip;"
+
+#: inc/class.admin.mass.php:114
+msgid "Mass edit terms"
+msgstr "Массовое редактирование терминов"
+
+#: inc/class.admin.mass.php:83
+msgid "%1$s %2$s(s) terms updated with success !"
+msgstr "%1$s %2$s термины успешно обновлены !"
+
+#: inc/class.admin.mass.php:30 inc/class.admin.mass.php:31
+#: inc/functions.inc.php:499
+msgid "Mass Edit Terms"
+msgstr "Массовое редактирование терминов"
+
+#: inc/class.admin.manage.php:913
+msgid "No term added."
+msgstr "Термин не добавлены."
+
+#: inc/class.admin.manage.php:860
+msgid "No new term(s) specified!"
+msgstr "Новые термины не указаны!"
+
+#: inc/class.admin.manage.php:841 inc/class.admin.manage.php:954
+msgid "%1s term(s) deleted."
+msgstr "%1s термин удален."
+
+#: inc/class.admin.manage.php:839 inc/class.admin.manage.php:952
+msgid "No term deleted."
+msgstr "Ни один термин не удален."
+
+#: inc/class.admin.manage.php:656 inc/class.admin.manage.php:816
+msgid "No term specified!"
+msgstr "Ни один термин не определен!"
+
+#: inc/class.admin.manage.php:632
+msgid "No term merged."
+msgstr "Ни один термин не объединен."
+
+#: inc/class.admin.manage.php:581
+msgid "No valid new term."
+msgstr "Нет действительного нового термина."
+
+#: inc/class.admin.manage.php:793
+msgid "No term renamed."
+msgstr "Ни один термин не переименован."
+
+#: inc/class.admin.manage.php:565 inc/class.admin.manage.php:746
+msgid "No new/old valid term specified!"
+msgstr "Ни один новый/старый действительный термин не указан!"
+
+#: inc/class.admin.manage.php:549 inc/class.admin.manage.php:731
+msgid "No new term specified!"
+msgstr "Новые термины не определены!"
+
+#: inc/class.admin.manage.php:384
+msgid "This feature allows you to remove rarely used terms."
+msgstr "Эта функция позволяет удалять редко используемые термины."
+
+#: inc/class.admin.manage.php:382
+msgid "Remove rarely used terms"
+msgstr "Удалить редко используемые термины"
+
+#: inc/class.admin.manage.php:230
+msgid "Term(s) to add:"
+msgstr "Термины для добавления:"
+
+#: inc/class.admin.manage.php:222 inc/class.admin.manage.php:276
+msgid "Term(s) to match:"
+msgstr "Термины для сопоставления:"
+
+#: inc/class.admin.manage.php:191
+msgid "Add Terms"
+msgstr "Добавить термины"
+
+#: inc/autolinks-table.php:264 inc/autoterms-table.php:264
+#: inc/class-taxonomies-table.php:285 inc/class.admin.mass.php:264
+#: inc/post-tags-table.php:264 inc/related-posts-table.php:264
+#: inc/tag-clouds-table.php:265 inc/terms-table.php:454
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:354
+msgid "Edit"
+msgstr "Изменить"
+
+#: inc/class.admin.mass.php:361
+msgid "Private <span class=\"count\">(%s)</span>"
+msgid_plural "Private <span class=\"count\">(%s)</span>"
+msgstr[0] "Личные <span class=\"count\">(%s)</span>"
+msgstr[1] "Личные <span class=\"count\">(%s)</span>"
+msgstr[2] "Личные <span class=\"count\">(%s)</span>"
+
+#: inc/class.admin.mass.php:341
+msgid "Published <span class=\"count\">(%s)</span>"
+msgid_plural "Published <span class=\"count\">(%s)</span>"
+msgstr[0] "Опубликованные <span class=\"count\">(%s)</span>"
+msgstr[1] "Опубликованные <span class=\"count\">(%s)</span>"
+msgstr[2] "Опубликованные <span class=\"count\">(%s)</span>"
+
+#: inc/class-tag-table.php:42 inc/class.widgets.php:240 inc/tag-clouds.php:474
+#: inc/taxonomies.php:418 inc/terms-table.php:113 inc/terms-table.php:754
+msgid "Slug"
+msgstr "Ярлык"
+
+#: inc/class.client.related_posts.php:502
+msgid "There is no excerpt because this is a protected post."
+msgstr "Отрывка нет, потому что запись защищена."
+
+#: inc/autoterms-logs-table.php:173 inc/class.admin.mass.php:232
+#: inc/posts-table.php:192 inc/terms-table.php:261
+msgid "Filter"
+msgstr "Фильтр"
+
+#: inc/class.widgets.php:257 inc/class.widgets.php:285
+msgid "ASC"
+msgstr "По возрастанию"
+
+#: inc/class.admin.php:933
+msgid "Features"
+msgstr "Функции"
+
+#: inc/class.admin.php:768 inc/class.admin.php:939 inc/functions.inc.php:481
+#: inc/related-posts-functions.php:148 inc/related-posts-table.php:15
+#: inc/related-posts.php:73 inc/related-posts.php:74 inc/related-posts.php:131
+msgid "Related Posts"
+msgstr "Похожие записи"
+
+#: inc/class.admin.manage.php:332
+msgid "Rename"
+msgstr "Переименовать"
+
+#: inc/related-posts.php:684
+msgid "Inverse Alphabetical"
+msgstr "Алфавит в обратном порядке"
+
+#: inc/class.admin.manage.php:424
+msgid "Delete Terms"
+msgstr "Удалить термины"
+
+#: inc/class.admin.manage.php:325
+msgid "New term name(s):"
+msgstr "Новое название термина:"
+
+#: inc/class.admin.manage.php:317
+msgid "Term(s) to rename:"
+msgstr "Термины для переименования:"
+
+#: inc/class.admin.manage.php:69 inc/class.admin.manage.php:149
+#: inc/functions.inc.php:505
+msgid "Manage Terms"
+msgstr "Управление терминами"
+
+#: inc/class.admin.clickterms.php:271 modules/taxopress-ai/taxopress-ai.php:660
+msgid "No results from your WordPress database."
+msgstr "Нет результатов из вашей базы данных WordPress."
+
+#: inc/class.admin.clickterms.php:223 modules/taxopress-ai/taxopress-ai.php:643
+msgid "No terms in your WordPress database."
+msgstr "Нет терминов в вашей базе данных WordPress."
+
+#: inc/autoterms.php:74 inc/autoterms.php:75 inc/autoterms.php:172
+#: inc/autoterms.php:233 inc/autoterms.php:363 inc/class.admin.php:114
+#: inc/functions.inc.php:493 inc/helper.options.admin.php:7
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:28
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:42
+#: modules/taxopress-ai/taxopress-ai.php:813
+msgid "Auto Terms"
+msgstr "Авто термины"
+
+#: inc/class.admin.autocomplete.php:135
+msgid "Separate tags with commas"
+msgstr "Метки разделяются запятыми"
+
+#: inc/autolinks.php:315 inc/autoterms.php:439 inc/post-tags.php:298
+#: inc/related-posts.php:300 inc/tag-clouds.php:291
+msgid "Options"
+msgstr "Параметры"
+
+#: inc/class.admin.clickterms.php:78 inc/class.widgets.php:246
+#: inc/related-posts.php:689 inc/tag-clouds.php:476 inc/tag-clouds.php:511
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:101
+msgid "Random"
+msgstr "Случайный"

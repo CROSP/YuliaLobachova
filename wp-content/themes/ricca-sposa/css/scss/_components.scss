@@ -1,0 +1,1144 @@
+@mixin resetButton {
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  overflow: visible;
+
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: normal;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+  &::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+  }
+}
+
+@mixin customCheckbox() {
+  [type="checkbox"]:checked,
+  [type="checkbox"]:not(:checked) {
+    position: absolute;
+    left: -9999px;
+  }
+  [type="checkbox"]:checked + label,
+  [type="checkbox"]:not(:checked) + label {
+    position: relative;
+    padding-left: 28px;
+    cursor: pointer;
+    line-height: 20px;
+    display: inline-block;
+    color: #666;
+  }
+  [type="checkbox"]:checked + label:before,
+  [type="checkbox"]:not(:checked) + label:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #ddd;
+    background: #fff;
+  }
+  [type="checkbox"]:checked + label:after,
+  [type="checkbox"]:not(:checked) + label:after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: $primary-color;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+  }
+  [type="checkbox"]:not(:checked) + label:after {
+    opacity: 0;
+    -webkit-transform: scale(0);
+    transform: scale(0);
+  }
+  [type="checkbox"]:checked + label:after {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+@mixin formInput {
+  padding: 1.358rem 1.25rem 0.5rem 0.75rem;
+  border: 1px solid $gray-text-color;
+  width: 100%;
+  background-color: transparent;
+
+  &:focus,
+  &.has-content {
+    outline-width: 0;
+    border-color: $primary-color;
+
+    & ~ label {
+      color: $primary-color;
+      top: 10px;
+      transition-delay: 0s;
+      font-size: px-to-em(10px);
+      padding: 0 12px;
+    }
+  }
+}
+
+@mixin rowMinusMargins() {
+  margin-left: -1.5em;
+  margin-right: -1.5em;
+
+}
+
+@mixin rowGrid() {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+}
+
+@mixin force-important($class) {
+  @at-root {
+    #{&} {
+      @extend #{$class};
+      @each $prop, $value in map-remove(
+                              (#{&}),
+                              (all, !important),
+                              (extend)
+      ) {
+        #{$prop}: #{$value} !important;
+      }
+    }
+  }
+}
+
+@mixin reset-link-states($color) {
+  &:visited,
+  &:hover,
+  &:focus {
+    color: $color;
+  }
+}
+
+a:hover, a:visited, a:link, a:active {
+  text-decoration: none;
+}
+
+.form-input {
+  background-color: #ffffff !important;
+  border-style: solid !important;
+  border-radius: 0px !important;
+  padding: 11px 14px !important;
+  border-width: 0px !important;
+  border-color: $border-color !important;
+}
+
+@mixin underlineOnHover() {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 1px;
+    bottom: -6px;
+    left: 0;
+    background-color: #fff;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+$button-border-width: 1px;
+.button {
+  width: auto;
+  height: auto;
+  padding: px-to-em(10px) px-to-em(25px);
+  border: $button-border-width solid $primary-color;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+
+  &:before,
+  &:after {
+    position: absolute;
+    content: "";
+    height: 0%;
+    width: $button-border-width;
+    background: $primary-color;
+    transition: all 700ms ease;
+  }
+
+  &:before {
+    right: 0;
+    top: 0;
+  }
+
+  &:after {
+    left: 0;
+    bottom: 0;
+  }
+
+  &:hover {
+    color: $primary-color;
+    background: transparent;
+
+    &:before,
+    &:after {
+      height: 100%;
+    }
+
+    & span {
+      &:before,
+      &:after {
+        width: 100%;
+      }
+    }
+  }
+
+  span {
+    font-weight: 300;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: $primary-color;
+
+    &:before,
+    &:after {
+      position: absolute;
+      content: "";
+      height: $button-border-width;
+      background: $primary-color;
+      transition: all 500ms ease;
+    }
+
+    &:before {
+      left: 0;
+      top: 0;
+      width: 0%;
+    }
+
+    &:after {
+      right: 0;
+      bottom: 0;
+      width: 0%;
+    }
+  }
+  &--light {
+    border-color: $white-text-color;
+    background-color: transparent;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      background: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $white-text-color;
+        transition: all 700ms ease;
+      }
+
+      & span {
+        z-index: 2;
+        color: $white-text-color;
+
+        &:before,
+        &:after {
+          z-index: 1;
+        }
+      }
+    }
+  }
+  &--dark {
+    border-color: $primary-color;
+    background-color: transparent;
+
+    & span {
+      color: $primary-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      background: $primary-color;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $primary-color;
+        transition: all 700ms ease;
+      }
+
+      & span {
+        z-index: 2;
+        color: $white-text-color;
+
+        &:before,
+        &:after {
+          z-index: 1;
+        }
+      }
+    }
+  }
+
+  &--rounded {
+    border-radius: 20px;
+    color: $primary-color;
+    background-color: $white-text-color;
+    & img {
+      max-height: 30px;
+    }
+    &:hover {
+      color: $white-text-color;
+      background-color: $primary-color;
+      border: 1px solid $white-text-color;
+      & img {
+        filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(1deg) brightness(101%) contrast(104%);
+
+      }
+      &:before,
+      &:after {
+        height: 0;
+      }
+
+      & span {
+        color: $white-text-color;
+        &:before,
+        &:after {
+          width: 0;
+        }
+      }
+    }
+
+  }
+
+  &--submit {
+    background-color: $primary-color;
+    color: $white-text-color;
+    text-transform: uppercase;
+    min-width: px-to-rem(200px);
+
+    &:hover {
+      color: $primary-color;
+      background-color: transparent;
+      border-color: $primary-color;
+    }
+  }
+
+  &--light-filled-inverse {
+    border-color: $white-text-color;
+    background-color: transparent;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      background-color: $white-text-color;
+      border-color: $primary-color;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $white-text-color;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        color: $primary-color;
+
+        &:before,
+        &:after {
+          background: $primary-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--light-filled {
+    border-color: transparent;
+    background-color: $white-text-color;
+
+    & span {
+      color: $primary-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      background: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $white-text-color;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        color: $white-text-color;
+
+        &:before,
+        &:after {
+          background: $white-text-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--accent-filled {
+    border-color: transparent;
+    background-color: $accent-color;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $accent-color;
+      background: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $accent-color;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        color: $accent-color;
+
+        &:before,
+        &:after {
+          background: $accent-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--dark-filled {
+    border-color: transparent;
+    background-color: $primary-color;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $primary-color;
+      background: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $primary-color;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        color: $primary-color;
+
+        &:before,
+        &:after {
+          background: $primary-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--shrink-border {
+    border: none;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:before,
+    &:after {
+      position: absolute;
+      content: "";
+      height: 100%;
+      width: $button-border-width;
+      background: $white-text-color;
+      transition: all 500ms ease;
+    }
+
+    &:before {
+      right: 0;
+      top: 0;
+    }
+
+    &:after {
+      left: 0;
+      bottom: 0;
+    }
+
+    &:hover {
+      &:before,
+      &:after {
+        height: 80%;
+      }
+
+      & span {
+        &:before,
+        &:after {
+          width: 90%;
+        }
+      }
+    }
+
+    span {
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        width: 100%;
+        background: $white-text-color;
+        transition: all 500ms ease;
+      }
+
+      &:before {
+        left: 0;
+        top: 0;
+      }
+
+      &:after {
+        right: 0;
+        bottom: 0;
+      }
+    }
+  }
+
+  &--dark-border-transform {
+    border-color: $primary-color !important;
+    background-color: transparent !important;
+
+    & span {
+      color: $primary-color !important;
+    }
+
+    &:hover {
+      color: $primary-color !important;
+      border-color: transparent !important;
+
+      &:before,
+      &:after {
+        position: absolute !important;
+        content: "" !important;
+        background: none !important;
+        height: 0 !important;
+        transition: all 500ms ease !important;
+      }
+
+      & span {
+        &:before,
+        &:after {
+          background: $primary-color !important;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100% !important;
+      }
+    }
+  }
+
+  &--light-vertical-border {
+    border-color: transparent;
+
+    &:before,
+    &:after {
+      background: $white-text-color;
+      height: 100%;
+    }
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      background: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $white-text-color;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        &:before,
+        &:after {
+          background: $white-text-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--light-border {
+    border-color: transparent;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      background: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        height: $button-border-width;
+        background: $white-text-color;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        &:before,
+        &:after {
+          background: $white-text-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--light-border-transform {
+    border-color: $white-text-color;
+    background-color: transparent;
+
+    & span {
+      color: $white-text-color;
+    }
+
+    &:hover {
+      color: $white-text-color;
+      border-color: transparent;
+
+      &:before,
+      &:after {
+        position: absolute;
+        content: "";
+        background: none;
+        height: 0;
+        transition: all 500ms ease;
+      }
+
+      & span {
+        &:before,
+        &:after {
+          background: $white-text-color;
+        }
+      }
+
+      &:before,
+      &:after {
+        height: 100%;
+      }
+    }
+  }
+
+  &--force {
+    width: auto !important;
+    height: auto !important;
+    padding: px-to-em(10px) px-to-em(25px) !important;
+    border: $button-border-width solid $primary-color !important;
+    font-weight: 500 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    position: relative !important;
+    display: inline-block !important;
+
+    &:before,
+    &:after {
+      position: absolute !important;
+      content: "" !important;
+      height: 0% !important;
+      width: $button-border-width !important;
+      background: $primary-color !important;
+      transition: all 700ms ease !important;
+    }
+
+    &:before {
+      right: 0 !important;
+      top: 0 !important;
+    }
+
+    &:after {
+      left: 0 !important;
+      bottom: 0 !important;
+    }
+
+    &:hover {
+      color: $primary-color !important;
+      background: transparent !important;
+
+      &:before,
+      &:after {
+        height: 100% !important;
+      }
+
+      & span {
+        &:before,
+        &:after {
+          width: 100% !important;
+        }
+      }
+    }
+
+    span {
+      font-weight: 300 !important;
+      text-decoration: none !important;
+      text-transform: uppercase !important;
+      color: $primary-color !important;
+
+      &:before,
+      &:after {
+        position: absolute !important;
+        content: "" !important;
+        height: $button-border-width !important;
+        background: $primary-color !important;
+        transition: all 500ms ease !important;
+      }
+
+      &:before {
+        left: 0 !important;
+        top: 0 !important;
+        width: 0% !important;
+      }
+
+      &:after {
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 0% !important;
+      }
+    }
+
+    &--dark {
+      border-color: $primary-color !important;
+      background-color: transparent !important;
+
+      & span {
+        color: $primary-color !important;
+      }
+
+      &:hover {
+        color: $white-text-color !important;
+        background: $primary-color !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          background: $primary-color !important;
+          transition: all 700ms ease !important;
+        }
+
+        & span {
+          z-index: 2 !important;
+          color: $white-text-color !important;
+
+          &:before,
+          &:after {
+            z-index: 1 !important;
+          }
+        }
+      }
+    }
+
+    &--light-filled-inverse {
+      border-color: $white-text-color !important;
+      background-color: transparent !important;
+
+      & span {
+        color: $white-text-color !important;
+      }
+
+      &:hover {
+        color: $white-text-color !important;
+        background-color: $white-text-color !important;
+        border-color: $primary-color !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          background: $white-text-color !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          color: $primary-color !important;
+
+          &:before,
+          &:after {
+            background: $primary-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+
+    &--light-filled {
+      border-color: transparent !important;
+      background-color: $white-text-color !important;
+
+      & span {
+        color: $primary-color !important;
+      }
+
+      &:hover {
+        color: $white-text-color !important;
+        background: transparent !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          background: $white-text-color !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          color: $white-text-color !important;
+
+          &:before,
+          &:after {
+            background: $white-text-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+
+    &--dark-filled {
+      border-color: transparent !important;
+      background-color: $primary-color !important;
+
+      & span {
+        color: $white-text-color !important;
+      }
+
+      &:hover {
+        color: $primary-color !important;
+        background: transparent !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          background: $primary-color !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          color: $primary-color !important;
+
+          &:before,
+          &:after {
+            background: $primary-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+
+    &--shrink-border {
+      border: none !important;
+
+      & span {
+        color: $white-text-color !important;
+      }
+
+      &:before,
+      &:after {
+        position: absolute !important;
+        content: "" !important;
+        height: 100% !important;
+        width: $button-border-width !important;
+        background: $white-text-color !important;
+        transition: all 500ms ease !important;
+      }
+
+      &:before {
+        right: 0 !important;
+        top: 0 !important;
+      }
+
+      &:after {
+        left: 0 !important;
+        bottom: 0 !important;
+      }
+
+      &:hover {
+        &:before,
+        &:after {
+          height: 80% !important;
+        }
+
+        & span {
+          &:before,
+          &:after {
+            width: 90% !important;
+          }
+        }
+      }
+
+      span {
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          width: 100% !important;
+          background: $white-text-color !important;
+          transition: all 500ms ease !important;
+        }
+
+        &:before {
+          left: 0 !important;
+          top: 0 !important;
+        }
+
+        &:after {
+          right: 0 !important;
+          bottom: 0 !important;
+        }
+      }
+    }
+
+    &--light-vertical-border {
+      border-color: transparent !important;
+
+      &:before,
+      &:after {
+        background: $white-text-color !important;
+        height: 100% !important;
+      }
+
+      & span {
+        color: $white-text-color !important;
+      }
+
+      &:hover {
+        color: $white-text-color !important;
+        background: transparent !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          background: $white-text-color !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          &:before,
+          &:after {
+            background: $white-text-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+
+    &--light-border {
+      border-color: transparent !important;
+
+      & span {
+        color: $white-text-color !important;
+      }
+
+      &:hover {
+        color: $white-text-color !important;
+        background: transparent !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          height: $button-border-width !important;
+          background: $white-text-color !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          &:before,
+          &:after {
+            background: $white-text-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+
+    &--light-border-transform {
+      border-color: $white-text-color !important;
+      background-color: transparent !important;
+
+      & span {
+        color: $white-text-color !important;
+      }
+
+      &:hover {
+        color: $white-text-color !important;
+        border-color: transparent !important;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          background: none !important;
+          height: 0 !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          &:before,
+          &:after {
+            background: $white-text-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+
+    &--dark-border-transform {
+      border-color: $primary-color !important;
+      background-color: transparent !important;
+
+      & span {
+        color: $primary-color !important;
+      }
+
+      &:hover {
+        color: $primary-color !important;
+        border-color: transparent !important;
+        border: none;
+
+        &:before,
+        &:after {
+          position: absolute !important;
+          content: "" !important;
+          background: none !important;
+          height: 0 !important;
+          transition: all 500ms ease !important;
+        }
+
+        & span {
+          &:before,
+          &:after {
+            background: $primary-color !important;
+          }
+        }
+
+        &:before,
+        &:after {
+          height: 100% !important;
+        }
+      }
+    }
+  }
+}
