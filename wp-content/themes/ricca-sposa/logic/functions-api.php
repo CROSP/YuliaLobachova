@@ -87,7 +87,11 @@ add_action('rest_api_init', function () {
         'methods' => 'GET',
         'callback' => 'search_dresses_in_terms_with_price_list',
         'permission_callback' => '__return_true'
-
+    ));
+    register_rest_route('dresses/v1', '/collections', array(
+        'methods' => 'GET',
+        'callback' => 'get_dress_collections_api',
+        'permission_callback' => '__return_true'
     ));
 });
 add_action('rest_api_init', function () {
@@ -365,68 +369,126 @@ function search_dresses_in_terms_with_price_list(WP_REST_Request $request)
 {
     $taxonomy = 'dress_collections';
     $keyword = $request->get_param('keyword');
+    if ($keyword === null || $keyword === '') {
+        $keyword = '';
+    } else {
+        $keyword = is_string($keyword) ? trim($keyword) : '';
+    }
+    $search_all = $request->get_param('all');
 
-    // Fetch terms
-    $terms = get_terms(array(
+    // Fetch terms -- if 'all' param is set, search ALL collections (not just ones with price_list_link)
+    $term_args = array(
         'taxonomy' => $taxonomy,
         'hide_empty' => false,
-        'meta_query' => array(
+    );
+    if (!$search_all) {
+        $term_args['meta_query'] = array(
             array(
                 'key' => 'price_list_link',
                 'value' => '',
                 'compare' => '!=',
             ),
-        ),
-    ));
+        );
+    }
+    $terms = get_terms($term_args);
 
     if (is_wp_error($terms) || empty($terms)) {
-        return new WP_Error('no_terms_found', 'No terms with non-empty price list link found.', array('status' => 404));
+        return new WP_Error('no_terms_found', 'No terms found.', array('status' => 404));
     }
 
     $dresses = [];
+    global $wpdb;
 
     foreach ($terms as $term) {
-        $args = array(
-            'post_type' => 'dresses',
-            'numberposts' => -1,
-            'tax_query' => array(
-                array(
-                    'taxonomy' => $taxonomy,
-                    'field' => 'term_id',
-                    'terms' => $term->term_id,
-                ),
+        $tax_query = array(
+            array(
+                'taxonomy' => $taxonomy,
+                'field' => 'term_id',
+                'terms' => $term->term_id,
             ),
-            'meta_query' => array(
-                'relation' => 'OR',
-                array(
-                    'key' => 'sku',
-                    'value' => $keyword,
-                    'compare' => 'LIKE',
-                ),
-            ),
-            //    's' => sanitize_text_field($keyword),
         );
 
-        $posts = get_posts($args);
+        $kw = $keyword;
+        $collection_name_matches = !empty($kw) && (
+            stripos($term->name, $kw) !== false ||
+            stripos($term->slug, $kw) !== false
+        );
+
+        if ($collection_name_matches) {
+            // Keyword matches collection name (e.g. "YL") -> return ALL dresses from this collection
+            $posts = get_posts(array(
+                'post_type' => 'dresses',
+                'numberposts' => -1,
+                'post_status' => 'publish',
+                'tax_query' => $tax_query,
+            ));
+        } else {
+            // Run TWO queries and merge: (title match) OR (SKU match). Use partial SKU match (e.g. "YL 27-00" -> "YL 27-001", "YL 27-002").
+            $by_sku = array();
+            if (!empty($kw)) {
+                $sku_like = '%' . $wpdb->esc_like($kw) . '%';
+                $by_sku = get_posts(array(
+                    'post_type' => 'dresses',
+                    'numberposts' => -1,
+                    'post_status' => 'publish',
+                    'tax_query' => $tax_query,
+                    'meta_query' => array(
+                        array(
+                            'key' => 'sku',
+                            'value' => $sku_like,
+                            'compare' => 'LIKE',
+                        ),
+                    ),
+                ));
+            }
+            $by_title = array();
+            if (!empty($kw)) {
+                $by_title = get_posts(array(
+                    'post_type' => 'dresses',
+                    'numberposts' => -1,
+                    'post_status' => 'publish',
+                    'tax_query' => $tax_query,
+                    's' => sanitize_text_field($kw),
+                ));
+            }
+            $seen_ids = array();
+            $posts = array();
+            foreach (array_merge($by_sku, $by_title) as $p) {
+                if (!isset($seen_ids[$p->ID])) {
+                    $seen_ids[$p->ID] = true;
+                    $posts[] = $p;
+                }
+            }
+        }
 
         foreach ($posts as $post) {
-            $price_data = json_decode(get_field('price_json_data', $post->ID), true);
+            $raw_price = get_field('price_json_data', $post->ID);
+            $price_data = is_string($raw_price) ? json_decode($raw_price, true) : (is_array($raw_price) ? $raw_price : null);
+            if (!is_array($price_data)) {
+                $price_data = array();
+            }
 
             // Fetching dress images
             $mainImages = get_field('dress_images', $post->ID);
-            $filteredImages = @array_filter($mainImages, function ($value) {
-                return is_array($value) && !empty($value);
-            });
-
-            $filteredImages = array_map(function ($it) {
-                return $it['url'];
-            }, $filteredImages);
-            $filteredImages = array_values($filteredImages ?? []);
+            $filteredImages = array();
+            if (is_array($mainImages)) {
+                $filteredImages = @array_filter($mainImages, function ($value) {
+                    return is_array($value) && !empty($value);
+                });
+                $filteredImages = array_map(function ($it) {
+                    return isset($it['url']) ? $it['url'] : '';
+                }, $filteredImages);
+                $filteredImages = array_values(array_filter($filteredImages));
+            }
             $delivery_price = get_term_meta($term->term_id, 'delivery_price', true);
+            $sku = get_field('sku', $post->ID);
+            if (!is_string($sku)) {
+                $sku = '';
+            }
 
             $dresses[] = array(
                 'id' => $post->ID,
-                'title' => $post->post_title . " " . get_field("sku", $post),
+                'title' => $post->post_title . (strlen($sku) ? ' ' . $sku : ''),
                 'collection' => $term->name,
                 'delivery_price' => $delivery_price,
                 'images' => $filteredImages,
@@ -440,6 +502,53 @@ function search_dresses_in_terms_with_price_list(WP_REST_Request $request)
     }
 
     return new WP_REST_Response($dresses, 200);
+}
+
+function get_dress_collections_api(WP_REST_Request $request) {
+    $taxonomy = 'dress_collections';
+    $search = $request->get_param('search');
+    
+    $args = array(
+        'taxonomy' => $taxonomy,
+        'hide_empty' => false,
+    );
+    if ($search) {
+        $args['search'] = $search;
+    }
+    
+    $terms = get_terms($args);
+    if (is_wp_error($terms) || empty($terms)) {
+        return new WP_REST_Response(array(), 200);
+    }
+    
+    $draft_ids = function_exists('get_draft_collection_term_ids') ? get_draft_collection_term_ids() : array();
+    
+    $result = array();
+    foreach ($terms as $term) {
+        if (in_array($term->term_id, $draft_ids)) continue;
+        
+        $dress_count = count(get_posts(array(
+            'post_type' => 'dresses',
+            'posts_per_page' => -1,
+            'post_status' => 'publish',
+            'fields' => 'ids',
+            'tax_query' => array(array(
+                'taxonomy' => $taxonomy,
+                'field' => 'term_id',
+                'terms' => $term->term_id,
+            )),
+        )));
+        
+        $result[] = array(
+            'id' => $term->term_id,
+            'name' => $term->name,
+            'slug' => $term->slug,
+            'count' => $dress_count,
+            'permalink' => get_term_link($term),
+        );
+    }
+    
+    return new WP_REST_Response($result, 200);
 }
 
 function create_or_update_client($clientInfo)

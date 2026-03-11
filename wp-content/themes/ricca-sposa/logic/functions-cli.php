@@ -43,21 +43,12 @@ function parse_dress_sheet_data($sheet_id, $column_mapping = null, $start_row = 
     // Use provided column mapping or default mapping
     if (!$column_mapping) {
         $column_mapping = [
-            'name' => 0,          // Name
-            'model' => 1,         // Dress
-            'photo' => 2,         // PHOTO
-            'price_usd' => 3,     // prise $
-            'accessories_price_usd' => 4,  // accessories $
-            'price_eur' => 5,     // prise euro
-            'accessories_price_euro' => 6,    // accessories €
-            'price_gbp' => 7,     // prise pound
-            'accessories_price_gbp' => 8,    // accessories £
-            'price_cad' => 9,    // Price C$
-            'accessories_price_cad' => 10,   // accessories C$
-            'description' => 11,  // description
-            'fabric' => 12,       // fabric
-            'color' => 13,        // colour
-            'silhouette' => 14    // silhouettes
+            'name' => 0, 'model' => 1, 'photo' => 2,
+            'price_usd' => 3, 'accessories_price_usd' => 4,
+            'price_eur' => 6, 'accessories_price_euro' => 7,
+            'price_gbp' => 9, 'accessories_price_gbp' => 10,
+            'price_cad' => 11, 'accessories_price_cad' => 12,
+            'description' => 13, 'fabric' => 14, 'color' => 15, 'silhouette' => 16,
         ];
     }
 
@@ -69,11 +60,32 @@ function parse_dress_sheet_data($sheet_id, $column_mapping = null, $start_row = 
 
         $row_data = [];
         foreach ($column_mapping as $field => $column_index) {
-            $row_data[$field] = isset($row[$column_index]) ? trim($row[$column_index]) : '';
+            $row_data[$field] = isset($row[$column_index]) ? trim((string) $row[$column_index]) : '';
         }
 
-        // Use model as key if available, otherwise use index
-        $key = !empty($row_data['model']) ? $row_data['model'] : $index;
+        $model = $row_data['model'];
+        $original_model = $model;
+
+        // NEVER use row index (1,2,3...) as SKU. If model is empty or is just digits, use name as model/SKU when name looks like a model (e.g. YL 27-001)
+        if (empty($model) || preg_match('/^\d{1,2}$/', $model)) {
+            $name = $row_data['name'];
+            if (!empty($name) && (strpos($name, '-') !== false || strpos($name, ' ') !== false) && strlen($name) <= 30) {
+                $row_data['model'] = $name;
+                if ($original_model !== '' && $original_model !== $name) {
+                    $row_data['_original_model'] = $original_model;
+                }
+                $model = $name;
+            }
+        }
+        // If model is still empty, use name as model so we never fall back to $index
+        if (empty($model) && !empty($row_data['name'])) {
+            $row_data['model'] = $row_data['name'];
+            $model = $row_data['name'];
+            // So we can find posts that currently have SKU = row index (8, 9, ...)
+            $row_data['_original_model'] = (string) $index;
+        }
+
+        $key = !empty($model) ? $model : ('row-' . $index);
         $data[$key] = $row_data;
     }
 
@@ -100,7 +112,42 @@ function get_spreadsheet_sheets($sheet_id) {
     }
 }
 
+/**
+ * Same as Ricca Sposa: clean price from sheet - "1 950,00" (EU) -> 1950, handles NBSP and comma/dot
+ */
+function clean_price_field($value) {
+    if (!isset($value)) return null;
+    $s = trim((string)$value);
+    if ($s === '') return null;
+    $s = preg_replace('/[\s\x{00A0}\x{202F}]+/u', '', $s);
+    $s = preg_replace('/[^0-9,.\-]/u', '', $s);
+    $lastComma = strrpos($s, ',');
+    $lastDot = strrpos($s, '.');
+    if ($lastComma !== false && $lastDot !== false) {
+        $lastSep = max($lastComma, $lastDot);
+        $intPart = preg_replace('/[.,]/', '', substr($s, 0, $lastSep));
+        $decPart = substr($s, $lastSep + 1);
+        $s = $intPart . '.' . preg_replace('/[^0-9]/', '', $decPart);
+    } elseif ($lastComma !== false) {
+        $after = strlen($s) - $lastComma - 1;
+        if ($after >= 1 && $after <= 2) {
+            $s = str_replace(',', '.', $s);
+        } else {
+            $s = str_replace(',', '', $s);
+        }
+    } elseif ($lastDot !== false) {
+        if (preg_match('/^\d{1,3}(\.\d{3})+$/', $s)) {
+            $s = str_replace('.', '', $s);
+        }
+    }
+    if (!is_numeric($s)) return null;
+    return (int)round((float)$s, 0);
+}
+
 function update_dress_taxonomies_and_fields($post_id, $dress_data) {
+    if (!empty($dress_data['model'])) {
+        update_field('sku', $dress_data['model'], $post_id);
+    }
     // Update taxonomies
     if (!empty($dress_data['silhouette'])) {
         $silhouette_ids = get_taxonomy_term_ids($dress_data['silhouette'], 'silhouette');
@@ -131,31 +178,32 @@ function update_dress_taxonomies_and_fields($post_id, $dress_data) {
 
     $accessoriesData = parse_accessories( $accessories_price_usd, $accessories_price_eur, $accessories_price_gbp);
 
-    // Create the JSON data structure
+    $price_usd = clean_price_field($dress_data['price_usd'] ?? '') ?? 0;
+    $price_eur = clean_price_field($dress_data['price_eur'] ?? '') ?? 0;
+    $price_gbp = clean_price_field($dress_data['price_gbp'] ?? '') ?? 0;
+    $acc_usd = clean_price_field($dress_data['accessories_price_usd'] ?? '') ?? 0;
+    $acc_eur = clean_price_field($dress_data['accessories_price_euro'] ?? '') ?? 0;
+    $acc_gbp = clean_price_field($dress_data['accessories_price_gbp'] ?? '') ?? 0;
+
     $json_data = [
         'modelName' => $dress_data['name'],
         'model' => $dress_data['model'],
         'color' => $dress_data['color'],
-        'price' => [
-            'usd' => intval(preg_replace('/[^0-9]/', '', $dress_data['price_usd'])),
-            'eur' => intval(preg_replace('/[^0-9]/', '', $dress_data['price_eur'])),
-            'gbp' => intval(preg_replace('/[^0-9]/', '', $dress_data['price_gbp']))
-        ],
+        'price' => ['usd' => $price_usd, 'eur' => $price_eur, 'gbp' => $price_gbp],
         'accessories' => $accessoriesData
     ];
 
     if(!empty($accessoriesData)) {
         $dress_data['accessories'] = $accessoriesData[0]['accessories_name'];
     }
-    // Update all the necessary fields
     update_field('accessories_data', json_encode($accessoriesData), $post_id);
-    update_field('price_usd', intval(preg_replace('/[^0-9]/', '', $dress_data['price_usd'])), $post_id);
-    update_field('price_euro', intval(preg_replace('/[^0-9]/', '', $dress_data['price_eur'])), $post_id);
-    update_field('price_gbp', intval(preg_replace('/[^0-9]/', '', $dress_data['price_gbp'])), $post_id);
-    update_field('accessories', $dress_data['accessories'], $post_id);
-    update_field('accessories_price_usd', intval(preg_replace('/[^0-9]/', '', $dress_data['accessories_price_usd'])), $post_id);
-    update_field('accessories_price_euro', intval(preg_replace('/[^0-9]/', '', $dress_data['accessories_price_euro'])), $post_id);
-    update_field('accessories_price_gbp', intval(preg_replace('/[^0-9]/', '', $dress_data['accessories_price_gbp'])), $post_id);
+    update_field('price_usd', $price_usd, $post_id);
+    update_field('price_euro', $price_eur, $post_id);
+    update_field('price_gbp', $price_gbp, $post_id);
+    update_field('accessories', $dress_data['accessories'] ?? '', $post_id);
+    update_field('accessories_price_usd', $acc_usd, $post_id);
+    update_field('accessories_price_euro', $acc_eur, $post_id);
+    update_field('accessories_price_gbp', $acc_gbp, $post_id);
     update_field('price_json_data', json_encode($json_data), $post_id);
 }
 function process_dress_sheet($sheet_id, $term_id = null) {
@@ -231,6 +279,17 @@ function sanitize_file_name_cyr($file_name)
 }
 
 
+if (!function_exists('extract_drive_folder_id_from_url')) {
+    function extract_drive_folder_id_from_url($url) {
+        if (strpos($url, 'http') === 0 || strpos($url, 'drive') !== false) {
+            if (preg_match('/folders\/([a-zA-Z0-9_-]+)/', $url, $m)) return $m[1];
+            if (preg_match('/id=([a-zA-Z0-9_-]+)/', $url, $m)) return $m[1];
+            return null;
+        }
+        return $url; // raw folder ID
+    }
+}
+
 function drive_google_import_dresses($args, $assoc_args)
 {
     $directory_id = $args[0] ?? null;
@@ -241,9 +300,71 @@ function drive_google_import_dresses($args, $assoc_args)
     $photos_only = isset($assoc_args['photos-only']);
     $resize_threshold_mb = isset($assoc_args['resize-threshold-mb']) ? floatval($assoc_args['resize-threshold-mb']) : 7;
     $max_width = isset($assoc_args['max-width']) ? intval($assoc_args['max-width']) : 4000;
+    // Optional: load from a different link than the one passed as first argument
+    $drive_link_override = isset($assoc_args['drive-link']) ? trim($assoc_args['drive-link']) : null;
+    // Optional: collection ID (dress_collections term) to read photos_drive_link ACF field from.
+    // When provided together with a single positional SHEET ID argument, the Drive folder is taken from the collection field.
+    $collection_id_option = isset($assoc_args['collection']) ? $assoc_args['collection'] : null;
+    // Optional: overwrite existing dress images (default false)
+    $overwrite_existing = isset($assoc_args['overwrite-existing']) ?
+        filter_var($assoc_args['overwrite-existing'], FILTER_VALIDATE_BOOLEAN) : false;
+
+    // If --collection is used and no explicit collection term argument is provided,
+    // treat the option as the collection term and, when there is only one positional
+    // argument, interpret it as the sheet ID instead of a Drive directory ID.
+    if (!empty($collection_id_option) && empty($term_id)) {
+        $term_id = $collection_id_option;
+
+        // If a single positional argument was passed, treat it as sheet ID
+        // and expect the Drive folder to come from the collection ACF field.
+        if (!empty($directory_id) && empty($dressSheetId)) {
+            $dressSheetId = $directory_id;
+            $directory_id = null;
+        }
+    }
+
+    if (!empty($drive_link_override)) {
+        $directory_id = extract_drive_folder_id_from_url($drive_link_override);
+        if (!$directory_id) {
+            WP_CLI::error("Could not extract folder ID from --drive-link. Use a Google Drive folder URL or raw folder ID.");
+            return;
+        }
+        WP_CLI::log("Using override drive link (folder ID: {$directory_id})");
+    }
+
+    // If no directory ID was provided but we have a collection term, try to get the
+    // Google Drive folder link from the collection ACF field photos_drive_link.
+    if (empty($directory_id) && !empty($term_id) && empty($drive_link_override)) {
+        $collection_term = null;
+        if (is_numeric($term_id)) {
+            $collection_term = get_term_by('id', intval($term_id), 'dress_collections');
+        } else {
+            $collection_term = get_term_by('slug', $term_id, 'dress_collections');
+            if (!$collection_term) {
+                $collection_term = get_term_by('name', $term_id, 'dress_collections');
+            }
+        }
+
+        if ($collection_term && !is_wp_error($collection_term)) {
+            // Always normalize $term_id to the numeric term ID so taxonomy assignment works
+            $term_id = $collection_term->term_id;
+
+            $drive_link_from_acf = get_field('photos_drive_link', $collection_term);
+            if (!empty($drive_link_from_acf)) {
+                $directory_id = extract_drive_folder_id_from_url($drive_link_from_acf);
+                if (!$directory_id) {
+                    WP_CLI::error("Could not extract folder ID from photos_drive_link field for collection '{$collection_term->name}'.");
+                    return;
+                }
+                WP_CLI::log("Using photos_drive_link from collection '{$collection_term->name}' (folder ID: {$directory_id})");
+            } else {
+                WP_CLI::warning("Collection '{$collection_term->name}' has no photos_drive_link ACF field set.");
+            }
+        }
+    }
 
     if (empty($directory_id)) {
-        WP_CLI::error("Please provide the Google Drive directory ID as the first argument.");
+        WP_CLI::error("Please provide the Google Drive directory ID as the first argument, use --drive-link=<url_or_id>, or configure the photos_drive_link ACF field on the collection (and pass it via --collection=<id|slug>).");
         return;
     }
     $column_mapping = [
@@ -290,6 +411,9 @@ function drive_google_import_dresses($args, $assoc_args)
         $dress_color_ids = get_taxonomy_term_ids($dress_color, 'dress_colour');
         $dress_fabric_ids = get_taxonomy_term_ids($dress_fabric, 'dress_fabric');
 
+        // Match Ricca's CLI output style
+        WP_CLI::log("Processing folder: {$model_name} -> SKU: '{$sku}', Title: '{$post_title}'");
+
         $existing_post = get_page_by_title($post_title, OBJECT, 'dresses');
         if (!$existing_post) {
             if ($photos_only) {
@@ -302,10 +426,28 @@ function drive_google_import_dresses($args, $assoc_args)
                 'post_status' => 'publish',
                 'post_type' => 'dresses'
             ));
+
+            if (is_wp_error($post_id)) {
+                WP_CLI::warning("Failed to create dress: {$post_title} ({$post_title})");
+                continue;
+            }
+
+            WP_CLI::success("Created dress: {$post_title} (ID: {$post_id}, SKU: {$sku})");
         } else {
             $post_id = $existing_post->ID;
-            if ($skip_update_existing) {
+            WP_CLI::log("Dress '{$post_title}' already exists (ID: {$post_id})");
+
+            if ($skip_update_existing && !$overwrite_existing) {
+                WP_CLI::log("Skipping existing dress '{$post_title}' (ID: {$post_id}) due to --skip-update-existing and not overwriting.");
                 continue;
+            }
+            // When overwrite_existing: clear existing images before re-importing
+            if ($overwrite_existing) {
+                $existing_images = get_field('dress_images', $post_id);
+                if (!empty($existing_images) && is_array($existing_images)) {
+                    delete_post_thumbnail($post_id);
+                    update_field('dress_images', array(), $post_id);
+                }
             }
         }
 
@@ -322,11 +464,23 @@ function drive_google_import_dresses($args, $assoc_args)
         }
 
         $photos = $driveService->files->listFiles(array('q' => "'" . $folder->getId() . "' in parents"));
-        $dress_images = [];
 
         include_once dirname(__DIR__) . "/inc/vendor/autoload.php";
 
-        foreach ($photos->getFiles() as $index => $photo) {
+        $photo_files = $photos->getFiles();
+        $image_count = count($photo_files);
+
+        if ($image_count === 0) {
+            WP_CLI::log("  No images found in folder '{$model_name}'");
+            continue;
+        }
+
+        WP_CLI::log("  Found {$image_count} images in folder '{$model_name}'");
+
+        $dress_images = [];
+        $imported_count = 0;
+
+        foreach ($photo_files as $index => $photo) {
             $photo_id = $photo->getId();
             $photo_name = sanitize_file_name_cyr($photo->getName());
             $photo_name = preg_replace('/[^\x20-\x7E]/', '', $photo_name);
@@ -337,7 +491,6 @@ function drive_google_import_dresses($args, $assoc_args)
             file_put_contents($file_path, $content);
 
             $file_size = filesize($file_path) / (1024 * 1024); // Size in MB
-            WP_CLI::warning("Size before $file_size");
 
             if ($file_size > $resize_threshold_mb) {
                 try {
@@ -348,26 +501,30 @@ function drive_google_import_dresses($args, $assoc_args)
                 } catch (\Exception $e) {
                     WP_CLI::warning("Failed to resize image $photo_name: " . $e->getMessage());
                 }
-                $file_size = filesize($file_path) / (1024 * 1024); // Size in MB
-                WP_CLI::warning("Size after $file_size");
-
             }
 
             $attachment_id = media_handle_sideload(array('tmp_name' => $file_path, 'name' => $photo_name), $post_id);
             if (is_wp_error($attachment_id)) {
-                WP_CLI::error("Failed to attach photo $photo_name to post $post_title: " . $attachment_id->get_error_message());
+                WP_CLI::warning("Failed to attach photo $photo_name to post $post_title: " . $attachment_id->get_error_message());
             } else {
                 $dress_images[] = $attachment_id;
+                $imported_count++;
+
                 if ($index == 0) {
                     set_post_thumbnail($post_id, $attachment_id);
                 }
+
+                WP_CLI::log("Successfully attached image {$photo_name} to post {$post_title} with attachment ID: {$attachment_id}");
             }
 
-            unlink($file_path);
+            if (file_exists($file_path)) {
+                unlink($file_path);
+            }
         }
 
         if (!empty($dress_images)) {
             update_field('dress_images', $dress_images, $post_id);
+            WP_CLI::success("  Imported {$imported_count}/{$image_count} images for dress: {$post_title}");
         }
     }
 }
@@ -389,22 +546,23 @@ function price_list_sync_command($args, $assoc_args)
     $batch_size = isset($assoc_args['batch-size']) ? intval($assoc_args['batch-size']) : 50;
     $force_update = isset($assoc_args['force-update']);
 
+    // YL sheet: Model Name, Model, Photo, Price $, Acc $, Accessories, Price €, Acc €, Accessories, Price £, Acc £, ...
     $default_mapping = [
         'name' => 0,
         'model' => 1,
         'photo' => 2,
         'price_usd' => 3,
         'accessories_price_usd' => 4,
-        'price_eur' => 5,
-        'accessories_price_euro' => 6,
-        'price_gbp' => 7,
-        'accessories_price_gbp' => 8,
-        'price_cad' => 9,
-        'accessories_price_cad' => 10,
-        'description' => 11,
-        'fabric' => 12,
-        'color' => 13,
-        'silhouette' => 14,
+        'price_eur' => 6,
+        'accessories_price_euro' => 7,
+        'price_gbp' => 9,
+        'accessories_price_gbp' => 10,
+        'price_cad' => 11,
+        'accessories_price_cad' => 12,
+        'description' => 13,
+        'fabric' => 14,
+        'color' => 15,
+        'silhouette' => 16,
     ];
 
     $column_mapping = $default_mapping;
@@ -437,6 +595,9 @@ function price_list_sync_command($args, $assoc_args)
         return;
     }
 
+    // Use the first collection as the primary one for creating missing dresses
+    $primary_collection = !empty($collections) ? $collections[0] : null;
+
     $total_processed = 0;
     $total_created = 0;
     $total_updated = 0;
@@ -463,22 +624,25 @@ function price_list_sync_command($args, $assoc_args)
                 continue;
             }
 
-            $dress_data_array = array_values($dress_data);
-            $total_items = count($dress_data_array);
+            $total_items = count($dress_data);
             WP_CLI::log("Found {$total_items} items in collection: {$collection->name}");
 
-            // Process in batches
+            // Process in batches — preserve string keys so $model stays the SKU, not an integer index
+            $dress_data_keys = array_keys($dress_data);
             for ($i = 0; $i < $total_items; $i += $batch_size) {
-                $batch = array_slice($dress_data_array, $i, $batch_size);
+                $batch_keys = array_slice($dress_data_keys, $i, $batch_size);
+                $batch = array_intersect_key($dress_data, array_flip($batch_keys));
                 $batch_num = floor($i / $batch_size) + 1;
                 $total_batches = ceil($total_items / $batch_size);
                 
                 WP_CLI::log("Processing batch {$batch_num}/{$total_batches} ({$collection->name})");
 
                 foreach ($batch as $model => $row_data) {
-                    if (empty($model)) { 
-                        continue; 
+                    if (empty($model) || (is_string($model) && strpos($model, 'row-') === 0)) {
+                        continue;
                     }
+                    $original_model = isset($row_data['_original_model']) ? $row_data['_original_model'] : null;
+                    unset($row_data['_original_model']);
 
                 $args_query = array(
                     'post_type' => 'dresses',
@@ -502,6 +666,16 @@ function price_list_sync_command($args, $assoc_args)
                 );
 
                 $query = new WP_Query($args_query);
+                // If not found and we had corrected model from row index (1, 8), try find by original wrong SKU and fix it
+                if (!$query->have_posts() && $original_model !== null) {
+                    $args_query['meta_query'][0]['value'] = $original_model;
+                    $query = new WP_Query($args_query);
+                    if ($query->have_posts()) {
+                        foreach ($query->posts as $post_id) {
+                            update_field('sku', $model, $post_id);
+                        }
+                    }
+                }
 
                 // Get title with fallback to model if name is empty
                 $dress_title = !empty($row_data['name']) ? trim($row_data['name']) : $model;
@@ -593,15 +767,74 @@ function photos_sync_command($args, $assoc_args)
     $resize_threshold_mb = isset($assoc_args['resize-threshold-mb']) ? floatval($assoc_args['resize-threshold-mb']) : 7;
     $max_width = isset($assoc_args['max-width']) ? intval($assoc_args['max-width']) : 4000;
     $batch_size = isset($assoc_args['batch-size']) ? intval($assoc_args['batch-size']) : 10;
+    // Optional: load from a different link than the one passed as first argument
+    $drive_link_override = isset($assoc_args['drive-link']) ? trim($assoc_args['drive-link']) : null;
+    // Optional: collection ID (dress_collections term) to read photos_drive_link ACF field from.
+    if (isset($assoc_args['collection']) && empty($collection_id)) {
+        $collection_id = $assoc_args['collection'];
+    }
+    // Optional: create missing dresses when a folder has no matching post (default true)
+    $create_missing = isset($assoc_args['create-missing']) ?
+        filter_var($assoc_args['create-missing'], FILTER_VALIDATE_BOOLEAN) : true;
+    // Optional: overwrite existing images (default false)
+    $overwrite_existing = isset($assoc_args['overwrite-existing']) ?
+        filter_var($assoc_args['overwrite-existing'], FILTER_VALIDATE_BOOLEAN) : false;
+    // Optional: delete all existing attached images before reimporting
+    $purge_existing = isset($assoc_args['purge-existing']) ?
+        filter_var($assoc_args['purge-existing'], FILTER_VALIDATE_BOOLEAN) : false;
+
+    if (!empty($drive_link_override)) {
+        $directory_id = extract_drive_folder_id_from_url($drive_link_override);
+        if (!$directory_id) {
+            WP_CLI::error("Could not extract folder ID from --drive-link. Use a Google Drive folder URL or raw folder ID.");
+            return;
+        }
+        WP_CLI::log("Using override drive link (folder ID: {$directory_id})");
+    }
+
+    // If no directory ID was provided but we have a collection identifier and no explicit override,
+    // try to resolve the Google Drive folder from the collection ACF field photos_drive_link.
+    if (empty($directory_id) && !empty($collection_id) && empty($drive_link_override)) {
+        $collection_term = null;
+        if (is_numeric($collection_id)) {
+            $collection_term = get_term_by('id', intval($collection_id), 'dress_collections');
+        } else {
+            $collection_term = get_term_by('slug', $collection_id, 'dress_collections');
+            if (!$collection_term) {
+                $collection_term = get_term_by('name', $collection_id, 'dress_collections');
+            }
+        }
+
+        if ($collection_term && !is_wp_error($collection_term)) {
+            // Try ACF first, fall back to raw term meta (ACF can behave differently in CLI context)
+            $drive_link_from_acf = get_field('photos_drive_link', $collection_term);
+            if (empty($drive_link_from_acf)) {
+                $drive_link_from_acf = get_term_meta($collection_term->term_id, 'photos_drive_link', true);
+            }
+            if (!empty($drive_link_from_acf)) {
+                $directory_id = extract_drive_folder_id_from_url($drive_link_from_acf);
+                if (!$directory_id) {
+                    WP_CLI::error("Could not extract folder ID from photos_drive_link field for collection '{$collection_term->name}'.");
+                    return;
+                }
+                WP_CLI::log("Using photos_drive_link from collection '{$collection_term->name}' (folder ID: {$directory_id})");
+            } else {
+                WP_CLI::warning("Collection '{$collection_term->name}' has no photos_drive_link ACF field set.");
+            }
+        }
+    }
 
     if (empty($directory_id)) {
-        WP_CLI::error("Please provide the Google Drive directory ID as the first argument.");
+        WP_CLI::error("Please provide the Google Drive directory ID as the first argument, use --drive-link=<url_or_id>, or configure the photos_drive_link ACF field on the collection (and pass it via --collection=<id|slug>).");
         return;
     }
 
     WP_CLI::log("Starting photos sync process...");
     WP_CLI::log("Directory ID: {$directory_id}");
     WP_CLI::log("Collection ID: " . ($collection_id ?: 'All collections'));
+    WP_CLI::log("Create missing: " . ($create_missing ? 'Yes' : 'No'));
+    WP_CLI::log("Overwrite existing: " . ($overwrite_existing ? 'Yes' : 'No'));
+    WP_CLI::log("Purge existing: " . ($purge_existing ? 'Yes (will DELETE media files)' : 'No'));
     WP_CLI::log("Dry run: " . ($dry_run ? 'Yes' : 'No'));
 
     $client = setup_google_client();
@@ -646,6 +879,8 @@ function photos_sync_command($args, $assoc_args)
         return;
     }
 
+    // Use the first collection as the primary one for creating missing dresses
+    $primary_collection = !empty($collections) ? $collections[0] : null;
     $total_processed = 0;
     $total_photos_imported = 0;
     $total_errors = 0;
@@ -728,16 +963,52 @@ function photos_sync_command($args, $assoc_args)
                 }
             }
 
+            // If not found and create-missing is enabled, create a new dress post for this folder
+            if (!$dress_post && $create_missing && $primary_collection && !$dry_run) {
+                WP_CLI::log("No dress post found for folder: {$folder_name}. Creating new dress...");
+                $new_post_id = wp_insert_post(array(
+                    'post_title' => $folder_name,
+                    'post_content' => '',
+                    'post_type' => 'dresses',
+                    'post_status' => 'publish',
+                ));
+
+                if (!is_wp_error($new_post_id)) {
+                    // Attach to the primary collection and set SKU
+                    wp_set_object_terms($new_post_id, array($primary_collection->term_id), 'dress_collections');
+                    update_field('sku', $folder_name, $new_post_id);
+                    $dress_post = get_post($new_post_id);
+                    WP_CLI::success("Created dress '{$folder_name}' (ID: {$new_post_id}) for folder {$folder_name}");
+                } else {
+                    WP_CLI::warning("Failed to create dress for folder {$folder_name}: " . $new_post_id->get_error_message());
+                }
+            }
+
             if (!$dress_post) {
                 WP_CLI::warning("No dress post found for folder: {$folder_name}");
                 $total_skipped++;
                 continue;
             }
 
-            if ($skip_update_existing && get_field('dress_images', $dress_post->ID)) {
+            if ($skip_update_existing && !$overwrite_existing && !$purge_existing && get_field('dress_images', $dress_post->ID)) {
                 WP_CLI::log("Skipping {$folder_name} - already has images");
                 $total_skipped++;
                 continue;
+            }
+            if ($purge_existing) {
+                // Delete all existing attached images from the media library
+                $existing_images = get_field('dress_images', $dress_post->ID);
+                if (!empty($existing_images)) {
+                    foreach ($existing_images as $img_id) {
+                        wp_delete_attachment($img_id, true);
+                    }
+                    WP_CLI::log("Purged " . count($existing_images) . " existing images for {$folder_name}");
+                }
+                delete_post_thumbnail($dress_post->ID);
+                update_field('dress_images', array(), $dress_post->ID);
+            } elseif ($overwrite_existing && get_field('dress_images', $dress_post->ID)) {
+                delete_post_thumbnail($dress_post->ID);
+                update_field('dress_images', array(), $dress_post->ID);
             }
 
             // List photos in the folder
@@ -819,7 +1090,9 @@ function photos_sync_command($args, $assoc_args)
                         $total_photos_imported++;
                     }
 
-                    unlink($file_path);
+                    if (file_exists($file_path)) {
+                        unlink($file_path);
+                    }
                 } catch (Exception $e) {
                     WP_CLI::warning("Error processing photo {$photo->getName()}: " . $e->getMessage());
                     $total_errors++;
@@ -1468,16 +1741,10 @@ if (defined('WP_CLI') && WP_CLI) {
             'photo' => 2,         // PHOTO
             'price_usd' => 3,     // prise $
             'accessories_price_usd' => 4,  // accessories $
-            'price_eur' => 5,     // prise euro
-            'accessories_price_euro' => 6,    // accessories €
-            'price_gbp' => 7,     // prise pound
-            'accessories_price_gbp' => 8,    // accessories £
-            'price_cad' => 9,    // Price C$
-            'accessories_price_cad' => 10,   // accessories C$
-            'description' => 11,  // description
-            'fabric' => 12,       // fabric
-            'color' => 13,        // colour
-            'silhouette' => 14    // silhouettes
+            'price_eur' => 6, 'accessories_price_euro' => 7,
+            'price_gbp' => 9, 'accessories_price_gbp' => 10,
+            'price_cad' => 11, 'accessories_price_cad' => 12,
+            'description' => 13, 'fabric' => 14, 'color' => 15, 'silhouette' => 16,
         ];
         foreach ($collections as $collection) {
             $price_list_link = get_field('price_list_link', $collection);
@@ -1497,9 +1764,11 @@ if (defined('WP_CLI') && WP_CLI) {
                 }
 
                 foreach ($dress_data as $model => $row_data) {
-                    if (empty($model)) {
+                    if (empty($model) || (is_string($model) && strpos($model, 'row-') === 0)) {
                         continue;
                     }
+                    $original_model = isset($row_data['_original_model']) ? $row_data['_original_model'] : null;
+                    unset($row_data['_original_model']);
 
                     // Find dress posts with this model number in this collection
                     $args = array(
@@ -1524,6 +1793,16 @@ if (defined('WP_CLI') && WP_CLI) {
                     );
 
                     $query = new WP_Query($args);
+                    // If not found and we had corrected model from row index (1, 8), try find by original wrong SKU and fix it
+                    if (!$query->have_posts() && $original_model !== null) {
+                        $args['meta_query'][0]['value'] = $original_model;
+                        $query = new WP_Query($args);
+                        if ($query->have_posts()) {
+                            foreach ($query->posts as $post_id) {
+                                update_field('sku', $model, $post_id);
+                            }
+                        }
+                    }
 
                     // Get title with fallback to model if name is empty
                     $dress_title = !empty($row_data['name']) ? trim($row_data['name']) : $model;
