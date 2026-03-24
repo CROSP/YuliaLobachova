@@ -1,0 +1,186 @@
+/**
+ * Search results page – card grid and card styles
+ * Ensures results display as cards (publication + post cards), not plain text.
+ */
+
+.search-results-page {
+    padding: 30px 0 60px;
+}
+
+.search-results-header {
+    margin-bottom: 30px;
+}
+
+.search-results-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.search-results-title .search-query {
+    font-weight: 500;
+    color: #333;
+}
+
+.search-results-section {
+    margin-top: 20px;
+}
+
+/* Grid: force card layout */
+.search-results-page .search-results-grid,
+.search-results-page .publications-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 25px !important;
+    margin-bottom: 40px !important;
+    list-style: none !important;
+    padding: 0 !important;
+}
+
+.search-results-page .search-results-grid > *,
+.search-results-page .publications-grid > * {
+    min-width: 0;
+}
+
+@media (min-width: 1200px) {
+    .search-results-page .search-results-grid,
+    .search-results-page .publications-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .search-results-page .search-results-grid,
+    .search-results-page .publications-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+}
+
+.search-results-navigation {
+    margin-top: 30px;
+}
+
+.search-no-results {
+    padding: 40px 0;
+}
+
+/* Publication cards in search (reuse same as archive) */
+.search-results-page .publication-card {
+    background: #fff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07) !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.search-results-page .publication-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15) !important;
+}
+
+.search-results-page .publication-image {
+    aspect-ratio: 4/3 !important;
+    overflow: hidden !important;
+    background: #f8f9fa !important;
+}
+
+.search-results-page .publication-featured-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* Post card (non-publication) in search results */
+.search-results-page .post-card,
+.search-results-page .search-result-card {
+    background: #fff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07) !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.search-results-page .post-card:hover,
+.search-results-page .search-result-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15) !important;
+}
+
+.search-results-page .post-card__link {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.search-results-page .post-card__image {
+    position: relative !important;
+    aspect-ratio: 4/3 !important;
+    overflow: hidden !important;
+    background: #f8f9fa !important;
+}
+
+.search-results-page .post-card__thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.3s ease !important;
+}
+
+.search-results-page .post-card:hover .post-card__thumb {
+    transform: scale(1.05) !important;
+}
+
+.search-results-page .post-card__placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 180px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #f0f0f0 !important;
+}
+
+.search-results-page .post-card__content {
+    padding: 18px !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.search-results-page .post-card__title {
+    margin: 0 0 10px !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+}
+
+.search-results-page .post-card__link:hover .post-card__title {
+    text-decoration: underline !important;
+}
+
+.search-results-page .post-card__excerpt {
+    font-size: 0.9rem !important;
+    color: #555 !important;
+    line-height: 1.5 !important;
+    margin-bottom: 10px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.search-results-page .post-card__date {
+    font-size: 0.85rem !important;
+    color: #888 !important;
+    margin-top: auto !important;
+}

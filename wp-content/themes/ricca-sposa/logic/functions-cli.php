@@ -490,6 +490,25 @@ function drive_google_import_dresses($args, $assoc_args)
             $content = $driveService->files->get($photo_id, array('alt' => 'media'))->getBody()->getContents();
             file_put_contents($file_path, $content);
 
+            // Convert HEIC to JPG before importing
+            if (preg_match('/\.heic$/i', $photo_name)) {
+                try {
+                    $jpg_name = preg_replace('/\.heic$/i', '.jpg', $photo_name);
+                    $jpg_path = '/tmp/' . $jpg_name;
+                    $imagick = new \Imagick($file_path);
+                    $imagick->setImageFormat('jpeg');
+                    $imagick->setImageCompressionQuality(90);
+                    $imagick->writeImage($jpg_path);
+                    $imagick->destroy();
+                    unlink($file_path);
+                    $file_path = $jpg_path;
+                    $photo_name = $jpg_name;
+                    WP_CLI::log("Converted HEIC to JPG: {$jpg_name}");
+                } catch (\Exception $e) {
+                    WP_CLI::warning("Failed to convert HEIC image $photo_name: " . $e->getMessage());
+                }
+            }
+
             $file_size = filesize($file_path) / (1024 * 1024); // Size in MB
 
             if ($file_size > $resize_threshold_mb) {
@@ -1061,6 +1080,25 @@ function photos_sync_command($args, $assoc_args)
                     // Download photo
                     $content = $driveService->files->get($photo_id, array('alt' => 'media'))->getBody()->getContents();
                     file_put_contents($file_path, $content);
+
+                    // Convert HEIC to JPG before importing
+                    if (preg_match('/\.heic$/i', $photo_name)) {
+                        try {
+                            $jpg_name = preg_replace('/\.heic$/i', '.jpg', $photo_name);
+                            $jpg_path = '/tmp/' . $jpg_name;
+                            $imagick = new \Imagick($file_path);
+                            $imagick->setImageFormat('jpeg');
+                            $imagick->setImageCompressionQuality(90);
+                            $imagick->writeImage($jpg_path);
+                            $imagick->destroy();
+                            unlink($file_path);
+                            $file_path = $jpg_path;
+                            $photo_name = $jpg_name;
+                            WP_CLI::log("Converted HEIC to JPG: {$jpg_name}");
+                        } catch (\Exception $e) {
+                            WP_CLI::warning("Failed to convert HEIC image {$photo_name}: " . $e->getMessage());
+                        }
+                    }
 
                     $file_size = filesize($file_path) / (1024 * 1024); // Size in MB
 

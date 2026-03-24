@@ -32,7 +32,9 @@ if ($enable_black_friday) {
             });
         });
     </script>
+
 <?php } ?>
+
 <div class="container">
     <div class=" new-wedding-collections-section">
         <h2 class="new-wedding-collections-section__title title title--h2 col-12"><?= _e("Latest Wedding Gowns"); ?></h2>

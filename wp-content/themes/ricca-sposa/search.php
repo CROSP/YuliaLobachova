@@ -1,38 +1,47 @@
-<?php get_header(); ?>
+<?php
+/**
+ * Search results page with card layout.
+ * Displays publications as publication cards and posts as simple cards.
+ *
+ * @package Ricca_Sposa
+ */
+get_header();
+?>
 
-<section>
+<div class="search-results-page">
     <div class="container">
+        <section class="search-results-header">
+            <div class="main-page-title-container">
+                <h1 class="main-page-title_title search-results-title">
+                    <?php printf( esc_html__( 'Search results for: %s', 'text-domain' ), '<span class="search-query">' . get_search_query() . '</span>' ); ?>
+                </h1>
+            </div>
+        </section>
+
         <?php if ( have_posts() ) : ?>
-        
-        	<div class="h1">
-        	    <div class="p">Результаты поиска:</div>
-        		<span class="page-description"><?php echo get_search_query(); ?></span>
-        	</div>
-        
-        
-        	<?php
-        	// Start the Loop.
-        	while ( have_posts() ) :
-        		the_post();
-        		
-        		the_title();
-        		//the_content();
-        
-        		/*
-        		 * Include the Post-Format-specific template for the content.
-        		 * If you want to override this in a child theme, then include a file
-        		 * called content-___.php (where ___ is the Post Format name) and that will be used instead.
-        		 */
-        		//get_template_part( 'template-parts/content/content', 'excerpt' );
-        
-        		// End the loop.
-        	endwhile;
+            <div class="search-results-section">
+                <div id="posts-container" class="search-results-grid publications-grid">
+                    <?php
+                    while ( have_posts() ) :
+                        the_post();
+                        if ( get_post_type() === 'publication' ) {
+                            get_template_part( 'template-parts/publication', 'card' );
+                        } else {
+                            get_template_part( 'template-parts/content', 'search-card' );
+                        }
+                    endwhile;
+                    ?>
+                </div>
+                <div class="search-results-navigation">
+                    <?php the_posts_navigation(); ?>
+                </div>
+            </div>
+        <?php else : ?>
+            <div class="search-no-results">
+                <?php get_template_part( 'template-parts/content', 'none' ); ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>
 
-    	else : ?>
-    		<div class="p">По вашему запросу ничего не найдено</div>
-    
-    	<?php endif; ?>
-	</div>
-</section>
-
-<?php get_footer();
+<?php get_footer(); ?>

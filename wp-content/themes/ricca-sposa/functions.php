@@ -30,35 +30,49 @@ function is_collection_draft($term)
         }
     }
 
-    // Try different possible field names and formats for the draft field
-    // Format 1: Using term object directly
-    $is_draft = get_field('is_draft', $term_obj);
-    if (empty($is_draft)) {
-        $is_draft = get_field('Is Draft', $term_obj);
+    // Try raw term meta first (ACF often saves as '1' or 1)
+    $is_draft = get_term_meta($term_id, 'is_draft', true);
+    if ($is_draft === '' || $is_draft === false) {
+        $is_draft = get_term_meta($term_id, 'Is Draft', true);
+    }
+    
+    if ($is_draft === true || $is_draft === 1 || $is_draft === '1') {
+        return true;
     }
 
-    // Format 2: Using taxonomy_term_id format
-    if (empty($is_draft)) {
-        $is_draft = get_field('is_draft', 'dress_collections_' . $term_id);
-    }
-    if (empty($is_draft)) {
-        $is_draft = get_field('Is Draft', 'dress_collections_' . $term_id);
+    // ACF get_field (different contexts)
+    if (function_exists('get_field')) {
+        $is_draft = get_field('is_draft', $term_obj);
+        if (empty($is_draft)) {
+            $is_draft = get_field('Is Draft', $term_obj);
+        }
+        if (empty($is_draft)) {
+            $is_draft = get_field('is_draft', 'dress_collections_' . $term_id);
+        }
+        if (empty($is_draft)) {
+            $is_draft = get_field('Is Draft', 'dress_collections_' . $term_id);
+        }
+        if (empty($is_draft)) {
+            $is_draft = get_field('is_draft', $term_id);
+        }
+        if (empty($is_draft)) {
+            $is_draft = get_field('Is Draft', $term_id);
+        }
+        if ($is_draft === true || $is_draft === 1 || $is_draft === '1' || $is_draft === array(1)) {
+            return true;
+        }
     }
 
-    // Format 3: Using just term ID
-    if (empty($is_draft)) {
-        $is_draft = get_field('is_draft', $term_id);
-    }
-    if (empty($is_draft)) {
-        $is_draft = get_field('Is Draft', $term_id);
-    }
-
-    return !empty($is_draft);
+    return false;
 }
 
 /**
- * Get all draft collection term IDs
- * 
+ * Get all draft collection term IDs (dresses in these collections are hidden on homepage, search, archives).
+ * Detection: term meta is_draft/Is Draft (1 or '1'), ACF field is_draft/Is Draft, then theme mod/constant override.
+ * To force-exclude a collection by slug (e.g. when ACF is not set): in wp-config.php add:
+ *   define('RICCA_DRAFT_COLLECTION_SLUGS', 'sincerely-yours');
+ * Or comma-separated: define('RICCA_DRAFT_COLLECTION_SLUGS', 'sincerely-yours,other-slug');
+ *
  * @return array Array of term IDs for draft collections
  */
 function get_draft_collection_term_ids()
@@ -71,59 +85,73 @@ function get_draft_collection_term_ids()
 
     $draft_term_ids = array();
 
-    // Check if taxonomy exists
     if (!taxonomy_exists('dress_collections')) {
-        error_log('DRAFT DEBUG: Taxonomy dress_collections does not exist!');
         return $draft_term_ids;
     }
 
     try {
-        // First try using get_terms with meta_query (if field is stored as term meta)
-        $draft_collections = get_terms([
-            'taxonomy'   => 'dress_collections',
-            'hide_empty' => false,
-            'meta_query' => [
-                [
-                    'key'     => 'is_draft',
-                    'value'   => true,
-                    'compare' => '='
-                ]
-            ],
-            'fields' => 'ids'
-        ]);
+        // Try get_terms with meta_query (term meta can be stored as 1, '1', or true)
+        foreach (array('is_draft', 'Is Draft') as $meta_key) {
+            $draft_collections = get_terms([
+                'taxonomy'   => 'dress_collections',
+                'hide_empty' => false,
+                'meta_query' => [
+                    [
+                        'key'     => $meta_key,
+                        'value'   => array(1, '1'),
+                        'compare' => 'IN',
+                    ]
+                ],
+                'fields' => 'ids'
+            ]);
+            if (!is_wp_error($draft_collections) && !empty($draft_collections)) {
+                $draft_term_ids = array_unique(array_merge($draft_term_ids, $draft_collections));
+                break;
+            }
+        }
 
-        error_log('DRAFT DEBUG: meta_query result: ' . print_r($draft_collections, true));
-
-        if (!is_wp_error($draft_collections) && !empty($draft_collections)) {
-            $draft_term_ids = $draft_collections;
-        } else {
-            // Fallback: Check all terms using ACF get_field
-            if (function_exists('get_field')) {
-                $all_terms = get_terms(array(
-                    'taxonomy' => 'dress_collections',
-                    'hide_empty' => false,
-                ));
-
-                error_log('DRAFT DEBUG: Total terms found: ' . (is_array($all_terms) ? count($all_terms) : '0'));
-
-                if (!is_wp_error($all_terms) && !empty($all_terms) && is_array($all_terms)) {
-                    foreach ($all_terms as $term) {
-                        $is_draft = is_collection_draft($term);
-                        error_log('DRAFT DEBUG: Term ' . $term->name . ' (ID: ' . $term->term_id . ') - is_draft: ' . ($is_draft ? 'YES' : 'NO'));
-                        if (isset($term->term_id) && $is_draft) {
-                            $draft_term_ids[] = $term->term_id;
-                        }
+        // Fallback: check every term via is_collection_draft (term meta + ACF)
+        if (empty($draft_term_ids)) {
+            $all_terms = get_terms(array(
+                'taxonomy'   => 'dress_collections',
+                'hide_empty' => false,
+            ));
+            if (!is_wp_error($all_terms) && !empty($all_terms) && is_array($all_terms)) {
+                foreach ($all_terms as $term) {
+                    if (isset($term->term_id) && is_collection_draft($term)) {
+                        $draft_term_ids[] = $term->term_id;
                     }
                 }
             }
         }
+
+        // Allow theme/plugin to force-add draft collection slugs (e.g. when ACF not set)
+        $force_slugs = get_theme_mod('ricca_draft_collection_slugs', array());
+        if (defined('RICCA_DRAFT_COLLECTION_SLUGS') && RICCA_DRAFT_COLLECTION_SLUGS !== '') {
+            $from_constant = is_array(RICCA_DRAFT_COLLECTION_SLUGS)
+                ? RICCA_DRAFT_COLLECTION_SLUGS
+                : array_filter(array_map('trim', explode(',', (string) RICCA_DRAFT_COLLECTION_SLUGS)));
+            $force_slugs = array_merge((array) $force_slugs, $from_constant);
+        }
+        if (is_string($force_slugs)) {
+            $force_slugs = array_filter(array_map('trim', explode(',', $force_slugs)));
+        }
+        if (!empty($force_slugs)) {
+            foreach ($force_slugs as $slug) {
+                $t = get_term_by('slug', $slug, 'dress_collections');
+                if ($t && !in_array($t->term_id, $draft_term_ids, true)) {
+                    $draft_term_ids[] = $t->term_id;
+                }
+            }
+        }
+        $draft_term_ids = array_values(array_unique($draft_term_ids));
+        $draft_term_ids = apply_filters('ricca_draft_collection_term_ids', $draft_term_ids);
     } catch (Exception $e) {
         // If there's any error, return empty array to prevent breaking the site
         error_log('Error in get_draft_collection_term_ids: ' . $e->getMessage());
         return array();
     }
 
-    error_log('DRAFT DEBUG: Final draft term IDs: ' . print_r($draft_term_ids, true));
     return $draft_term_ids;
 }
 
@@ -136,6 +164,9 @@ function ricca_enqueue_scripts()
     // wp_enqueue_style( 'slick-lightbox-css', get_stylesheet_directory_uri() . '/css/slick-lightbox.css', '1.0', false );
     wp_enqueue_style('theme_style', get_stylesheet_directory_uri() . '/style.css', '1.1', false);
     wp_enqueue_style('swipercss', get_stylesheet_directory_uri() . '/css/swiper-bundle.min.css', '1.1', false);
+    if (is_search()) {
+        wp_enqueue_style('ricca-search-results', get_stylesheet_directory_uri() . '/css/search-results.css', array('theme_style'), '1.0', false);
+    }
     wp_enqueue_script('modernizr', get_stylesheet_directory_uri() . '/js/modernizr-2.8.3.min.js', false);
     wp_enqueue_script('external', get_stylesheet_directory_uri() . '/js/external.js', false);
     wp_enqueue_script('script', get_stylesheet_directory_uri() . '/js/main.js', array('jquery'), '1.1', false);
@@ -318,7 +349,18 @@ function get_dresses_grouped_by_collection_type_sku()
 
         return isset($matches[1]) ? (int)$matches[1] : 0;
     }
+
     $terms = get_terms($taxonomy);
+    // Exclude draft collections so they never appear in grouped results
+    $draft_term_ids = get_draft_collection_term_ids();
+    if (!empty($draft_term_ids) && !empty($terms) && is_array($terms)) {
+        $terms = array_filter($terms, function ($t) use ($draft_term_ids) {
+            return !in_array($t->term_id, $draft_term_ids, true);
+        });
+    }
+    if (empty($terms)) {
+        return array();
+    }
     $args = array(
         'post_type' => 'dresses',
         'posts_per_page' => -1, // Retrieves all posts
@@ -338,7 +380,9 @@ function get_dresses_grouped_by_collection_type_sku()
         $collection_type = wp_get_post_terms($dress->ID, 'dress_collections', array('fields' => 'ids'));
         if (!empty($collection_type)) {
             $collection_type = $collection_type[0];
-
+            if (!empty($draft_term_ids) && in_array($collection_type, $draft_term_ids, true)) {
+                continue;
+            }
             if (!isset($grouped_dresses[$collection_type])) {
                 $grouped_dresses[$collection_type] = array();
             }
@@ -394,6 +438,16 @@ function get_dresses_grouped_by_collection_type()
     }
 
     $terms = get_terms($taxonomy);
+    // Exclude draft collections so they never appear in grouped results
+    $draft_term_ids = get_draft_collection_term_ids();
+    if (!empty($draft_term_ids) && !empty($terms) && is_array($terms)) {
+        $terms = array_filter($terms, function ($t) use ($draft_term_ids) {
+            return !in_array($t->term_id, $draft_term_ids, true);
+        });
+    }
+    if (empty($terms)) {
+        return array();
+    }
     $args = array(
         'post_type' => 'dresses',
         'posts_per_page' => -1, // Retrieves all posts
@@ -413,7 +467,9 @@ function get_dresses_grouped_by_collection_type()
         $collection_type = wp_get_post_terms($dress->ID, 'dress_collections', array('fields' => 'ids'));
         if (!empty($collection_type)) {
             $collection_type = $collection_type[0];
-
+            if (!empty($draft_term_ids) && in_array($collection_type, $draft_term_ids, true)) {
+                continue;
+            }
             if (!isset($grouped_dresses[$collection_type])) {
                 $grouped_dresses[$collection_type] = array();
             }
@@ -1922,6 +1978,10 @@ function set_custom_post_type_posts_per_page($query)
     if (!is_admin() && $query->is_main_query() && is_post_type_archive('dresses')) {
         $query->set('posts_per_page', 20);
     }
+
+    if (!is_admin() && $query->is_main_query() && $query->is_search()) {
+        $query->set('posts_per_page', 12);
+    }
     if (!is_admin() && $query->is_main_query() && is_post_type_archive('publication')) {
         $query->set('posts_per_page', 9);
     }
@@ -1933,7 +1993,27 @@ function set_custom_post_type_posts_per_page($query)
     }
 }
 
+/**
+ * Include 'publication' (and 'post') in default search when no post_type is specified.
+ * Ensures search results show both posts and publications in a card layout.
+ */
+function include_publication_in_search($query)
+{
+    if (is_admin() || !$query->is_main_query() || !$query->is_search()) {
+        return;
+    }
+    $post_type = $query->get('post_type');
+    if (!empty($post_type)) {
+        return;
+    }
+    if (!post_type_exists('publication')) {
+        return;
+    }
+    $query->set('post_type', array('post', 'publication'));
+}
+
 add_action('pre_get_posts', 'exclude_draft_collections_from_query');
+add_action('pre_get_posts', 'include_publication_in_search', 5);
 add_action('pre_get_posts', 'set_custom_post_type_posts_per_page');
 //add_action('init', 'migrate_images_to_gallery_and_set_featured_image');
 function my_get_the_archive_title($title)
