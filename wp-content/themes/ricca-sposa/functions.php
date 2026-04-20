@@ -326,7 +326,7 @@ function get_dresses_grouped_by_collection_type_sku()
 {
     $taxonomy = 'dress_collections'; // this is the name of the taxonomy
 // Custom sorting function to sort dresses by the number parsed from the post name
-    function sort_dresses_by_number(&$a, &$b)
+    function sort_dresses_by_number($a, $b)
     {
         $a_sku = get_field("sku", $a->ID);
         $b_sku = get_field("sku", $b->ID);
@@ -402,7 +402,7 @@ function get_dresses_grouped_by_collection_type()
 {
     $taxonomy = 'dress_collections'; // this is the name of the taxonomy
 // Custom sorting function to sort dresses by the number parsed from the post name
-    function sort_dresses_by_number(&$a, &$b)
+    function sort_dresses_by_number($a, $b)
     {
         $number_a = get_number_from_post_name($a->post_title);
 
@@ -485,40 +485,52 @@ function get_dresses_grouped_by_collection_type()
     return $grouped_dresses;
 }
 
+/**
+ * Rebuilds meta "order" for all dresses, grouped by collection, sorted by number parsed from SKU (see get_dresses_grouped_by_collection_type_sku).
+ *
+ * @return int Number of dress posts updated
+ */
 function update_dresses_order_sku()
 {
     $grouped_dresses = get_dresses_grouped_by_collection_type_sku();
-    $dresses = $grouped_dresses[259];
-    foreach ($dresses as $dress) {
-        update_post_meta($dress->ID, "order", $dress->post_new_order);
+    if (empty($grouped_dresses)) {
+        return 0;
     }
-    exit;
-    foreach ($grouped_dresses as $term_id => $drss) {
-
-        foreach ($drss as $dress) {
-            update_post_meta($dress->ID, "order", $dress->post_new_order);
+    $updated = 0;
+    foreach ($grouped_dresses as $term_id => $dresses) {
+        foreach ($dresses as $dress) {
+            if (!isset($dress->post_new_order)) {
+                continue;
+            }
+            update_post_meta($dress->ID, 'order', (int) $dress->post_new_order);
+            $updated++;
         }
     }
-    exit;
+    return $updated;
 }
 
-
+/**
+ * Rebuilds meta "order" for all dresses, grouped by collection, sorted by number parsed from post title (see get_dresses_grouped_by_collection_type).
+ *
+ * @return int Number of dress posts updated
+ */
 function update_dresses_order()
 {
     $grouped_dresses = get_dresses_grouped_by_collection_type();
-    $dresses = $grouped_dresses[236];
-    dd($dresses);
-    foreach ($dresses as $dress) {
-        update_post_meta($dress->ID, "order", $dress->post_new_order);
+    if (empty($grouped_dresses)) {
+        return 0;
     }
-    exit;
-    foreach ($grouped_dresses as $term_id => $drss) {
-
-        foreach ($drss as $dress) {
-            update_post_meta($dress->ID, "order", $dress->post_new_order);
+    $updated = 0;
+    foreach ($grouped_dresses as $term_id => $dresses) {
+        foreach ($dresses as $dress) {
+            if (!isset($dress->post_new_order)) {
+                continue;
+            }
+            update_post_meta($dress->ID, 'order', (int) $dress->post_new_order);
+            $updated++;
         }
     }
-    exit;
+    return $updated;
 }
 
 
@@ -1161,66 +1173,124 @@ function parse_price_from_string($priceStr, $currency = '$') {
     $price = preg_replace('/[^0-9]/', '', $priceStr);
     return !empty($price) ? $price : null;
 }
-function parse_accessories($usdStr, $eurStr = '', $gbpStr = '') {
-    $accessoriesArray = [];
 
-    // Helper function to parse individual accessory strings
-    $parseAccessoryItem = function($str) {
-        if (empty($str)) return null;
-        $parts = array_map('trim', explode('-', $str));
-        if (count($parts) >= 2) {
+
+/**
+ * Split "a / b / c" segments from sheet cells (accessory names or parallel price lists).
+ */
+function ricca_split_accessory_cell_segments($str) {
+    if ($str === null || $str === '') {
+        return [];
+    }
+    $s = trim((string) $str);
+    if ($s === '') {
+        return [];
+    }
+    $parts = preg_split('#\s*/\s*#u', $s);
+    $out = [];
+    foreach ($parts as $p) {
+        $p = trim($p);
+        if ($p !== '') {
+            $out[] = $p;
+        }
+    }
+    return $out;
+}
+
+/**
+ * Build accessories[] from sheet layout: names column + parallel USD/EUR/GBP price columns,
+ * each using " / " for multiple items (same order). Falls back to legacy "name-price" tokens in price cells.
+ *
+ * @param string $namesStr e.g. "sleeves / veil"
+ * @param string $usdStr   e.g. "250 / 430"
+ * @param string $eurStr
+ * @param string $gbpStr
+ */
+function parse_accessories($namesStr, $usdStr = '', $eurStr = '', $gbpStr = '') {
+    $names = ricca_split_accessory_cell_segments($namesStr);
+    $usdParts = ricca_split_accessory_cell_segments($usdStr);
+    $eurParts = ricca_split_accessory_cell_segments($eurStr);
+    $gbpParts = ricca_split_accessory_cell_segments($gbpStr);
+
+    $n = max(count($names), count($usdParts), count($eurParts), count($gbpParts));
+    if ($n === 0) {
+        return [];
+    }
+
+    $buildZipped = function () use ($n, $names, $usdParts, $eurParts, $gbpParts) {
+        $accessoriesArray = [];
+        for ($i = 0; $i < $n; $i++) {
+            $label = isset($names[$i]) ? $names[$i] : '';
+            $u = isset($usdParts[$i]) ? clean_price_field($usdParts[$i]) : null;
+            $e = isset($eurParts[$i]) ? clean_price_field($eurParts[$i]) : null;
+            $g = isset($gbpParts[$i]) ? clean_price_field($gbpParts[$i]) : null;
+            if ($label === '' && $u === null && $e === null && $g === null) {
+                continue;
+            }
+            if ($label === '') {
+                $label = 'Accessory ' . ($i + 1);
+            }
+            $accessoriesArray[] = [
+                'accessories_name' => $label,
+                'prices' => [
+                    'usd' => $u !== null ? (int) $u : null,
+                    'eur' => $e !== null ? (int) $e : null,
+                    'gbp' => $g !== null ? (int) $g : null,
+                ],
+            ];
+        }
+        return $accessoriesArray;
+    };
+
+    // Named rows and/or parallel slash lists: zip columns by index.
+    if (!empty($names) || $n > 1) {
+        return $buildZipped();
+    }
+
+    // One segment, no names: either legacy "name-price" in the USD cell, or a single plain price per currency.
+    if (!($n === 1 && isset($usdParts[0]) && strpos($usdParts[0], '-') !== false)) {
+        return $buildZipped();
+    }
+
+    // Legacy: "name-price" / "name-price" inside price columns only (no separate names column).
+    $parseAccessoryItem = function ($str) {
+        if (empty($str)) {
+            return null;
+        }
+        $parts = array_map('trim', explode('-', $str, 2));
+        if (count($parts) >= 2 && $parts[0] !== '' && $parts[1] !== '') {
             return [
                 'name' => trim($parts[0]),
-                'price' => trim($parts[1])
+                'price' => trim($parts[1]),
             ];
         }
         return null;
     };
 
-    // Parse USD accessories
-    $usdItems = array_filter(array_map('trim', explode('/', remove_all_whitespaces($usdStr))));
-    $eurItems = array_filter(array_map('trim', explode('/', remove_all_whitespaces($eurStr))));
-    $gbpItems = array_filter(array_map('trim', explode('/', remove_all_whitespaces($gbpStr))));
+    $usdItems = ricca_split_accessory_cell_segments(remove_all_whitespaces($usdStr));
+    $eurItems = ricca_split_accessory_cell_segments(remove_all_whitespaces($eurStr));
+    $gbpItems = ricca_split_accessory_cell_segments(remove_all_whitespaces($gbpStr));
 
-    // Create a map of all unique accessory names
     $accessoryNames = [];
-
-    // Process USD items first to get names
-    foreach ($usdItems as $item) {
-        $parsed = $parseAccessoryItem($item);
-        if ($parsed) {
-            $accessoryNames[$parsed['name']] = true;
+    foreach ([$usdItems, $eurItems, $gbpItems] as $items) {
+        foreach ($items as $item) {
+            $parsed = $parseAccessoryItem($item);
+            if ($parsed) {
+                $accessoryNames[$parsed['name']] = true;
+            }
         }
     }
 
-    // Add any new names from EUR items
-    foreach ($eurItems as $item) {
-        $parsed = $parseAccessoryItem($item);
-        if ($parsed) {
-            $accessoryNames[$parsed['name']] = true;
-        }
-    }
-
-    // Add any new names from GBP items
-    foreach ($gbpItems as $item) {
-        $parsed = $parseAccessoryItem($item);
-        if ($parsed) {
-            $accessoryNames[$parsed['name']] = true;
-        }
-    }
-
-    // Now create the accessories array with all currencies
+    $accessoriesArray = [];
     foreach (array_keys($accessoryNames) as $accessoryName) {
         $accessoryData = [
             'accessories_name' => $accessoryName,
             'prices' => [
                 'usd' => null,
                 'eur' => null,
-                'gbp' => null
-            ]
+                'gbp' => null,
+            ],
         ];
-
-        // Find matching USD price
         foreach ($usdItems as $item) {
             $parsed = $parseAccessoryItem($item);
             if ($parsed && $parsed['name'] === $accessoryName) {
@@ -1228,8 +1298,6 @@ function parse_accessories($usdStr, $eurStr = '', $gbpStr = '') {
                 break;
             }
         }
-
-        // Find matching EUR price
         foreach ($eurItems as $item) {
             $parsed = $parseAccessoryItem($item);
             if ($parsed && $parsed['name'] === $accessoryName) {
@@ -1237,8 +1305,6 @@ function parse_accessories($usdStr, $eurStr = '', $gbpStr = '') {
                 break;
             }
         }
-
-        // Find matching GBP price
         foreach ($gbpItems as $item) {
             $parsed = $parseAccessoryItem($item);
             if ($parsed && $parsed['name'] === $accessoryName) {
@@ -1246,7 +1312,6 @@ function parse_accessories($usdStr, $eurStr = '', $gbpStr = '') {
                 break;
             }
         }
-
         $accessoriesArray[] = $accessoryData;
     }
 

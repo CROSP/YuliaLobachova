@@ -39,16 +39,30 @@ function parse_dress_sheet_data($sheet_id, $column_mapping = null, $start_row = 
     $response = $service->spreadsheets_values->get($sheet_id, $range);
     $values = $response->getValues();
     $data = [];
-
+    
     // Use provided column mapping or default mapping
     if (!$column_mapping) {
+        // Same column order as RiccaSposaSite sync-prices extract_dress_data_from_row_corrected (CAD after third Accessories names column).
         $column_mapping = [
-            'name' => 0, 'model' => 1, 'photo' => 2,
-            'price_usd' => 3, 'accessories_price_usd' => 4,
-            'price_eur' => 6, 'accessories_price_euro' => 7,
-            'price_gbp' => 9, 'accessories_price_gbp' => 10,
-            'price_cad' => 11, 'accessories_price_cad' => 12,
-            'description' => 13, 'fabric' => 14, 'color' => 15, 'silhouette' => 16,
+            'name' => 0,
+            'model' => 1,
+            'photo' => 2,
+            'price_usd' => 3,
+            'accessories_price_usd' => 4,
+            'accessories_usd' => 5,
+            'price_eur' => 6,
+            'accessories_price_euro' => 7,
+            'accessories_eur' => 8,
+            'price_gbp' => 9,
+            'accessories_price_gbp' => 10,
+            'accessories_gbp' => 11,
+            'price_cad' => 12,
+            'accessories_price_cad' => 13,
+            'accessories_cad' => 14,
+            'description' => 15,
+            'fabric' => 16,
+            'color' => 17,
+            'silhouette' => 18,
         ];
     }
 
@@ -61,6 +75,20 @@ function parse_dress_sheet_data($sheet_id, $column_mapping = null, $start_row = 
         $row_data = [];
         foreach ($column_mapping as $field => $column_index) {
             $row_data[$field] = isset($row[$column_index]) ? trim((string) $row[$column_index]) : '';
+        }
+
+        foreach (['accessories_usd', 'accessories_eur', 'accessories_gbp', 'accessories_cad'] as $accNamesKey) {
+            if (!empty($row_data[$accNamesKey])) {
+                $row_data[$accNamesKey] = normalize_slash_list($row_data[$accNamesKey]);
+            }
+        }
+        foreach (['accessories_price_usd', 'accessories_price_euro', 'accessories_price_gbp', 'accessories_price_cad'] as $accPriceKey) {
+            if (!empty($row_data[$accPriceKey])) {
+                $row_data[$accPriceKey] = clean_price_list_field($row_data[$accPriceKey]);
+            }
+        }
+        if (!empty($row_data['accessories']) && empty($row_data['accessories_usd'])) {
+            $row_data['accessories_usd'] = normalize_slash_list($row_data['accessories']);
         }
 
         $model = $row_data['model'];
@@ -144,6 +172,127 @@ function clean_price_field($value) {
     return (int)round((float)$s, 0);
 }
 
+/**
+ * Normalize "a / b / c" accessory or taxonomy lists (same as RiccaSposaSite sync-prices.php).
+ */
+function normalize_slash_list($value) {
+    if (!isset($value)) {
+        return '';
+    }
+    $parts = array_values(array_filter(array_map('trim', preg_split('#\s*/\s*#u', (string) $value)), 'strlen'));
+    return implode(' / ', $parts);
+}
+
+/**
+ * Accessory price cells: split on " / ", clean each part with clean_price_field(), rejoin (RiccaSposaSite clean_price_list_field).
+ */
+function clean_price_list_field($value) {
+    if (!isset($value)) {
+        return '';
+    }
+    $raw = trim((string) $value);
+    if ($raw === '') {
+        return '';
+    }
+    $parts = preg_split('#\s*/\s*#u', $raw);
+    $nums = [];
+    foreach ($parts as $p) {
+        $n = clean_price_field(trim($p));
+        if ($n !== null) {
+            $nums[] = (string) $n;
+        }
+    }
+    return implode(' / ', $nums);
+}
+
+/**
+ * Match RiccaSposaSite: per-currency accessory name columns + parallel price lists; "/" separates items.
+ * See sync-prices.php parse_accessories_enhanced_format (currency fill step; no auto FX backfill).
+ */
+function parse_accessories_enhanced_format($dress_data) {
+    $currencies = ['usd', 'euro', 'gbp', 'cad'];
+    $master_accessories = [];
+    $master_currency = null;
+
+    foreach ($currencies as $currency) {
+        $names_key = 'accessories_' . $currency;
+        $prices_key = 'accessories_price_' . $currency;
+
+        if (empty($dress_data[$names_key]) || empty($dress_data[$prices_key])) {
+            continue;
+        }
+
+        $names = array_values(array_filter(array_map('trim', preg_split('#\s*/\s*#u', (string) $dress_data[$names_key])), 'strlen'));
+        $prices_raw = $dress_data[$prices_key];
+
+        if (is_numeric($prices_raw)) {
+            $prices = [(string) $prices_raw];
+        } else {
+            $prices = array_map('trim', preg_split('#\s*/\s*#u', (string) $prices_raw));
+        }
+
+        $clean_prices = [];
+        foreach ($prices as $price) {
+            $clean_prices[] = $price === '' ? null : clean_price_field($price);
+        }
+
+        if (count($names) === count($clean_prices) && !empty($names)) {
+            $master_currency = $currency;
+            for ($i = 0; $i < count($names); $i++) {
+                if (empty($names[$i])) {
+                    continue;
+                }
+                $master_accessories[] = [
+                    'accessories_name' => $names[$i],
+                    'prices' => [
+                        'usd' => null,
+                        'eur' => null,
+                        'gbp' => null,
+                        'cad' => null,
+                    ],
+                ];
+                $price_key = $currency === 'euro' ? 'eur' : $currency;
+                if (isset($clean_prices[$i]) && $clean_prices[$i] !== null) {
+                    $master_accessories[count($master_accessories) - 1]['prices'][$price_key] = (int) $clean_prices[$i];
+                }
+            }
+            break;
+        }
+    }
+
+    if (empty($master_accessories)) {
+        return [];
+    }
+
+    foreach ($currencies as $currency) {
+        if ($currency === $master_currency) {
+            continue;
+        }
+        $prices_key = 'accessories_price_' . $currency;
+        if (empty($dress_data[$prices_key])) {
+            continue;
+        }
+        $prices_raw = $dress_data[$prices_key];
+        if (is_numeric($prices_raw)) {
+            $prices = [(string) $prices_raw];
+        } else {
+            $prices = array_map('trim', preg_split('#\s*/\s*#u', (string) $prices_raw));
+        }
+        $clean_prices = [];
+        foreach ($prices as $price) {
+            $clean_prices[] = $price === '' ? null : clean_price_field($price);
+        }
+        $price_key = $currency === 'euro' ? 'eur' : $currency;
+        for ($i = 0; $i < count($master_accessories) && $i < count($clean_prices); $i++) {
+            if ($clean_prices[$i] !== null) {
+                $master_accessories[$i]['prices'][$price_key] = (int) $clean_prices[$i];
+            }
+        }
+    }
+
+    return $master_accessories;
+}
+
 function update_dress_taxonomies_and_fields($post_id, $dress_data) {
     if (!empty($dress_data['model'])) {
         update_field('sku', $dress_data['model'], $post_id);
@@ -171,39 +320,55 @@ function update_dress_taxonomies_and_fields($post_id, $dress_data) {
         ));
     }
 
-    // Process accessories data
-    $accessories_price_usd = $dress_data['accessories_price_usd'];
-    $accessories_price_eur = $dress_data['accessories_price_euro'];
-    $accessories_price_gbp = $dress_data['accessories_price_gbp'];
+    // Accessories: RiccaSposaSite layout — per-currency name columns + parallel price lists (slash-separated).
+    $dd = $dress_data;
+    if (!empty($dd['accessories']) && empty($dd['accessories_usd'])) {
+        $shared = normalize_slash_list($dd['accessories']);
+        foreach (['accessories_usd', 'accessories_eur', 'accessories_gbp', 'accessories_cad'] as $k) {
+            if (empty($dd[$k])) {
+                $dd[$k] = $shared;
+            }
+        }
+    }
+    $accessoriesData = parse_accessories_enhanced_format($dd);
 
-    $accessoriesData = parse_accessories( $accessories_price_usd, $accessories_price_eur, $accessories_price_gbp);
+    $accessories_label = normalize_slash_list($dd['accessories_usd'] ?? $dd['accessories'] ?? '');
+    if ($accessories_label === '' && !empty($accessoriesData)) {
+        $accessories_label = implode(' / ', array_column($accessoriesData, 'accessories_name'));
+    }
 
     $price_usd = clean_price_field($dress_data['price_usd'] ?? '') ?? 0;
     $price_eur = clean_price_field($dress_data['price_eur'] ?? '') ?? 0;
     $price_gbp = clean_price_field($dress_data['price_gbp'] ?? '') ?? 0;
-    $acc_usd = clean_price_field($dress_data['accessories_price_usd'] ?? '') ?? 0;
-    $acc_eur = clean_price_field($dress_data['accessories_price_euro'] ?? '') ?? 0;
-    $acc_gbp = clean_price_field($dress_data['accessories_price_gbp'] ?? '') ?? 0;
+    $price_cad = clean_price_field($dress_data['price_cad'] ?? '') ?? 0;
+    $acc_usd = clean_price_list_field($dress_data['accessories_price_usd'] ?? '');
+    $acc_eur = clean_price_list_field($dress_data['accessories_price_euro'] ?? '');
+    $acc_gbp = clean_price_list_field($dress_data['accessories_price_gbp'] ?? '');
+    $acc_cad = clean_price_list_field($dress_data['accessories_price_cad'] ?? '');
 
     $json_data = [
         'modelName' => $dress_data['name'],
         'model' => $dress_data['model'],
         'color' => $dress_data['color'],
-        'price' => ['usd' => $price_usd, 'eur' => $price_eur, 'gbp' => $price_gbp],
-        'accessories' => $accessoriesData
+        'price' => [
+            'usd' => $price_usd,
+            'eur' => $price_eur,
+            'gbp' => $price_gbp,
+            'cad' => $price_cad,
+        ],
+        'accessories' => $accessoriesData,
     ];
 
-    if(!empty($accessoriesData)) {
-        $dress_data['accessories'] = $accessoriesData[0]['accessories_name'];
-    }
     update_field('accessories_data', json_encode($accessoriesData), $post_id);
     update_field('price_usd', $price_usd, $post_id);
     update_field('price_euro', $price_eur, $post_id);
     update_field('price_gbp', $price_gbp, $post_id);
-    update_field('accessories', $dress_data['accessories'] ?? '', $post_id);
+    update_field('price_cad', $price_cad, $post_id);
+    update_field('accessories', $accessories_label, $post_id);
     update_field('accessories_price_usd', $acc_usd, $post_id);
     update_field('accessories_price_euro', $acc_eur, $post_id);
     update_field('accessories_price_gbp', $acc_gbp, $post_id);
+    update_field('accessories_price_cad', $acc_cad, $post_id);
     update_field('price_json_data', json_encode($json_data), $post_id);
 }
 function process_dress_sheet($sheet_id, $term_id = null) {
@@ -548,6 +713,38 @@ function drive_google_import_dresses($args, $assoc_args)
     }
 }
 
+/**
+ * Rebuild dress `order` post meta after price list changes (sort within each collection).
+ */
+function ricca_cli_refresh_dress_order_after_price_sync() {
+    if (!function_exists('update_dresses_order')) {
+        WP_CLI::warning('update_dresses_order() is not available; skipping dress order refresh.');
+        return;
+    }
+    WP_CLI::log('Refreshing dress order meta (by title number within each collection)…');
+    $n = update_dresses_order();
+    WP_CLI::log("Updated order meta on {$n} dress post(s).");
+}
+
+function ricca_update_dresses_order_command($args, $assoc_args) {
+    $by_sku = !empty($assoc_args['by-sku']);
+    WP_CLI::log($by_sku ? 'Ordering dresses by SKU-derived number…' : 'Ordering dresses by post title number…');
+    if ($by_sku) {
+        if (!function_exists('update_dresses_order_sku')) {
+            WP_CLI::error('update_dresses_order_sku() is not available.');
+            return;
+        }
+        $n = update_dresses_order_sku();
+    } else {
+        if (!function_exists('update_dresses_order')) {
+            WP_CLI::error('update_dresses_order() is not available.');
+            return;
+        }
+        $n = update_dresses_order();
+    }
+    WP_CLI::success(sprintf('Updated order meta on %d dress post(s).', (int) $n));
+}
+
 function price_list_sync_command($args, $assoc_args)
 {
     $has_options = !empty($assoc_args);
@@ -565,23 +762,27 @@ function price_list_sync_command($args, $assoc_args)
     $batch_size = isset($assoc_args['batch-size']) ? intval($assoc_args['batch-size']) : 50;
     $force_update = isset($assoc_args['force-update']);
 
-    // YL sheet: Model Name, Model, Photo, Price $, Acc $, Accessories, Price €, Acc €, Accessories, Price £, Acc £, ...
+    // YL sheet layout matches RiccaSposaSite (repeated Accessories name column per currency block; CAD starts at 12).
     $default_mapping = [
         'name' => 0,
         'model' => 1,
         'photo' => 2,
         'price_usd' => 3,
         'accessories_price_usd' => 4,
+        'accessories_usd' => 5,
         'price_eur' => 6,
         'accessories_price_euro' => 7,
+        'accessories_eur' => 8,
         'price_gbp' => 9,
         'accessories_price_gbp' => 10,
-        'price_cad' => 11,
-        'accessories_price_cad' => 12,
-        'description' => 13,
-        'fabric' => 14,
-        'color' => 15,
-        'silhouette' => 16,
+        'accessories_gbp' => 11,
+        'price_cad' => 12,
+        'accessories_price_cad' => 13,
+        'accessories_cad' => 14,
+        'description' => 15,
+        'fabric' => 16,
+        'color' => 17,
+        'silhouette' => 18,
     ];
 
     $column_mapping = $default_mapping;
@@ -773,6 +974,7 @@ function price_list_sync_command($args, $assoc_args)
         WP_CLI::success("Dry run completed successfully. Use --force-update to perform actual sync.");
     } else {
         WP_CLI::success("Price list sync completed successfully.");
+        ricca_cli_refresh_dress_order_after_price_sync();
     }
 }
 
@@ -1736,27 +1938,51 @@ if (defined('WP_CLI') && WP_CLI) {
     }
     function update_dress_post_sheet_fields($post_id, $row)
     {
-        $accessoriesStr = $row[5];
-        $usdStr = @$row[4];
-        $eurStr = @$row[8];
-        $gbpStr = @$row[12];
-
-        $accessoriesData = parse_accessories($accessoriesStr, $usdStr, $eurStr, $gbpStr);
+        // Ricca-style row indices (same as extract_dress_data_from_row_corrected in RiccaSposaSite).
+        $dress_data = [
+            'name' => trim((string) ($row[0] ?? '')),
+            'model' => trim((string) ($row[1] ?? '')),
+            'color' => '',
+            'price_usd' => $row[3] ?? '',
+            'accessories_price_usd' => clean_price_list_field($row[4] ?? ''),
+            'accessories_usd' => normalize_slash_list($row[5] ?? ''),
+            'price_eur' => $row[6] ?? '',
+            'accessories_price_euro' => clean_price_list_field($row[7] ?? ''),
+            'accessories_eur' => normalize_slash_list($row[8] ?? ''),
+            'price_gbp' => $row[9] ?? '',
+            'accessories_price_gbp' => clean_price_list_field($row[10] ?? ''),
+            'accessories_gbp' => normalize_slash_list($row[11] ?? ''),
+            'price_cad' => $row[12] ?? '',
+            'accessories_price_cad' => clean_price_list_field($row[13] ?? ''),
+            'accessories_cad' => normalize_slash_list($row[14] ?? ''),
+        ];
+        $accessoriesData = parse_accessories_enhanced_format($dress_data);
+        $price_usd = clean_price_field($dress_data['price_usd']) ?? 0;
+        $price_eur = clean_price_field($dress_data['price_eur']) ?? 0;
+        $price_gbp = clean_price_field($dress_data['price_gbp']) ?? 0;
+        $price_cad = clean_price_field($dress_data['price_cad']) ?? 0;
         $json_data = [
-            'modelName' => $row[0],
-            'model' => $row[1],
-            'color' => $row[2],
-            'price' => ['usd' => $row[3], 'eur' => $row[7], 'gbp' => $row[11]],
-            'accessories' => $accessoriesData
+            'modelName' => $dress_data['name'],
+            'model' => $dress_data['model'],
+            'color' => '',
+            'price' => [
+                'usd' => $price_usd,
+                'eur' => $price_eur,
+                'gbp' => $price_gbp,
+                'cad' => $price_cad,
+            ],
+            'accessories' => $accessoriesData,
         ];
         update_field('accessories_data', json_encode($accessoriesData), $post_id);
-        update_field('price_usd', intval($row[3]), $post_id);
-        update_field('price_euro', intval($row[7]), $post_id);
-        update_field('price_gbp', intval($row[11]), $post_id);
-        update_field('accessories', $row[5], $post_id);
-        update_field('accessories_price_usd', intval($row[4]), $post_id);
-        update_field('accessories_price_euro', intval($row[8]), $post_id);
-        update_field('accessories_price_gbp', intval($row[12]), $post_id);
+        update_field('price_usd', $price_usd, $post_id);
+        update_field('price_euro', $price_eur, $post_id);
+        update_field('price_gbp', $price_gbp, $post_id);
+        update_field('price_cad', $price_cad, $post_id);
+        update_field('accessories', $dress_data['accessories_usd'], $post_id);
+        update_field('accessories_price_usd', $dress_data['accessories_price_usd'], $post_id);
+        update_field('accessories_price_euro', $dress_data['accessories_price_euro'], $post_id);
+        update_field('accessories_price_gbp', $dress_data['accessories_price_gbp'], $post_id);
+        update_field('accessories_price_cad', $dress_data['accessories_price_cad'], $post_id);
         update_field('price_json_data', json_encode($json_data), $post_id);
     }
 
@@ -1774,15 +2000,25 @@ if (defined('WP_CLI') && WP_CLI) {
         }
 
         $column_mapping = [
-            'name' => 0,          // Name
-            'model' => 1,         // Dress
-            'photo' => 2,         // PHOTO
-            'price_usd' => 3,     // prise $
-            'accessories_price_usd' => 4,  // accessories $
-            'price_eur' => 6, 'accessories_price_euro' => 7,
-            'price_gbp' => 9, 'accessories_price_gbp' => 10,
-            'price_cad' => 11, 'accessories_price_cad' => 12,
-            'description' => 13, 'fabric' => 14, 'color' => 15, 'silhouette' => 16,
+            'name' => 0,
+            'model' => 1,
+            'photo' => 2,
+            'price_usd' => 3,
+            'accessories_price_usd' => 4,
+            'accessories_usd' => 5,
+            'price_eur' => 6,
+            'accessories_price_euro' => 7,
+            'accessories_eur' => 8,
+            'price_gbp' => 9,
+            'accessories_price_gbp' => 10,
+            'accessories_gbp' => 11,
+            'price_cad' => 12,
+            'accessories_price_cad' => 13,
+            'accessories_cad' => 14,
+            'description' => 15,
+            'fabric' => 16,
+            'color' => 17,
+            'silhouette' => 18,
         ];
         foreach ($collections as $collection) {
             $price_list_link = get_field('price_list_link', $collection);
@@ -1887,8 +2123,10 @@ if (defined('WP_CLI') && WP_CLI) {
                 WP_CLI::error("Error processing collection {$collection->name}: " . $e->getMessage());
             }
         }
+        ricca_cli_refresh_dress_order_after_price_sync();
     }
     WP_CLI::add_command('ricca price_list_sync', 'price_list_sync_command');
+    WP_CLI::add_command('ricca update_dresses_order', 'ricca_update_dresses_order_command');
     WP_CLI::add_command('ricca photos_sync', 'photos_sync_command');
     WP_CLI::add_command('ricca list_sheets', 'list_sheets_command');
     WP_CLI::add_command('ricca drive_import_dresses', 'drive_google_import_dresses');
@@ -2211,4 +2449,6 @@ if (defined('WP_CLI') && WP_CLI) {
     }
     
     WP_CLI::add_command('ricca dealer_replace', 'sync_dealers_from_excel');
+
+    require_once get_stylesheet_directory() . '/logic/commands/ricca-interactive-menu.php';
 }
